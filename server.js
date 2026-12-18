@@ -1,183 +1,372 @@
-// Controle de Treinamentos — servidor próprio (Node.js, sem dependências externas)
-// Guarda os dados em /data (monte um volume no EasyPanel nesse caminho).
+// SESMT · AA Alternativa — servidor único dos 3 módulos (Extintores, Treinamentos, Ocorrências)
+// Node.js + Express + SQLite. Login único (e-mail + senha) e permissão por módulo: sem acesso, ver ou editar.
+// Dados em DATA_DIR (monte um volume em /data no EasyPanel).
 'use strict';
-const http = require('http');
-const fs = require('fs');
-const path = require('path');
+const express = require('express');
+const Database = require('better-sqlite3');
+const bcrypt = require('bcryptjs');
 const crypto = require('crypto');
+const path = require('path');
+const fs = require('fs');
 
 const PORT = +process.env.PORT || 3000;
-const DATA = process.env.DATA_DIR || '/data';
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || '';      // senha do SESMT (pode editar)
-const VIEW_PASSWORD = process.env.VIEW_PASSWORD || '';        // opcional: senha só para ver. Vazio = qualquer um com o link vê
-const SECRET = process.env.SESSION_SECRET || crypto.createHash('sha256').update('tr:' + ADMIN_PASSWORD).digest('hex');
-const COLS = ['turmas', 'colaboradores', 'externos', 'pdi'];
-const MAX_UP = 32 * 1024 * 1024;
-const TYPES = ['application/pdf', 'image/jpeg', 'image/png', 'image/webp', 'image/heic', 'image/heif', 'image/gif'];
-const PUB = path.join(__dirname, 'public');
-const SEED = path.join(__dirname, 'seed');
-const DBDIR = path.join(DATA, 'db');
-const UPDIR = path.join(DATA, 'uploads');
+const DATA = process.env.DATA_DIR || path.join(__dirname, 'data');
+const UP = path.join(DATA, 'uploads');
+const BK = path.join(DATA, 'backups');
+fs.mkdirSync(UP, { recursive: true });
+fs.mkdirSync(BK, { recursive: true });
 
-if (!ADMIN_PASSWORD) console.warn('ATENÇÃO: defina a variável ADMIN_PASSWORD. Sem ela ninguém consegue editar.');
-fs.mkdirSync(DBDIR, { recursive: true });
-fs.mkdirSync(UPDIR, { recursive: true });
+/* ---------- módulos ---------- */
+const MODS = {
+  ext: { nome: 'Extintores', cols: ['equipamentos', 'inspecoes', 'ncs'] },
+  trein: { nome: 'Treinamentos', cols: ['turmas', 'colaboradores', 'externos', 'pdi'] },
+  ocor: { nome: 'Ocorrências', cols: ['ocorrencias', 'acoes', 'config'] }
+};
+const NIVEIS = ['none', 'view', 'edit'];
 
-// ---------- banco (um arquivo JSON por coleção) ----------
-const db = {};
-for (const c of COLS) {
-  const f = path.join(DBDIR, c + '.json');
-  if (!fs.existsSync(f)) {
-    const s = path.join(SEED, c + '.json');
-    fs.writeFileSync(f, fs.existsSync(s) ? fs.readFileSync(s) : '{}');
-    console.log('Coleção criada a partir dos dados iniciais:', c);
+/* ---------- segredo da sessão ---------- */
+let SECRET = process.env.APP_SECRET || process.env.SESSION_SECRET;
+if (!SECRET) {
+  const f = path.join(DATA, '.secret');
+  if (fs.existsSync(f)) SECRET = fs.readFileSync(f, 'utf8').trim();
+  else { SECRET = crypto.randomBytes(32).toString('hex'); fs.writeFileSync(f, SECRET, { mode: 0o600 }); }
+}
+const uid = () => crypto.randomBytes(12).toString('hex');
+
+/* ---------- banco ---------- */
+const DBFILE = path.join(DATA, 'ssma.db');
+const db = new Database(DBFILE);
+db.pragma('journal_mode = WAL');
+db.exec(`
+CREATE TABLE IF NOT EXISTS docs(col TEXT NOT NULL, id TEXT NOT NULL, data TEXT NOT NULL, updated INTEGER NOT NULL, PRIMARY KEY(col,id));
+CREATE TABLE IF NOT EXISTS users(id TEXT PRIMARY KEY, nome TEXT NOT NULL, email TEXT UNIQUE NOT NULL, senha TEXT NOT NULL,
+  papel TEXT NOT NULL DEFAULT 'user', perms TEXT NOT NULL DEFAULT '{}', ativo INTEGER NOT NULL DEFAULT 1, criado INTEGER);
+CREATE TABLE IF NOT EXISTS files(id TEXT PRIMARY KEY, mod TEXT NOT NULL, nome TEXT, tipo TEXT, tamanho INTEGER, criado INTEGER, por TEXT);
+CREATE TABLE IF NOT EXISTS meta(k TEXT PRIMARY KEY, v TEXT);
+`);
+
+const Q = {
+  list: db.prepare('SELECT id,data FROM docs WHERE col=?'),
+  get: db.prepare('SELECT data FROM docs WHERE col=? AND id=?'),
+  put: db.prepare('INSERT INTO docs(col,id,data,updated) VALUES(?,?,?,?) ON CONFLICT(col,id) DO UPDATE SET data=excluded.data, updated=excluded.updated'),
+  del: db.prepare('DELETE FROM docs WHERE col=? AND id=?'),
+  count: db.prepare('SELECT COUNT(*) n FROM docs WHERE col LIKE ?'),
+  user: db.prepare('SELECT * FROM users WHERE id=? AND ativo=1'),
+  userByEmail: db.prepare('SELECT * FROM users WHERE email=? AND ativo=1')
+};
+
+/* ---------- primeiro acesso ---------- */
+if (!db.prepare('SELECT COUNT(*) n FROM users').get().n) {
+  const email = (process.env.ADMIN_EMAIL || 'admin@sesmt.local').trim().toLowerCase();
+  const senha = process.env.ADMIN_PASSWORD || 'Trocar@123';
+  db.prepare('INSERT INTO users(id,nome,email,senha,papel,perms,ativo,criado) VALUES(?,?,?,?,?,?,?,?)')
+    .run(uid(), process.env.ADMIN_NAME || 'Administrador SESMT', email, bcrypt.hashSync(senha, 10), 'admin', '{}', 1, Date.now());
+  console.log(`[setup] Administrador criado: ${email}${process.env.ADMIN_PASSWORD ? '' : ' (senha padrão Trocar@123 — troque no primeiro acesso)'}`);
+}
+
+/* ---------- dados iniciais (uma única vez) ---------- */
+const readJson = f => JSON.parse(fs.readFileSync(f, 'utf8') || '{}');
+function putDocs(mod, col, obj) {
+  const t = db.transaction(() => { for (const [id, d] of Object.entries(obj || {})) Q.put.run(mod + ':' + col, id, JSON.stringify(d), Date.now()); });
+  t();
+}
+function seedOnce() {
+  const SEED = path.join(__dirname, 'seed');
+  const done = k => db.prepare('SELECT 1 FROM meta WHERE k=?').get(k);
+  const mark = k => db.prepare('INSERT OR REPLACE INTO meta(k,v) VALUES(?,?)').run(k, String(Date.now()));
+  if (!done('seed_ext')) {
+    const f = path.join(SEED, 'ext', 'data.json');
+    if (fs.existsSync(f) && !Q.count.get('ext:%').n) {
+      const d = readJson(f);
+      for (const c of MODS.ext.cols) putDocs('ext', c, d[c]);
+      const su = path.join(SEED, 'ext', 'uploads');
+      if (fs.existsSync(su)) for (const n of fs.readdirSync(su)) {
+        if (n.endsWith('.type')) continue;
+        let tipo = 'application/octet-stream';
+        try { tipo = fs.readFileSync(path.join(su, n + '.type'), 'utf8').trim(); } catch { }
+        fs.copyFileSync(path.join(su, n), path.join(UP, n));
+        db.prepare('INSERT OR IGNORE INTO files(id,mod,nome,tipo,tamanho,criado,por) VALUES(?,?,?,?,?,?,?)')
+          .run(n, 'ext', 'foto', tipo, fs.statSync(path.join(su, n)).size, Date.now(), null);
+      }
+      console.log('[seed] Extintores: dados iniciais carregados.');
+    }
+    mark('seed_ext');
   }
-  db[c] = JSON.parse(fs.readFileSync(f, 'utf8') || '{}');
+  if (!done('seed_trein')) {
+    if (!Q.count.get('trein:%').n) {
+      let n = 0;
+      for (const c of MODS.trein.cols) {
+        const f = path.join(SEED, 'trein', c + '.json');
+        if (fs.existsSync(f)) { putDocs('trein', c, readJson(f)); n++; }
+      }
+      if (n) console.log('[seed] Treinamentos: dados iniciais carregados.');
+    }
+    mark('seed_trein');
+  }
 }
-const timers = {};
-function persist(c) {
-  clearTimeout(timers[c]);
-  timers[c] = setTimeout(() => {
-    const f = path.join(DBDIR, c + '.json'), tmp = f + '.tmp';
-    fs.writeFileSync(tmp, JSON.stringify(db[c]));
-    fs.renameSync(tmp, f);
-  }, 150);
-}
-function flushAll() { for (const c of COLS) { clearTimeout(timers[c]); fs.writeFileSync(path.join(DBDIR, c + '.json'), JSON.stringify(db[c])); } }
-process.on('SIGTERM', () => { flushAll(); process.exit(0); });
-process.on('SIGINT', () => { flushAll(); process.exit(0); });
+seedOnce();
 
-// ---------- sessão ----------
-const sign = v => v + '.' + crypto.createHmac('sha256', SECRET).update(v).digest('base64url');
-function role(req) {
-  const m = /(?:^|;\s*)sess=([^;]+)/.exec(req.headers.cookie || '');
-  if (!m) return null;
-  const raw = decodeURIComponent(m[1]), i = raw.lastIndexOf('.');
-  const v = raw.slice(0, i);
-  const a = Buffer.from(sign(v)), b = Buffer.from(raw);
-  if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return null;
-  const [r, exp] = v.split(':');
-  return +exp > Date.now() ? r : null;
+/* ---------- sessão (cookie assinado) ---------- */
+const sign = s => crypto.createHmac('sha256', SECRET).update(s).digest('base64url');
+const makeToken = u => { const p = Buffer.from(JSON.stringify({ u, exp: Date.now() + 30 * 864e5 })).toString('base64url'); return p + '.' + sign(p); };
+function readToken(t) {
+  if (!t || !t.includes('.')) return null;
+  const [p, s] = t.split('.');
+  const good = sign(p);
+  if (!s || s.length !== good.length || !crypto.timingSafeEqual(Buffer.from(s), Buffer.from(good))) return null;
+  try { const o = JSON.parse(Buffer.from(p, 'base64url').toString()); return o.exp > Date.now() ? o.u : null; } catch { return null; }
 }
-const same = (a, b) => { const x = crypto.createHash('sha256').update(String(a)).digest(), y = crypto.createHash('sha256').update(String(b)).digest(); return crypto.timingSafeEqual(x, y); };
-const canRead = r => !VIEW_PASSWORD || r === 'admin' || r === 'view';
-const tries = new Map(); // limite simples de tentativas de senha por IP
+const cookies = req => Object.fromEntries((req.headers.cookie || '').split(';').map(c => c.trim().split('=')).filter(x => x[0]).map(([k, ...v]) => [k, decodeURIComponent(v.join('='))]));
 
-// ---------- tempo real (Server-Sent Events) ----------
-const clients = new Set();
-function broadcast(c) { for (const res of clients) res.write(`event: change\ndata: ${c}\n\n`); }
-setInterval(() => { for (const res of clients) res.write(': ping\n\n'); }, 25000);
+const parsePerms = s => { try { const o = JSON.parse(s || '{}'); return o && typeof o === 'object' ? o : {}; } catch { return {}; } };
+const nivel = (u, mod) => u.papel === 'admin' ? 'edit' : (NIVEIS.includes(parsePerms(u.perms)[mod]) ? parsePerms(u.perms)[mod] : 'none');
+const permsOf = u => Object.fromEntries(Object.keys(MODS).map(m => [m, nivel(u, m)]));
+const pub = u => ({ id: u.id, nome: u.nome, email: u.email, papel: u.papel, ativo: !!u.ativo, perms: permsOf(u) });
 
-// ---------- utilidades ----------
-const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css', '.png': 'image/png', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml', '.ico': 'image/x-icon' };
-function send(res, code, body, type = 'application/json; charset=utf-8', extra = {}) {
-  res.writeHead(code, { 'Content-Type': type, 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', ...extra });
-  res.end(typeof body === 'string' || Buffer.isBuffer(body) ? body : JSON.stringify(body));
+const app = express();
+app.set('trust proxy', 1);
+app.disable('x-powered-by');
+app.use((req, res, next) => { res.set('X-Content-Type-Options', 'nosniff'); res.set('Referrer-Policy', 'same-origin'); res.set('X-Frame-Options', 'SAMEORIGIN'); next(); });
+app.use('/api', express.json({ limit: '60mb' }));
+
+function auth(req, res, next) {
+  const id = readToken(cookies(req).sid);
+  const u = id && Q.user.get(id);
+  if (!u) return res.status(401).json({ erro: 'Faça login.', error: 'login' });
+  req.user = u; next();
 }
-function body(req, limit) {
-  return new Promise((ok, fail) => {
-    const parts = []; let n = 0;
-    req.on('data', d => { n += d.length; if (n > limit) { fail(Object.assign(new Error('grande'), { code: 413 })); req.destroy(); } else parts.push(d); });
-    req.on('end', () => ok(Buffer.concat(parts)));
-    req.on('error', fail);
+const admin = (req, res, next) => req.user.papel === 'admin' ? next() : res.status(403).json({ erro: 'Somente administradores.', error: 'permission_denied' });
+const need = (mod, min) => (req, res, next) => {
+  const n = nivel(req.user, mod);
+  if (NIVEIS.indexOf(n) >= NIVEIS.indexOf(min)) return next();
+  res.status(403).json({ erro: min === 'edit' ? 'Você só tem permissão para visualizar este módulo.' : 'Sem acesso a este módulo.', error: 'permission_denied' });
+};
+
+/* ---------- login ---------- */
+const tries = new Map();
+app.post('/api/login', (req, res) => {
+  const ip = req.ip, now = Date.now();
+  const t = (tries.get(ip) || []).filter(x => now - x < 15 * 60e3);
+  if (t.length >= 10) return res.status(429).json({ erro: 'Muitas tentativas. Aguarde 15 minutos.' });
+  const email = String(req.body?.email || '').trim().toLowerCase();
+  const u = Q.userByEmail.get(email);
+  if (!u || !bcrypt.compareSync(String(req.body?.senha || ''), u.senha)) {
+    t.push(now); tries.set(ip, t);
+    return res.status(401).json({ erro: 'E-mail ou senha incorretos.' });
+  }
+  tries.delete(ip);
+  res.set('Set-Cookie', `sid=${makeToken(u.id)}; HttpOnly; Path=/; SameSite=Lax; Max-Age=${30 * 86400}${req.secure ? '; Secure' : ''}`);
+  res.json(pub(u));
+});
+app.post('/api/logout', (req, res) => { res.set('Set-Cookie', 'sid=; HttpOnly; Path=/; SameSite=Lax; Max-Age=0'); res.json({ ok: true }); });
+app.get('/api/me', auth, (req, res) => res.json(pub(req.user)));
+app.post('/api/me/senha', auth, (req, res) => {
+  const { atual, nova } = req.body || {};
+  if (!bcrypt.compareSync(String(atual || ''), req.user.senha)) return res.status(400).json({ erro: 'Senha atual incorreta.' });
+  if (String(nova || '').length < 8) return res.status(400).json({ erro: 'A nova senha precisa ter pelo menos 8 caracteres.' });
+  db.prepare('UPDATE users SET senha=? WHERE id=?').run(bcrypt.hashSync(String(nova), 10), req.user.id);
+  res.json({ ok: true });
+});
+
+/* ---------- usuários ---------- */
+const cleanPerms = p => Object.fromEntries(Object.keys(MODS).map(m => [m, NIVEIS.includes(p?.[m]) ? p[m] : 'none']));
+app.get('/api/users', auth, (req, res) => {
+  const rows = db.prepare('SELECT * FROM users ORDER BY nome').all();
+  res.json(req.user.papel === 'admin' ? rows.map(pub) : rows.filter(u => u.ativo).map(u => ({ id: u.id, nome: u.nome })));
+});
+app.post('/api/users', auth, admin, (req, res) => {
+  const { nome, email, senha, papel, perms } = req.body || {};
+  const e = String(email || '').trim().toLowerCase();
+  if (!String(nome || '').trim() || !/^\S+@\S+\.\S+$/.test(e)) return res.status(400).json({ erro: 'Informe nome e e-mail válidos.' });
+  if (String(senha || '').length < 8) return res.status(400).json({ erro: 'A senha precisa ter pelo menos 8 caracteres.' });
+  if (db.prepare('SELECT 1 FROM users WHERE email=?').get(e)) return res.status(400).json({ erro: 'Já existe um usuário com este e-mail.' });
+  const id = uid();
+  db.prepare('INSERT INTO users(id,nome,email,senha,papel,perms,ativo,criado) VALUES(?,?,?,?,?,?,?,?)')
+    .run(id, String(nome).trim(), e, bcrypt.hashSync(String(senha), 10), papel === 'admin' ? 'admin' : 'user', JSON.stringify(cleanPerms(perms)), 1, Date.now());
+  emit('ocor', 'users');
+  res.json(pub(db.prepare('SELECT * FROM users WHERE id=?').get(id)));
+});
+app.patch('/api/users/:id', auth, admin, (req, res) => {
+  const u = db.prepare('SELECT * FROM users WHERE id=?').get(req.params.id);
+  if (!u) return res.status(404).json({ erro: 'Usuário não encontrado.' });
+  const b = req.body || {};
+  const papel = b.papel !== undefined ? (b.papel === 'admin' ? 'admin' : 'user') : u.papel;
+  const ativo = b.ativo !== undefined ? (b.ativo ? 1 : 0) : u.ativo;
+  if (u.papel === 'admin' && (papel !== 'admin' || !ativo)) {
+    const n = db.prepare("SELECT COUNT(*) n FROM users WHERE papel='admin' AND ativo=1").get().n;
+    if (n <= 1) return res.status(400).json({ erro: 'Precisa existir pelo menos um administrador ativo.' });
+  }
+  let senha = u.senha;
+  if (b.senha !== undefined) { if (String(b.senha).length < 8) return res.status(400).json({ erro: 'A senha precisa ter pelo menos 8 caracteres.' }); senha = bcrypt.hashSync(String(b.senha), 10); }
+  const nome = b.nome !== undefined && String(b.nome).trim() ? String(b.nome).trim() : u.nome;
+  const perms = b.perms !== undefined ? JSON.stringify(cleanPerms(b.perms)) : u.perms;
+  db.prepare('UPDATE users SET nome=?,papel=?,ativo=?,senha=?,perms=? WHERE id=?').run(nome, papel, ativo, senha, perms, u.id);
+  emit('ocor', 'users');
+  res.json(pub(db.prepare('SELECT * FROM users WHERE id=?').get(u.id)));
+});
+
+/* ---------- tempo real (um canal por módulo) ---------- */
+const clients = { ext: new Set(), trein: new Set(), ocor: new Set() };
+function emit(mod, col) {
+  const msg = mod === 'ext' ? `data: ${JSON.stringify({ coll: col })}\n\n`
+    : mod === 'trein' ? `event: change\ndata: ${col}\n\n`
+      : `event: change\ndata: ${JSON.stringify({ col })}\n\n`;
+  for (const r of clients[mod]) r.write(msg);
+}
+setInterval(() => { for (const s of Object.values(clients)) for (const r of s) r.write(': ping\n\n'); }, 25000);
+
+/* ---------- rotas por módulo ---------- */
+const ID_RE = /^[A-Za-z0-9_-]{1,120}$/;
+const isObj = v => v && typeof v === 'object' && !Array.isArray(v);
+const TIPOS_OK = /^(image\/(jpeg|png|gif|webp|heic|heif)|application\/pdf)$/;
+
+function rows(mod, col) { return Q.list.all(mod + ':' + col).map(r => ({ id: r.id, data: JSON.parse(r.data) })); }
+
+for (const mod of Object.keys(MODS)) {
+  const base = '/api/' + mod;
+  const cols = MODS[mod].cols;
+  const view = [auth, need(mod, 'view')], edit = [auth, need(mod, 'edit')];
+  // ext usa /c/, os demais /col/
+  const seg = mod === 'ext' ? 'c' : 'col';
+  const colOk = (req, res, next) => (cols.includes(req.params.col) && (!req.params.id || ID_RE.test(req.params.id))) ? next() : res.status(404).json({ erro: 'Caminho inválido.', error: 'rota' });
+
+  app.get(`${base}/events`, view, (req, res) => {
+    res.set({ 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-cache, no-transform', Connection: 'keep-alive', 'X-Accel-Buffering': 'no' });
+    res.flushHeaders(); res.write('retry: 3000\n\n');
+    clients[mod].add(res);
+    req.on('close', () => clients[mod].delete(res));
+  });
+
+  app.get(`${base}/${seg}/:col`, view, colOk, (req, res) => {
+    const L = rows(mod, req.params.col);
+    if (mod === 'trein') return res.json({ docs: Object.fromEntries(L.map(r => [r.id, r.data])) });
+    res.json(L);
+  });
+  app.get(`${base}/${seg}/:col/:id`, view, colOk, (req, res) => {
+    const r = Q.get.get(mod + ':' + req.params.col, req.params.id);
+    if (!r) return mod === 'ocor' ? res.json({ id: req.params.id, exists: false }) : res.status(404).json({ error: 'not_found', erro: 'Não encontrado.' });
+    const data = JSON.parse(r.data);
+    res.json(mod === 'ocor' ? { id: req.params.id, exists: true, data } : { id: req.params.id, data });
+  });
+  app.put(`${base}/${seg}/:col/:id`, edit, colOk, (req, res) => {
+    if (!isObj(req.body)) return res.status(400).json({ erro: 'Documento inválido.', error: 'invalid' });
+    Q.put.run(mod + ':' + req.params.col, req.params.id, JSON.stringify(req.body), Date.now());
+    emit(mod, req.params.col); res.json({ ok: true });
+  });
+  app.patch(`${base}/${seg}/:col/:id`, edit, colOk, (req, res) => {
+    if (!isObj(req.body)) return res.status(400).json({ erro: 'Documento inválido.', error: 'invalid' });
+    const r = Q.get.get(mod + ':' + req.params.col, req.params.id);
+    if (!r) return res.status(404).json({ erro: 'Documento não existe.', error: 'not_found' });
+    Q.put.run(mod + ':' + req.params.col, req.params.id, JSON.stringify({ ...JSON.parse(r.data), ...req.body }), Date.now());
+    emit(mod, req.params.col); res.json({ ok: true });
+  });
+  app.delete(`${base}/${seg}/:col/:id`, edit, colOk, (req, res) => {
+    Q.del.run(mod + ':' + req.params.col, req.params.id);
+    emit(mod, req.params.col); res.json({ ok: true });
+  });
+
+  // anexos (fotos e PDFs)
+  const upload = [...edit, express.raw({ type: () => true, limit: '32mb' }), (req, res) => {
+    const tipo = String(req.headers['content-type'] || '').split(';')[0].trim().toLowerCase();
+    if (!TIPOS_OK.test(tipo)) return res.status(415).json({ erro: 'Envie apenas imagens ou PDF.', error: 'Envie imagem ou PDF.' });
+    if (!Buffer.isBuffer(req.body) || !req.body.length) return res.status(400).json({ erro: 'Arquivo vazio.', error: 'Arquivo vazio.' });
+    const id = crypto.randomBytes(16).toString('hex');
+    let nome = 'arquivo'; try { nome = decodeURIComponent(String(req.headers['x-filename'] || 'arquivo')).slice(0, 150); } catch { }
+    fs.writeFileSync(path.join(UP, id), req.body);
+    db.prepare('INSERT INTO files(id,mod,nome,tipo,tamanho,criado,por) VALUES(?,?,?,?,?,?,?)').run(id, mod, nome, tipo, req.body.length, Date.now(), req.user.id);
+    res.json({ id, url: '/_blob/' + id, contentType: tipo, sizeBytes: req.body.length });
+  }];
+  app.post(`${base}/${mod === 'trein' ? 'assets' : 'upload'}`, ...upload);
+  if (mod === 'trein') app.delete(`${base}/assets/:id`, ...edit, (req, res) => {
+    if (!ID_RE.test(req.params.id)) return res.status(404).end();
+    db.prepare("DELETE FROM files WHERE id=? AND mod='trein'").run(req.params.id);
+    fs.rmSync(path.join(UP, req.params.id), { force: true });
+    res.json({ ok: true });
+  });
+
+  // backup do módulo (quem edita)
+  app.get(`${base}/backup`, ...edit, (req, res) => {
+    const hoje = new Date().toISOString().slice(0, 10);
+    res.set('Content-Disposition', `attachment; filename="backup-${mod}-${hoje}.json"`);
+    if (mod === 'ocor') return res.json({ geradoEm: new Date().toISOString(), docs: cols.flatMap(c => rows(mod, c).map(r => ({ col: c, id: r.id, data: r.data }))) });
+    res.json(Object.fromEntries(cols.map(c => [c, Object.fromEntries(rows(mod, c).map(r => [r.id, r.data]))])));
   });
 }
-const json = async req => { const b = await body(req, 5 * 1024 * 1024); return b.length ? JSON.parse(b.toString('utf8')) : {}; };
-const okId = s => /^[A-Za-z0-9_-]{1,120}$/.test(s);
 
-// ---------- rotas ----------
-const server = http.createServer(async (req, res) => {
-  try {
-    const u = new URL(req.url, 'http://x');
-    const p = decodeURIComponent(u.pathname);
-    const r = role(req);
-
-    if (p === '/healthz') return send(res, 200, 'ok', 'text/plain');
-
-    if (p === '/api/me') return send(res, 200, { role: r, canRead: canRead(r), needLogin: !canRead(r), viewPassword: !!VIEW_PASSWORD });
-
-    if (p === '/api/login' && req.method === 'POST') {
-      const ip = (req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim();
-      const t = tries.get(ip) || { n: 0, at: Date.now() };
-      if (Date.now() - t.at > 15 * 60000) { t.n = 0; t.at = Date.now(); }
-      if (t.n >= 10) return send(res, 429, { error: 'Muitas tentativas. Aguarde 15 minutos.' });
-      const { senha } = await json(req);
-      let nr = null;
-      if (ADMIN_PASSWORD && senha && same(senha, ADMIN_PASSWORD)) nr = 'admin';
-      else if (VIEW_PASSWORD && senha && same(senha, VIEW_PASSWORD)) nr = 'view';
-      if (!nr) { t.n++; tries.set(ip, t); return send(res, 401, { error: 'Senha incorreta.' }); }
-      tries.delete(ip);
-      const exp = Date.now() + 30 * 86400000;
-      const secure = (req.headers['x-forwarded-proto'] || '').includes('https') ? '; Secure' : '';
-      return send(res, 200, { role: nr }, undefined, { 'Set-Cookie': `sess=${encodeURIComponent(sign(nr + ':' + exp))}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${30 * 86400}${secure}` });
-    }
-    if (p === '/api/logout' && req.method === 'POST') return send(res, 200, {}, undefined, { 'Set-Cookie': 'sess=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0' });
-
-    if (p === '/api/events') {
-      if (!canRead(r)) return send(res, 401, { error: 'login' });
-      res.writeHead(200, { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-store', Connection: 'keep-alive', 'X-Accel-Buffering': 'no' });
-      res.write('retry: 3000\n\n');
-      clients.add(res); req.on('close', () => clients.delete(res));
-      return;
-    }
-
-    let m = /^\/api\/col\/([a-z]+)(?:\/([^/]+))?$/.exec(p);
-    if (m) {
-      const [, c, id] = m;
-      if (!COLS.includes(c) || (id && !okId(id))) return send(res, 404, { error: 'não encontrado' });
-      if (req.method === 'GET' && !id) { if (!canRead(r)) return send(res, 401, { error: 'login' }); return send(res, 200, { docs: db[c] }); }
-      if (r !== 'admin') return send(res, 403, { error: 'Somente o SESMT pode alterar os dados.' });
-      if (req.method === 'PUT' && id) { db[c][id] = await json(req); }
-      else if (req.method === 'PATCH' && id) { if (!db[c][id]) return send(res, 404, { error: 'não encontrado' }); Object.assign(db[c][id], await json(req)); }
-      else if (req.method === 'DELETE' && id) { delete db[c][id]; }
-      else return send(res, 405, { error: 'método' });
-      persist(c); broadcast(c);
-      return send(res, 200, { ok: true });
-    }
-
-    if (p === '/api/assets' && req.method === 'POST') {
-      if (r !== 'admin') return send(res, 403, { error: 'Somente o SESMT pode anexar.' });
-      const type = (req.headers['content-type'] || '').split(';')[0].trim().toLowerCase();
-      if (!TYPES.includes(type)) return send(res, 415, { error: 'Envie PDF ou imagem.' });
-      const buf = await body(req, MAX_UP);
-      const id = crypto.randomBytes(16).toString('hex');
-      fs.writeFileSync(path.join(UPDIR, id), buf);
-      fs.writeFileSync(path.join(UPDIR, id + '.json'), JSON.stringify({ type, nome: decodeURIComponent(req.headers['x-filename'] || ''), size: buf.length, em: Date.now() }));
-      return send(res, 200, { id, contentType: type });
-    }
-    m = /^\/api\/assets\/([a-f0-9]{32})$/.exec(p);
-    if (m && req.method === 'DELETE') {
-      if (r !== 'admin') return send(res, 403, { error: 'Somente o SESMT.' });
-      for (const f of [m[1], m[1] + '.json']) fs.rmSync(path.join(UPDIR, f), { force: true });
-      return send(res, 200, { ok: true });
-    }
-    m = /^\/_blob\/([a-f0-9]{32})$/.exec(p);
-    if (m) {
-      if (!canRead(r)) return send(res, 401, 'login', 'text/plain');
-      const f = path.join(UPDIR, m[1]);
-      if (!fs.existsSync(f)) return send(res, 404, 'Arquivo não encontrado. Anexe de novo nesta turma.', 'text/plain; charset=utf-8');
-      let meta = {}; try { meta = JSON.parse(fs.readFileSync(f + '.json', 'utf8')); } catch (e) {}
-      res.writeHead(200, { 'Content-Type': meta.type || 'application/octet-stream', 'Cache-Control': 'private, max-age=31536000, immutable', 'X-Content-Type-Options': 'nosniff', 'Content-Disposition': 'inline' });
-      return fs.createReadStream(f).pipe(res);
-    }
-
-    // backup: baixa todos os dados em um JSON
-    if (p === '/api/backup') {
-      if (r !== 'admin') return send(res, 403, { error: 'Somente o SESMT.' });
-      return send(res, 200, JSON.stringify(db, null, 1), 'application/json; charset=utf-8', { 'Content-Disposition': `attachment; filename="backup_treinamentos_${new Date().toISOString().slice(0, 10)}.json"` });
-    }
-
-    // arquivos do app
-    if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, 'método', 'text/plain');
-    let f = path.normalize(path.join(PUB, p === '/' ? 'index.html' : p));
-    if (!f.startsWith(PUB) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) f = path.join(PUB, 'index.html');
-    const ext = path.extname(f);
-    res.writeHead(200, { 'Content-Type': MIME[ext] || 'application/octet-stream', 'Cache-Control': ext === '.html' || f.endsWith('sw.js') ? 'no-cache' : 'public, max-age=86400', 'X-Content-Type-Options': 'nosniff' });
-    fs.createReadStream(f).pipe(res);
-  } catch (e) {
-    if (e && e.code === 413) return send(res, 413, { error: 'Arquivo acima de 32 MB.' });
-    console.error(e);
-    if (!res.headersSent) send(res, 500, { error: 'Erro no servidor.' });
-  }
+/* ---------- arquivos ---------- */
+app.get('/_blob/:id', auth, (req, res) => {
+  if (!ID_RE.test(req.params.id)) return res.status(404).end();
+  const f = db.prepare('SELECT * FROM files WHERE id=?').get(req.params.id);
+  if (!f || !fs.existsSync(path.join(UP, f.id))) return res.status(404).type('text/plain; charset=utf-8').send('Arquivo não encontrado. Anexe de novo.');
+  if (nivel(req.user, f.mod) === 'none') return res.status(403).end();
+  res.set('Content-Type', f.tipo || 'application/octet-stream');
+  res.set('Content-Disposition', `inline; filename*=UTF-8''${encodeURIComponent(f.nome || 'arquivo')}`);
+  res.set('Cache-Control', 'private, max-age=86400');
+  res.sendFile(path.join(UP, f.id));
 });
-server.listen(PORT, () => console.log(`Controle de Treinamentos rodando na porta ${PORT}. Dados em ${DATA}.`));
+
+/* ---------- resumo do portal ---------- */
+app.get('/api/resumo', auth, (req, res) => {
+  const hoje = new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);
+  const out = {};
+  const aberto = x => x.status === 'Pendente' || x.status === 'Em andamento';
+  if (nivel(req.user, 'ext') !== 'none') out.ext = { ncsAbertas: rows('ext', 'ncs').filter(r => aberto(r.data)).length };
+  if (nivel(req.user, 'trein') !== 'none') out.trein = {
+    pdiAtrasados: rows('trein', 'pdi').filter(r => (r.data.status === 'Planejado' || r.data.status === 'Em andamento') && r.data.prazo && r.data.prazo < hoje).length,
+    turmas: rows('trein', 'turmas').length
+  };
+  if (nivel(req.user, 'ocor') !== 'none') {
+    const a = rows('ocor', 'acoes');
+    out.ocor = { acoesAtrasadas: a.filter(r => aberto(r.data) && r.data.prazo && r.data.prazo < hoje).length, ocorrencias: rows('ocor', 'ocorrencias').length };
+  }
+  res.json(out);
+});
+
+/* ---------- administração: backup e importação ---------- */
+function importar(mod, body) {
+  const cols = MODS[mod].cols; let n = 0;
+  const t = db.transaction(() => {
+    if (Array.isArray(body?.docs)) {
+      for (const d of body.docs) if (cols.includes(d.col) && ID_RE.test(String(d.id)) && isObj(d.data)) { Q.put.run(mod + ':' + d.col, d.id, JSON.stringify(d.data), Date.now()); n++; }
+    } else {
+      const src = isObj(body?.docs) ? body.docs : body;
+      for (const c of cols) for (const [id, d] of Object.entries(src?.[c] || {})) if (ID_RE.test(id) && isObj(d)) { Q.put.run(mod + ':' + c, id, JSON.stringify(d), Date.now()); n++; }
+    }
+  });
+  t();
+  return n;
+}
+app.post('/api/admin/import/:mod', auth, admin, (req, res) => {
+  if (!MODS[req.params.mod]) return res.status(404).json({ erro: 'Módulo inexistente.' });
+  const n = importar(req.params.mod, req.body);
+  for (const c of MODS[req.params.mod].cols) emit(req.params.mod, c);
+  res.json({ ok: true, importados: n });
+});
+app.get('/api/admin/backup', auth, admin, (req, res) => {
+  res.set('Content-Disposition', `attachment; filename="backup-ssma-${new Date().toISOString().slice(0, 10)}.json"`);
+  res.json({
+    geradoEm: new Date().toISOString(),
+    modulos: Object.fromEntries(Object.entries(MODS).map(([m, c]) => [m, Object.fromEntries(c.cols.map(k => [k, Object.fromEntries(rows(m, k).map(r => [r.id, r.data]))]))])),
+    usuarios: db.prepare('SELECT id,nome,email,papel,perms,ativo FROM users').all()
+  });
+});
+
+/* ---------- cópia diária do banco ---------- */
+async function backupDiario() {
+  try {
+    const f = path.join(BK, `ssma-${new Date().toISOString().slice(0, 10)}.db`);
+    if (!fs.existsSync(f)) await db.backup(f);
+    const all = fs.readdirSync(BK).filter(x => x.startsWith('ssma-')).sort();
+    for (const x of all.slice(0, -14)) fs.rmSync(path.join(BK, x), { force: true });
+  } catch (e) { console.error('[backup]', e.message); }
+}
+setTimeout(backupDiario, 5000); setInterval(backupDiario, 6 * 3600e3);
+
+/* ---------- app ---------- */
+app.get('/healthz', (req, res) => res.json({ ok: true }));
+app.use(express.static(path.join(__dirname, 'public'), {
+  setHeaders: (res, p) => { if (/\.(html|js)$|manifest\.webmanifest$/.test(p)) res.set('Cache-Control', 'no-cache'); }
+}));
+app.get('*', (req, res) => req.path.startsWith('/api/') ? res.status(404).json({ erro: 'Rota inexistente.' }) : res.sendFile(path.join(__dirname, 'public', 'index.html')));
+
+app.listen(PORT, () => console.log(`SESMT unificado rodando na porta ${PORT} — dados em ${DATA}`));

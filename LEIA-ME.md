@@ -1,74 +1,81 @@
-# Controle de Treinamentos — AA Alternativa (SESMT)
+# SESMT · AA Alternativa — 3 sistemas em 1 app
 
-Versão própria do sistema, para rodar no seu servidor com o EasyPanel e instalar no celular como app.
+Um único app com **login único** e três módulos:
 
-## O que tem nesta pasta
+| Módulo | Endereço | Origem |
+|---|---|---|
+| Portal (início, usuários, backup) | `/` | novo |
+| Inspeção de Extintores | `/extintores/` | AA-Extintores-EasyPanel |
+| Controle de Treinamentos | `/treinamentos/` | controle-treinamentos-easypanel |
+| Ocorrências SSMA | `/ocorrencias/` | ocorrencias-ssma-easypanel |
 
-| Arquivo | Para que serve |
-|---|---|
-| `Dockerfile` | Receita que o EasyPanel usa para montar o app |
-| `server.js` | Servidor (guarda os dados, senhas e anexos) |
-| `package.json` | Identificação do app Node.js |
-| `public/` | O app em si (telas, logo, ícones, instalação no celular) |
-| `seed/` | Seus dados atuais: 48 turmas, ajustes de colaboradores e treinamentos externos. Entram no primeiro uso. |
-| `.env.example` | Modelo das variáveis (senhas) |
-| `docker-compose.yml` | Só para testar no computador (opcional) |
-| `anexos_para_reenviar.csv` | Lista dos PDFs que estavam anexados, para anexar de novo |
+As telas de cada módulo são as mesmas de antes. No computador há uma barra de módulos no topo; no celular, uma barra fixa embaixo.
 
-## Subir no EasyPanel
+## Permissões
 
-1. **Coloque a pasta no GitHub** (repositório privado). Suba todos os arquivos desta pasta, inclusive `seed/` e `public/`.
-2. No EasyPanel: **Create Project** → dentro do projeto, **+ Service → App**. Nome: `treinamentos`.
-3. Aba **Source**: escolha **GitHub**, selecione o repositório e a branch `main`.
-   - Sem GitHub? Use **Upload** e envie o `.zip` desta pasta.
-4. Aba **Build**: escolha **Dockerfile** (caminho `Dockerfile`).
-5. Aba **Environment**: cole e troque as senhas:
+Cada pessoa entra com **e-mail e senha** e recebe, **por módulo**, um destes níveis:
+
+- **Sem acesso**: o módulo some para ela e o servidor recusa qualquer pedido.
+- **Ver**: consulta tudo, sem alterar nada.
+- **Editar**: registra, altera, anexa e exclui naquele módulo.
+
+**Administrador** edita tudo, cadastra pessoas, muda permissões, baixa o backup completo e importa dados.
+Quem cadastra e muda permissões: portal → **Usuários e permissões**.
+
+## Subir no EasyPanel (um único serviço)
+
+1. Suba esta pasta inteira em um repositório do GitHub (privado), com `public/`, `seed/` e `tools/`.
+2. No EasyPanel: **+ Service → App**, nome `ssma`. **Source**: GitHub, branch `main`. **Build**: Dockerfile.
+3. **Environment** (veja `.env.example`):
    ```
-   ADMIN_PASSWORD=sua-senha-forte-do-sesmt
-   VIEW_PASSWORD=
-   SESSION_SECRET=um-texto-longo-e-aleatorio-qualquer
+   ADMIN_NAME=Karolinne - SESMT
+   ADMIN_EMAIL=seu.email@aaalternativa.com.br
+   ADMIN_PASSWORD=uma-senha-forte
+   APP_SECRET=um-texto-longo-e-aleatorio
    ```
-   - `ADMIN_PASSWORD`: senha para registrar e alterar (só o SESMT).
-   - `VIEW_PASSWORD`: deixe vazio para quem tiver o link só ver. Preencha se quiser exigir senha também para ver.
-6. Aba **Mounts** → **Add Volume**: Name `dados`, Mount Path **`/data`**.
-   **Importante:** sem esse volume, os dados e anexos somem a cada atualização.
-7. Aba **Domains**: adicione o domínio (ex.: `treinamentos.suaempresa.com.br`) com **HTTPS ligado**, porta **3000**.
-8. Clique em **Deploy**. Em 1–2 minutos o sistema abre no domínio.
+   Esses `ADMIN_*` só são usados no primeiro start, para criar o administrador.
+4. **Mounts → Add Volume**: caminho **`/data`**. Sem ele, tudo some a cada atualização.
+5. **Domains**: seu domínio, porta **3000**, HTTPS ligado.
+6. **Deploy**, abra o domínio e entre com o e-mail e a senha do passo 3.
+
+## Seus dados atuais
+
+No primeiro start o app já carrega os dados que estavam nos pacotes: 36 equipamentos, 2 inspeções e 9 NCs com as 7 fotos de extintores, e 48 turmas, colaboradores e externos de treinamentos. **Ocorrências começa vazio.**
+
+Esses dados são uma fotografia do dia em que os pacotes foram gerados. Se os sistemas antigos continuaram recebendo registros, traga o que há de mais novo (com fotos e PDFs) pelo script abaixo, que pode rodar quantas vezes precisar.
+
+**Trazer o volume antigo, com anexos e usuários**
+
+1. No serviço antigo, anote onde está o volume. No novo serviço, em **Mounts**, adicione o volume antigo como **somente leitura** em `/antigo-ext`, `/antigo-trein` ou `/antigo-ocor`.
+2. Abra o **Console** do novo serviço e rode, conforme o sistema:
+   ```
+   node tools/migrar-volume.js ext   /antigo-ext
+   node tools/migrar-volume.js trein /antigo-trein
+   node tools/migrar-volume.js ocor  /antigo-ocor
+   ```
+3. Em Ocorrências, os **usuários antigos vêm com a mesma senha e o mesmo id**, então "Minhas ações" e os responsáveis continuam certos. Eles ficam só com acesso a Ocorrências; libere os outros módulos em Usuários e permissões.
+4. Depois de conferir, desligue os 3 serviços antigos.
+
+**Sem acesso ao volume antigo (só os registros, sem fotos)**: portal → **Dados e backup** → **Importar dados de um backup**. Aceita o JSON de backup dos sistemas antigos.
+
+**Treinamentos:** os 71 PDFs não estavam no pacote antigo. Só voltam pelo script acima ou anexando de novo (use `seed/trein/anexos_para_reenviar.csv`).
 
 ## Instalar no celular
 
-- **Android (Chrome):** abra o link → menu ⋮ → **Instalar app** (ou "Adicionar à tela inicial").
-- **iPhone (Safari):** abra o link → botão Compartilhar → **Adicionar à Tela de Início**.
+- **Android (Chrome):** menu ⋮ → **Instalar app**.
+- **iPhone (Safari):** Compartilhar → **Adicionar à Tela de Início**.
 
-O ícone com o logo aparece na tela e o sistema abre em tela cheia, como um app.
-Precisa de HTTPS (passo 7) para a instalação funcionar.
-
-## Uso
-
-- Sem senha: todos veem painel, turmas, colaboradores, externos e PDI.
-- **Entrar (SESMT)** no topo → digite a `ADMIN_PASSWORD` → libera cadastrar, editar, anexar e excluir. Fica logado por 30 dias naquele aparelho.
-- Alterações aparecem na hora para quem está com o sistema aberto.
-
-## Anexos (listas de presença e certificados)
-
-Os 71 PDFs que estavam anexados no claude.ai **não vieram** neste pacote. Os registros das turmas foram
-mantidos, então o nome do arquivo antigo continua aparecendo, mas ao abrir aparece "Arquivo não encontrado".
-Use o `anexos_para_reenviar.csv` (abre no Excel) para saber o que anexar de novo em cada turma,
-remova o item antigo e anexe o PDF novamente.
+Precisa de HTTPS. Um único ícone abre o portal com os três módulos.
 
 ## Backup
 
-- Logado como SESMT, acesse `https://seu-dominio/api/backup` para baixar todos os dados em um arquivo.
-- No EasyPanel também dá para fazer backup do volume `/data` (pasta `db/` = dados, `uploads/` = PDFs).
-
-## Atualizar o app depois
-
-Troque os arquivos no GitHub e clique em **Deploy** de novo. Os dados ficam no volume `/data` e não se perdem.
-Os arquivos de `seed/` só são usados na primeira vez (quando o volume está vazio).
+- Cópia automática diária do banco em `/data/backups` (guarda as 14 mais recentes).
+- Portal → **Dados e backup** → backup completo (JSON). Cada módulo também tem o seu, para quem edita.
+- Para copiar tudo, inclusive fotos e PDFs, copie o volume `/data`.
 
 ## Testar no computador (opcional)
 
 ```
-docker compose up --build
+cp .env.example .env     # edite as senhas
+docker compose up -d     # abre em http://localhost:3000
 ```
-Abra http://localhost:3000 — senha de teste: `sesmt123`.

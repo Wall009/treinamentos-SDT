@@ -1,0 +1,101 @@
+{
+ "claudinei-alexandre-da-silva": {
+  "atualizadoEm": 1797364400000,
+  "exige": [
+   "NR-11 — Operação Segura de Empilhadeira e Rebocador"
+  ],
+  "nome": "Claudinei Alexandre da Silva",
+  "por": ""
+ },
+ "cristiana-de-souza-neves-do-nascimento": {
+  "atualizadoEm": 1797364400000,
+  "exige": [
+   "NR-12 — Segurança na Operação de Máquinas e Equipamentos"
+  ],
+  "nome": "Cristiana de Souza Neves do Nascimento",
+  "por": ""
+ },
+ "diogo-lenon-silva-feliz": {
+  "atualizadoEm": 1797365800000,
+  "desligado": true,
+  "nome": "Diogo Lenon Silva Feliz",
+  "obs": "Desligado antes de aplicar os demais treinamentos.",
+  "por": ""
+ },
+ "francisco-tiago-nascimento-de-souza": {
+  "atualizadoEm": 1797366300000,
+  "nome": "Francisco Tiago Nascimento de Souza",
+  "por": "",
+  "semPesquisa": true
+ },
+ "glaucio-gama": {
+  "atualizadoEm": 1797366200000,
+  "nome": "Glaucio Gama",
+  "por": "",
+  "semPesquisa": true
+ },
+ "icaro-henrique-gregorio": {
+  "atualizadoEm": 1797364000000,
+  "exige": [
+   "NR-11 — Operação Segura de Empilhadeira e Rebocador"
+  ],
+  "nome": "Icaro Henrique Gregório",
+  "obs": "Ajudante com NR-11 para adaptação/troca de função",
+  "por": ""
+ },
+ "joana-darc-da-silva-pereira": {
+  "atualizadoEm": 1797364400000,
+  "exige": [
+   "NR-11 — Operação Segura de Empilhadeira e Rebocador"
+  ],
+  "nome": "Joana Darc da Silva Pereira",
+  "obs": "Não atua mais na prensa: NR-12 não se aplica",
+  "por": ""
+ },
+ "joanderson-oliveira-santos": {
+  "atualizadoEm": 1797366100000,
+  "nome": "Joanderson Oliveira Santos",
+  "por": "",
+  "semPesquisa": true
+ },
+ "jose-braz-alves-nunes": {
+  "atualizadoEm": 1797364400000,
+  "exige": [
+   "NR-11 — Operação Segura de Empilhadeira e Rebocador"
+  ],
+  "nome": "Jose Braz Alves Nunes",
+  "por": ""
+ },
+ "josenilton-santos-dos-reis": {
+  "atualizadoEm": 1797364000000,
+  "exige": [
+   "NR-11 — Operação Segura de Empilhadeira e Rebocador"
+  ],
+  "nome": "Josenilton Santos dos Reis",
+  "obs": "Ajudante com NR-11 para adaptação/troca de função",
+  "por": ""
+ },
+ "jovenilton-santos-dos-reis": {
+  "atualizadoEm": 1797364100000,
+  "exige": [],
+  "nome": "Jovenilton Santos dos Reis",
+  "obs": "",
+  "por": ""
+ },
+ "michael-basilio-de-oliveira": {
+  "atualizadoEm": 1797364400000,
+  "exige": [
+   "NR-11 — Operação Segura de Empilhadeira e Rebocador"
+  ],
+  "nome": "Michael Basílio de Oliveira",
+  "por": ""
+ },
+ "raimundo-manoel-nascimento-carvalho": {
+  "atualizadoEm": 1797364400000,
+  "exige": [
+   "NR-11 — Operação Segura de Empilhadeira e Rebocador"
+  ],
+  "nome": "Raimundo Manoel Nascimento Carvalho",
+  "por": ""
+ }
+}

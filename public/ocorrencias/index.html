@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gestão de Ocorrências SSMA</title>
+<meta name="theme-color" content="#416B44">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Ocorrências">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sóbrio, operacional, de SESMT — clareza antes de enfeite.
+   IDEA: o quadro de gestão à vista do SESMT + a ficha de investigação de acidente.
+   PICTURE: pirâmide de Bird viva e o contador "dias sem acidente com afastamento".
+   COLOUR and TYPE: verde AA 416B44 dominante, branco, amarelo de segurança F2B705, vermelho só p/ crítico; Inter Tight + Inter.
+   LAYOUT: barra verde com abas; painel com contador grande + pirâmide; listas em tabela; ficha da ocorrência em abas. */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f3,#0f1411);--pn:light-dark(#fff,#18201b);--ink:light-dark(#18211b,#e7ece8);--mu:light-dark(#5d6b61,#9aa89f);--ln:light-dark(#dde3de,#2a352e);--g:#416B44;--gd:light-dark(#2f4f32,#7fb083);--y:#F2B705;--r:light-dark(#b3261e,#ff6b5e);--o:light-dark(#d9640b,#ff9a4d);--ok:light-dark(#2e7d32,#6fcf75);--soft:light-dark(#eef3ee,#1f2a22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{font-size:16px;background:var(--pn);border:1px solid var(--ln);border-radius:8px;padding:9px 11px;width:100%;min-height:42px}
+textarea{min-height:76px;resize:vertical}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.btn{border:0;border-radius:8px;padding:10px 16px;min-height:42px;background:var(--g);color:#fff;font-weight:600;cursor:pointer;white-space:nowrap}
+.btn.sec{background:var(--soft);color:var(--ink);border:1px solid var(--ln)}.btn.dan{background:var(--r);color:#fff}.btn.sm{padding:6px 11px;min-height:34px;font-size:13px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--g);color:#fff;padding:calc(12px + env(safe-area-inset-top)) max(4vw,14px,env(safe-area-inset-right)) 0 max(4vw,14px,env(safe-area-inset-left));position:sticky;top:0;z-index:20}
+.tr{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:14px}.logo{background:#fff;border-radius:10px;padding:5px 10px;display:flex;flex:none}.logo img{height:46px;width:auto;display:block}@media(max-width:600px){.logo img{height:36px}}.brand h1{font-size:20px}.brand small{opacity:.8;display:block;font-size:12px}
+.nav{display:flex;gap:2px;overflow-x:auto;margin-top:10px}
+.nav a{color:#fff;text-decoration:none;padding:10px 14px;border-radius:8px 8px 0 0;font-weight:500;white-space:nowrap;opacity:.85;flex:none}
+.nav a.on{background:var(--bg);color:var(--ink);opacity:1}
+.bdg{background:var(--y);color:#1a1a1a;border-radius:99px;font-size:11px;font-weight:700;padding:1px 7px;margin-left:5px}
+.wrap{max-width:1240px;margin:0 auto;padding:22px max(4vw,14px) 60px}
+.note{background:light-dark(#fff8dc,#2e2810);border:1px solid light-dark(#f0dc8c,#5a4c17);border-radius:10px;padding:10px 14px;margin-bottom:16px;font-size:14px}
+.card{background:var(--pn);border:1px solid var(--ln);border-radius:12px;padding:18px}
+.muted{color:var(--mu)}.sm{font-size:13px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}
+label.f{display:block;font-size:13px;font-weight:600;color:var(--mu)}label.f>*{margin-top:4px}
+.full{grid-column:1/-1}
+.pill{display:inline-block;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:600;white-space:nowrap;background:var(--soft)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;font-weight:500;opacity:0;pointer-events:none;transition:opacity .2s;z-index:60;max-width:90vw}
+#toast.on{opacity:1}
+</style>
+<header class="top">
+  <div class="tr">
+    <div class="brand">
+      <span class="logo"><img src="/logo.png" alt="Grupo AA Alternativa"></span>
+      <div><h1>Ocorrências SSMA</h1><small>Registro, investigação e plano de ação</small></div>
+    </div>
+    <div class="row"><span id="who" class="sm" style="opacity:.9"></span><button class="btn sm" id="bSair" data-act="sair" style="background:rgba(255,255,255,.15)" hidden>Sair</button><button class="btn" style="background:var(--y);color:#1a1a1a" data-act="novaOc" id="bNova">+ Nova ocorrência</button></div>
+  </div>
+  <nav class="nav" id="nav">
+    <a href="#painel" data-v="painel">Painel</a>
+    <a href="#ocorrencias" data-v="ocorrencias">Ocorrências</a>
+    <a href="#acoes" data-v="acoes">Plano de ação</a>
+    <a href="#minhas" data-v="minhas">Minhas ações<span class="bdg" id="bMinhas" hidden></span></a>
+    <a href="#config" data-v="config">Configurações</a>
+  </nav>
+</header>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:16px}
+@media(max-width:820px){.hero{grid-template-columns:1fr}}
+.dsa{background:var(--g);color:#fff;border-radius:14px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;min-height:250px}
+.dsa .n{font:700 clamp(64px,11vw,124px)/.95 "Inter Tight",sans-serif;letter-spacing:-2px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+.kpis div{background:rgba(255,255,255,.12);border-radius:10px;padding:10px}.kpis b{display:block;font:700 24px "Inter Tight",sans-serif}.kpis span{font-size:12px;opacity:.85}
+.pyr{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:6px 14px;align-items:center}
+.pyr .lv{height:40px;margin:0 auto;display:grid;place-items:center;color:#fff;font:700 18px "Inter Tight",sans-serif;clip-path:polygon(9% 0,91% 0,100% 100%,0 100%)}
+.pyr .lv.t{clip-path:polygon(50% 0,50% 0,100% 100%,0 100%);padding-top:12px}
+.pyr .lb{font-size:13px;line-height:1.25}
+.bars{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;align-items:end;height:170px;margin-top:10px}
+.bars .c{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;font-size:11px;color:var(--mu)}
+.bars .b{background:var(--g);border-radius:4px 4px 0 0;position:relative;min-height:2px}
+.bars .b i{position:absolute;bottom:0;left:0;right:0;background:var(--r);border-radius:0}
+.bars .v{font-weight:600;color:var(--ink);font-size:12px}
+.hrow{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3em;gap:8px;align-items:center;margin:7px 0;font-size:13px}
+.hrow .t{height:12px;background:var(--soft);border-radius:6px;overflow:hidden}.hrow .t i{display:block;height:100%;border-radius:6px}
+.hrow b{text-align:right}
+</style>
+<main class="wrap" id="main" aria-live="polite">
+  <div class="card muted">Carregando dados…</div>
+</main>
+
+<style>
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:12px;color:var(--mu);font-weight:600;padding:8px;border-bottom:1px solid var(--ln);white-space:nowrap}
+td{padding:10px 8px;border-bottom:1px solid var(--ln);vertical-align:top}
+tr.clk{cursor:pointer}tr.clk:hover td{background:var(--soft)}
+.tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--ln);margin:14px 0 18px}
+.tabs button{background:none;border:0;padding:10px 14px;border-bottom:3px solid transparent;font-weight:600;color:var(--mu);cursor:pointer;white-space:nowrap;min-height:44px;flex:none}
+.tabs button.on{color:var(--ink);border-color:var(--y)}
+.steps{display:flex;gap:4px;flex-wrap:wrap;margin-top:12px}
+.steps span{flex:1 1 110px;text-align:center;font-size:12px;font-weight:600;padding:7px 4px;background:var(--soft);color:var(--mu);clip-path:polygon(0 0,92% 0,100% 50%,92% 100%,0 100%,8% 50%)}
+.steps span.on{background:var(--g);color:#fff}.steps span.done{background:light-dark(#cfe0d0,#2c4430);color:var(--ink)}
+.mx{display:grid;grid-template-columns:auto repeat(5,minmax(0,1fr));gap:3px;font-size:11px;max-width:380px}
+.mx button{border:0;aspect-ratio:1.5;border-radius:4px;font-weight:700;cursor:pointer;color:#1a1a1a}
+.mx button.sel{outline:3px solid var(--ink);outline-offset:1px}
+.mx .ax{display:grid;place-items:center;color:var(--mu);font-weight:600}
+.fish{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,.8fr);gap:10px;align-items:stretch}
+.fish .sp{grid-column:1/4;height:6px;background:var(--g);border-radius:3px;align-self:center;position:relative}
+.fish .hd{grid-row:2;grid-column:4;background:var(--r);color:#fff;border-radius:10px;padding:10px;font-weight:600;font-size:13px;display:grid;place-items:center;text-align:center}
+.fish label{grid-row:auto}
+@media(max-width:700px){.fish{grid-template-columns:1fr}.fish .sp{display:none}.fish .hd{grid-column:1;grid-row:auto}}
+.why{display:grid;grid-template-columns:2.6em minmax(0,1fr);gap:8px;align-items:center;margin-bottom:8px}
+.why b{background:var(--y);color:#1a1a1a;border-radius:8px;text-align:center;padding:9px 0;font-size:13px}
+.ev{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.ev a{display:block;border:1px solid var(--ln);border-radius:10px;overflow:hidden;background:var(--soft);text-decoration:none;color:var(--ink);font-size:12px}
+.ev img{width:100%;height:110px;object-fit:cover;display:block}.ev span{display:block;padding:6px 8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hist li{margin-bottom:8px;font-size:14px}.hist time{color:var(--mu);font-size:12px;margin-right:6px;white-space:nowrap}
+.acard{border:1px solid var(--ln);border-left:5px solid var(--g);border-radius:10px;padding:14px;background:var(--pn);margin-bottom:10px}
+.acard.late{border-left-color:var(--r)}.acard.done{border-left-color:var(--ok);opacity:.85}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:50;display:flex;align-items:flex-start;justify-content:center;padding:4vh 12px;overflow-y:auto}
+.md{background:var(--pn);border-radius:14px;width:min(760px,100%);padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.md h2{font-size:22px;margin-bottom:14px}
+.pp{position:relative}.pp-l{position:absolute;left:0;right:0;top:100%;background:var(--pn);border:1px solid var(--ln);border-radius:8px;z-index:5;max-height:220px;overflow:auto;box-shadow:0 8px 24px rgba(0,0,0,.15)}
+.pp-l button{display:block;width:100%;text-align:left;background:none;border:0;padding:10px 12px;cursor:pointer;min-height:44px}.pp-l button:hover{background:var(--soft)}
+.cm{background:var(--soft);border-radius:8px;padding:8px 10px;margin-bottom:6px;font-size:14px}
+pre.msg{white-space:pre-wrap;background:var(--soft);border-radius:8px;padding:10px;font:13px/1.5 Inter,sans-serif}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mu);font-size:12px}.stack td:empty{display:none}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<style>
+#login{position:fixed;inset:0;z-index:80;background:var(--g);display:grid;place-items:center;padding:20px}
+#login[hidden]{display:none}
+#login form{background:var(--pn);border-radius:16px;padding:28px 24px;width:min(400px,100%);box-shadow:0 20px 60px rgba(0,0,0,.25)}
+#login .lg{background:#fff;border-radius:10px;padding:8px 12px;display:inline-flex;margin-bottom:16px}#login .lg img{height:54px}
+#login h2{font-size:24px;margin-bottom:4px}#login label{margin-top:12px}#lErr{color:var(--r);font-size:14px;min-height:20px;margin:10px 0 0}
+</style>
+<div id="login" hidden>
+ <form id="fLogin" autocomplete="on">
+  <span class="lg"><img src="/logo.png" alt="Grupo AA Alternativa"></span>
+  <h2>Ocorrências SSMA</h2><p class="muted sm" style="margin:0">Entre com o e-mail e a senha fornecidos pelo SESMT.</p>
+  <label class="f">E-mail<input type="email" name="email" autocomplete="username" required></label>
+  <label class="f">Senha<input type="password" name="senha" autocomplete="current-password" required></label>
+  <p id="lErr" role="alert"></p>
+  <button class="btn" style="width:100%;margin-top:6px">Entrar</button>
+ </form>
+</div>
+<script src="/shell.js" data-mod="ocor"></script>
+<script>
+/* Camada de dados: conversa com o servidor (API REST + eventos em tempo real) */
+{
+let ME=null,USERS=[],rdy;const ready=new Promise(r=>rdy=r);
+const api=async(m,u,b,h)=>{const o={method:m,credentials:'same-origin',headers:h||{}};if(b!==undefined){if(b instanceof Blob){o.body=b}else{o.body=JSON.stringify(b);o.headers['Content-Type']='application/json'}}
+ const r=await fetch(u,o);let j=null;try{j=await r.json()}catch(e){}
+ if(r.status===401){location.replace('/');throw{code:'unavailable',message:'Sessão expirada'}}
+ if(!r.ok)throw{code:r.status===403||r.status===400?'invalid_argument':'unavailable',message:j?.erro||'Erro '+r.status};return j};
+window.__api=api;
+const showLogin=()=>{location.replace('/')};
+async function loadUsers(){try{USERS=(await api('GET','/api/users')).filter(u=>u.ativo!==false)}catch(e){}}
+/* tempo real */
+const subs={};let es;
+function events(){try{es=new EventSource('/api/ocor/events');es.addEventListener('change',ev=>{try{const c=JSON.parse(ev.data).col;(subs[c]||[]).forEach(f=>f());if(c==='users')loadUsers()}catch(e){}});}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')Object.values(subs).flat().forEach(f=>f())});
+const snap=(id,d)=>({id,exists:!!d,data:()=>d,metadata:{fromCache:false,hasPendingWrites:false}});
+const newId=()=>{const a=new Uint8Array(12);crypto.getRandomValues(a);return Array.from(a,b=>b.toString(16).padStart(2,'0')).join('')};
+function docRef(col,id){const u=`/api/ocor/col/${col}/${id}`;return{id,path:col+'/'+id,
+ get:async()=>{const j=await api('GET',u);return snap(id,j.exists?j.data:undefined)},
+ set:d=>api('PUT',u,d).then(()=>{}),update:d=>api('PATCH',u,d).then(()=>{}),delete:()=>api('DELETE',u).then(()=>{}),
+ onSnapshot(next,err){const f=()=>api('GET',u).then(j=>next(snap(id,j.exists?j.data:undefined))).catch(e=>err&&err(e));(subs[col]=subs[col]||[]).push(f);f();return()=>{subs[col]=subs[col].filter(x=>x!==f)}}}}
+function colRef(col){return{path:col,doc:id=>docRef(col,id||newId()),
+ add:async d=>{const r=docRef(col,newId());await r.set(d);return r},
+ get:async()=>{const L=await api('GET','/api/ocor/col/'+col);const docs=L.map(x=>snap(x.id,x.data));return{docs,size:docs.length,empty:!docs.length,metadata:{fromCache:false}}},
+ onSnapshot(next,err){let busy=false,again=false;const f=async()=>{if(busy){again=true;return}busy=true;try{const L=await api('GET','/api/ocor/col/'+col);const docs=L.map(x=>snap(x.id,x.data));next({docs,size:docs.length,empty:!docs.length,docChanges:()=>[],metadata:{fromCache:false,hasPendingWrites:false}})}catch(e){err&&e.code!=='unavailable'&&err(e)}busy=false;if(again){again=false;f()}};
+  (subs[col]=subs[col]||[]).push(f);f();return()=>{subs[col]=subs[col].filter(x=>x!==f)}}}}
+const DB={collection:p=>colRef(p),doc:p=>{const [c,i]=p.split('/');return docRef(c,i)}};
+window.ME_ADMIN=()=>!!(window.__ME&&window.__ME.papel==='admin');
+const USER={id:async()=>ME.id,isOwner:async()=>ME.papel==='admin',canEdit:async()=>ME.papel==='admin',can:async()=>ME.papel==='admin',me:async()=>({id:ME.id,name:ME.nome}),
+ profiles:async ids=>Object.fromEntries(ids.map(i=>{const u=USERS.find(x=>x.id===i);return[i,{id:i,name:u?u.nome:''}]})),
+ search:async q=>{q=(q||'').toLowerCase();return USERS.filter(u=>u.ativo!==false&&(!q||(u.nome+' '+(u.email||'')).toLowerCase().includes(q))).map(u=>({id:u.id,name:u.nome,email:u.email}))}};
+const ASSETS={upload:async f=>api('POST','/api/ocor/upload',f,{'Content-Type':f.type||'application/octet-stream','X-Filename':encodeURIComponent(f.name||'arquivo')})};
+const DL={save:async({filename,data})=>{const b=data instanceof Blob?data:new Blob([data],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=filename;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}};
+const ADMIN={list:()=>api('GET','/api/users'),create:d=>api('POST','/api/users',d),update:(id,d)=>api('PATCH','/api/users/'+id,d),senha:d=>api('POST','/api/me/senha',d),reload:loadUsers};
+window.claude={use:async n=>{await ready;return({db:DB,user:USER,assets:ME.papel==='admin'?ASSETS:null,downloads:DL,admin:ADMIN})[n]??null}};
+(async()=>{try{const m=await window.__MEP;ME={id:m.id,nome:m.nome,email:m.email,papel:m.perms.ocor==='edit'?'admin':'viewer',admin:m.papel==='admin'};await loadUsers();events();rdy()}catch(e){showLogin()}})();
+}
+</script>
+<div id="ovl"></div>
+<div id="toast" role="status"></div>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`};
+const pd=s=>{if(!s||!/^\d{4}-\d{2}-\d{2}$/.test(s))return null;const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const fd=s=>{const d=pd(s);return d?`${pad(d.getDate())}/${pad(d.getMonth()+1)}/${d.getFullYear()}`:'—'};
+const fts=ms=>{try{return new Date(ms).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})}catch(e){return ''}};
+const ymdOf=ms=>{const d=new Date(ms);return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`};
+const ddiff=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
+const fmt=(n,d=0)=>Number(n).toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
+
+const TIPOS=[
+ {k:'cpt',n:'Acidente com afastamento',c:'#b3261e'},
+ {k:'spt',n:'Acidente sem afastamento',c:'#d9640b'},
+ {k:'ps',n:'Primeiros socorros',c:'#e09a00'},
+ {k:'traj',n:'Acidente de trajeto',c:'#8e4fb3'},
+ {k:'dano',n:'Incidente / Dano material',c:'#c9a400'},
+ {k:'amb',n:'Ocorrência ambiental',c:'#2f7ea8'},
+ {k:'qa',n:'Quase acidente',c:'#416B44'},
+ {k:'desvio',n:'Desvio / Condição insegura',c:'#6b8f6e'}];
+const TP=k=>TIPOS.find(t=>t.k===k)||{k,n:k||'—',c:'#888'};
+const ST_OC=['Aberta','Em investigação','Plano de ação','Em verificação','Encerrada'];
+const ST_AC=['Pendente','Em andamento','Concluída','Cancelada'];
+const TP_AC=['Corretiva','Preventiva','Abrangência'];
+const M6=[['metodo','Método'],['maquina','Máquina'],['maoobra','Mão de obra'],['material','Material'],['meio','Meio ambiente'],['medida','Medida']];
+const MESES=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+
+const S={ocs:[],acs:[],cfg:{},ld:{o:false,a:false},me:null,canW:true,admin:false,names:{},asked:new Set(),
+ view:'painel',sel:null,tab:'registro',f:{q:'',tipo:'',st:'',ano:String(new Date().getFullYear()),local:''},af:{q:'',st:'abertas'},
+ db:null,user:null,assets:null,dl:null,stale:false,nodb:false};
+
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),2600)};
+const nm=(id,fb)=>(id&&S.names[id])||fb||(id?'Usuário':'—');
+const risk=(p,s)=>{const v=(p||0)*(s||0);if(!v)return{v:0,n:'Não avaliado',c:'var(--soft)'};if(v<=4)return{v,n:'Baixo',c:'#8fd19e'};if(v<=9)return{v,n:'Moderado',c:'#ffe082'};if(v<=16)return{v,n:'Alto',c:'#ffab66'};return{v,n:'Crítico',c:'#ff7b72'}};
+const telN=t=>{let d=String(t||'').replace(/\D/g,'');if(d.startsWith('0'))d=d.replace(/^0+/,'');if(d.length===10||d.length===11)d='55'+d;return d.length>=12?d:''};
+const telF=t=>{const d=telN(t);if(!d)return '';const n=d.slice(2);return `(${n.slice(0,2)}) ${n.length===9+2?n.slice(2,7)+'-'+n.slice(7):n.slice(2,6)+'-'+n.slice(6)}`};
+const lastTel=(id,nome)=>{const a=[...S.acs].sort((x,y)=>(y.criadoEm||0)-(x.criadoEm||0)).find(x=>x.respTel&&((id&&x.respId===id)||(!id&&nome&&(x.respNome||'').toLowerCase()===nome.toLowerCase())));return a?a.respTel:''};
+const acOpen=a=>a.status==='Pendente'||a.status==='Em andamento';
+const acLate=a=>acOpen(a)&&a.prazo&&a.prazo<today();
+const ocAcs=id=>S.acs.filter(a=>a.ocId===id);
+const canEditAc=a=>S.canW&&(S.admin||a.respId===S.me||a.criadoPor===S.me);
+const stPill=s=>{const m={'Aberta':'#b3261e','Em investigação':'#d9640b','Plano de ação':'#c9a400','Em verificação':'#2f7ea8','Encerrada':'#2e7d32','Pendente':'#d9640b','Em andamento':'#2f7ea8','Concluída':'#2e7d32','Cancelada':'#888'};return `<span class="pill"><span class="dot" style="background:${m[s]||'#888'}"></span>${esc(s)}</span>`};
+const tpPill=k=>{const t=TP(k);return `<span class="pill"><span class="dot" style="background:${t.c}"></span>${esc(t.n)}</span>`};
+const opts=(arr,v,ph)=>(ph!==undefined?`<option value="">${esc(ph)}</option>`:'')+arr.map(o=>{const [k,n]=Array.isArray(o)?o:[o,o];return `<option value="${esc(k)}"${String(k)===String(v)?' selected':''}>${esc(n)}</option>`}).join('');
+
+/* ---------- nomes ---------- */
+async function resolveNames(){
+  if(!S.user)return;
+  const ids=new Set();
+  S.ocs.forEach(o=>{ids.add(o.criadoPor);(o.hist||[]).forEach(h=>ids.add(h.by))});
+  S.acs.forEach(a=>{ids.add(a.respId);ids.add(a.criadoPor);(a.coms||[]).forEach(c=>ids.add(c.by));if(a.efic)ids.add(a.efic.by)});
+  const need=[...ids].filter(i=>i&&typeof i==='string'&&!S.asked.has(i));
+  if(!need.length)return;
+  need.forEach(i=>S.asked.add(i));
+  try{const ps=await S.user.profiles(need);let ch=false;for(const i of need){const n=ps?.[i]?.name||'';if(n){S.names[i]=n;ch=true}}if(ch)render()}catch(e){}
+}
+
+/* ---------- escrita ---------- */
+async function guard(fn,ok){
+  if(!S.db){toast('Sem conexão com o banco de dados.');return false}
+  try{await fn();if(ok)toast(ok);return true}
+  catch(e){const c=e?.code;if(c==='invalid_argument'){S.canW=false;toast(e?.message||'Somente o SESMT pode alterar os dados.');render()}else if(c==='quota_exceeded')toast('Limite de armazenamento atingido: '+(e.message||''));else toast('Não foi possível salvar. Tente novamente.');return false}
+}
+const H=(arr,t)=>[...(arr||[]),{ts:Date.now(),by:S.me,t}].slice(-150);
+function saveOc(id,patch,txt,ok){const o=S.ocs.find(x=>x.id===id);if(!o)return;const p={...patch,atualizadoEm:Date.now()};if(txt)p.hist=H(o.hist,txt);return guard(()=>S.db.collection('ocorrencias').doc(id).update(p),ok)}
+function saveAc(id,patch,txt,ok){const a=S.acs.find(x=>x.id===id);if(!a)return;const p={...patch,atualizadoEm:Date.now()};if(txt)p.coms=H(a.coms,txt);return guard(()=>S.db.collection('acoes').doc(id).update(p),ok)}
+function nextCode(ano){let mx=0;S.ocs.forEach(o=>{const m=/^OC-(\d{4})-(\d+)$/.exec(o.codigo||'');if(m&&m[1]===String(ano))mx=Math.max(mx,+m[2])});return `OC-${ano}-${String(mx+1).padStart(3,'0')}`}
+function nextAc(){let mx=0;S.acs.forEach(a=>{const m=/^AC-(\d+)$/.exec(a.codigo||'');if(m)mx=Math.max(mx,+m[1])});return `AC-${String(mx+1).padStart(4,'0')}`}
+
+/* ---------- render ---------- */
+function render(){
+  const v=S.view;
+  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v||(v==='oc'&&a.dataset.v==='ocorrencias')));
+  const mine=S.acs.filter(a=>a.respId&&a.respId===S.me&&acOpen(a)).length;
+  const b=$('#bMinhas');b.hidden=!mine;b.textContent=mine;
+  $('#bNova').disabled=!S.canW||!S.db;$('#bNova').hidden=!S.canW;
+  let pre='';
+  if(S.nodb)pre=`<div class="note">Não foi possível conectar ao servidor. Verifique sua internet e recarregue a página.</div>`;
+  else if(S.stale)pre=`<div class="note">Ainda não foi possível carregar os dados. Verifique a conexão; a página continua tentando.</div>`;
+  else if(!S.canW)pre=`<div class="note">Você está no modo <b>visualização</b>. O registro de ocorrências e a atualização das ações são feitos pelo SESMT. Para enviar a evidência de uma ação sua, responda a mensagem do SESMT com foto ou documento.</div>`;
+  const f={painel:vPainel,ocorrencias:vLista,oc:vOc,acoes:vAcoes,minhas:vMinhas,config:vConfig}[v]||vPainel;
+  $('#main').innerHTML=pre+f();
+  resolveNames();
+}
+
+function yearOcs(){return S.ocs.filter(o=>(o.data||'').startsWith(S.f.ano))}
+function anos(){const s=new Set([String(new Date().getFullYear())]);S.ocs.forEach(o=>o.data&&s.add(o.data.slice(0,4)));return [...s].sort().reverse()}
+
+function vPainel(){
+  if(!S.ld.o)return `<div class="card muted">Carregando…</div>`;
+  const yo=yearOcs(),ano=S.f.ano,t=today();
+  const cpts=S.ocs.filter(o=>o.tipo==='cpt'&&o.data).sort((a,b)=>b.data.localeCompare(a.data));
+  const dsa=cpts.length?ddiff(cpts[0].data,t):null;
+  const abertas=S.ocs.filter(o=>o.status!=='Encerrada').length;
+  const aAb=S.acs.filter(acOpen),aLate=S.acs.filter(acLate);
+  const conc=S.acs.filter(a=>a.status==='Concluída'&&a.prazo);
+  const noPrazo=conc.length?Math.round(100*conc.filter(a=>(a.concluidoEm?ymdOf(a.concluidoEm):t)<=a.prazo).length/conc.length):null;
+  const hht=(S.cfg.hht?.[ano]||[]).reduce((s,x)=>s+(+x||0),0);
+  const nCpt=yo.filter(o=>o.tipo==='cpt').length,nSpt=yo.filter(o=>o.tipo==='spt').length;
+  const dias=yo.filter(o=>o.tipo==='cpt').reduce((s,o)=>s+(o.envolvidos||[]).reduce((q,e)=>q+(+e.dias||0),0)+(+o.diasDebitados||0),0);
+  const tf=hht?nCpt*1e6/hht:null,tfs=hht?nSpt*1e6/hht:null,tg=hht?dias*1e6/hht:null;
+  const cnt=k=>yo.filter(o=>Array.isArray(k)?k.includes(o.tipo):o.tipo===k).length;
+  const lv=[['cpt','Com afastamento','#b3261e',30],['spt','Sem afastamento','#d9640b',46],['ps','Primeiros socorros','#e09a00',62],[['dano','amb','traj'],'Danos, ambientais e trajeto','#c9a400',79],[['qa','desvio'],'Quase acidentes e desvios','#416B44',96]];
+  const pyr=lv.map((l,i)=>`<div class="lv${i?'':' t'}" style="width:${l[3]}%;background:${l[2]}">${cnt(l[0])}</div><div class="lb"><b>${esc(l[1])}</b></div>`).join('');
+  const pm=MESES.map((m,i)=>{const mo=yo.filter(o=>+o.data.slice(5,7)===i+1);return{m,n:mo.length,a:mo.filter(o=>['cpt','spt','traj'].includes(o.tipo)).length}});
+  const mx=Math.max(1,...pm.map(x=>x.n));
+  const bars=pm.map(x=>`<div class="c"><span class="v">${x.n||''}</span><div class="b" style="height:${x.n/mx*100}%"><i style="height:${x.n?x.a/x.n*100:0}%"></i></div><span>${x.m}</span></div>`).join('');
+  const byT=TIPOS.map(tp=>({tp,n:yo.filter(o=>o.tipo===tp.k).length})).filter(x=>x.n).sort((a,b)=>b.n-a.n);
+  const mt=Math.max(1,...byT.map(x=>x.n));
+  const locs={};yo.forEach(o=>{const l=(o.local||'Sem local').trim();locs[l]=(locs[l]||0)+1});
+  const byL=Object.entries(locs).sort((a,b)=>b[1]-a[1]).slice(0,6),ml=Math.max(1,...byL.map(x=>x[1]));
+  const late=aLate.sort((a,b)=>a.prazo.localeCompare(b.prazo)).slice(0,6);
+  return `
+  <div class="row" style="justify-content:space-between;margin-bottom:14px"><h2 style="font-size:28px">Painel de SSMA ${esc(ano)}</h2>
+   <label class="row sm">Ano <select id="fAno" style="width:auto">${opts(anos(),ano)}</select></label></div>
+  <section class="hero">
+   <div class="dsa">
+    <div><div class="sm" style="opacity:.85">Dias sem acidente com afastamento</div>
+     <div class="n">${dsa===null?'—':fmt(dsa)}</div>
+     <div class="sm" style="opacity:.85">${dsa===null?'Nenhum acidente com afastamento registrado.':'Último: '+esc(fd(cpts[0].data))+' · '+esc(cpts[0].codigo||'')}</div></div>
+    <div class="kpis">
+     <div><b>${yo.length}</b><span>ocorrências no ano</span></div>
+     <div><b>${abertas}</b><span>em aberto (todas)</span></div>
+     <div><b style="color:${aLate.length?'#ffd54f':'#fff'}">${aLate.length}</b><span>ações vencidas</span></div>
+     <div><b>${aAb.length}</b><span>ações em aberto</span></div>
+     <div><b>${noPrazo===null?'—':noPrazo+'%'}</b><span>ações concluídas no prazo</span></div>
+     <div><b>${tf===null?'—':fmt(tf,2)}</b><span>TF c/ afast. · TG ${tg===null?'—':fmt(tg,0)}</span></div>
+    </div>
+   </div>
+   <div class="card"><h3 style="font-size:18px">Pirâmide de ocorrências (Bird) · ${esc(ano)}</h3>
+    <p class="muted sm" style="margin:4px 0 14px">Quanto mais larga a base de quase acidentes e desvios relatados, mais cedo se age antes do acidente.</p>
+    <div class="pyr">${pyr}</div></div>
+  </section>
+  <div class="grid g2" style="margin-top:16px">
+   <div class="card"><h3 style="font-size:17px">Ocorrências por mês</h3><p class="sm muted" style="margin:4px 0 0"><span class="dot" style="background:var(--r)"></span>acidentes (com, sem afastamento e trajeto) <span class="dot" style="background:var(--g);margin-left:10px"></span>demais</p><div class="bars">${bars}</div></div>
+   <div class="card"><h3 style="font-size:17px">Por tipo</h3>${byT.length?byT.map(x=>`<div class="hrow"><span>${esc(x.tp.n)}</span><span class="t"><i style="width:${x.n/mt*100}%;background:${x.tp.c}"></i></span><b>${x.n}</b></div>`).join(''):'<p class="muted">Sem ocorrências neste ano.</p>'}</div>
+   <div class="card"><h3 style="font-size:17px">Locais com mais ocorrências</h3>${byL.length?byL.map(([l,n])=>`<div class="hrow"><span>${esc(l)}</span><span class="t"><i style="width:${n/ml*100}%;background:var(--g)"></i></span><b>${n}</b></div>`).join(''):'<p class="muted">Sem dados.</p>'}</div>
+   <div class="card"><h3 style="font-size:17px">Taxas (NBR 14280) · ${esc(ano)}</h3>
+    ${hht?`<table><tbody>
+     <tr><td>HHT acumulado</td><td style="text-align:right"><b>${fmt(hht)}</b></td></tr>
+     <tr><td>TF com afastamento (${nCpt} acid.)</td><td style="text-align:right"><b>${fmt(tf,2)}</b></td></tr>
+     <tr><td>TF sem afastamento (${nSpt} acid.)</td><td style="text-align:right"><b>${fmt(tfs,2)}</b></td></tr>
+     <tr><td>TG (${fmt(dias)} dias perdidos + debitados)</td><td style="text-align:right"><b>${fmt(tg,0)}</b></td></tr></tbody></table>`
+     :`<p class="muted">Informe as horas-homem trabalhadas (HHT) de cada mês em <a href="#config">Configurações</a> para calcular TF e TG.</p>`}</div>
+  </div>
+  <div class="card" style="margin-top:16px"><div class="row" style="justify-content:space-between"><h3 style="font-size:17px">Ações vencidas</h3><a href="#acoes" class="sm">Ver plano de ação completo</a></div>
+   ${late.length?`<table class="stack"><thead><tr><th>Ação</th><th>Ocorrência</th><th>Responsável</th><th>Prazo</th><th>Atraso</th></tr></thead><tbody>${late.map(a=>`<tr class="clk" data-act="abrirAc" data-id="${esc(a.id)}"><td>${esc(a.oque)}</td><td>${esc(a.ocCodigo)}</td><td>${esc(nm(a.respId,a.respNome))}</td><td>${fd(a.prazo)}</td><td style="color:var(--r);font-weight:600">${ddiff(a.prazo,t)} dias</td></tr>`).join('')}</tbody></table>`:'<p class="muted">Nenhuma ação vencida. Bom trabalho.</p>'}</div>`;
+}
+
+function filtOcs(){
+  const f=S.f,q=f.q.trim().toLowerCase();
+  return S.ocs.filter(o=>(!f.ano||(o.data||'').startsWith(f.ano))&&(!f.tipo||o.tipo===f.tipo)&&(!f.st||o.status===f.st)&&(!f.local||(o.local||'')===f.local)
+   &&(!q||[o.codigo,o.descricao,o.local,o.setor,(o.envolvidos||[]).map(e=>e.nome).join(' ')].join(' ').toLowerCase().includes(q)))
+   .sort((a,b)=>(b.data||'').localeCompare(a.data||'')||(b.criadoEm||0)-(a.criadoEm||0));
+}
+function vLista(){
+  if(!S.ld.o)return `<div class="card muted">Carregando…</div>`;
+  const L=filtOcs(),locs=[...new Set(S.ocs.map(o=>o.local).filter(Boolean))].sort();
+  return `<div class="row" style="justify-content:space-between;margin-bottom:12px"><h2 style="font-size:28px">Ocorrências</h2>
+   <div class="row"><button class="btn sec sm" data-act="csvOc">Exportar Excel (CSV)</button></div></div>
+  <div class="card" style="margin-bottom:14px"><div class="fgrid">
+   <label class="f">Buscar<input id="fq" value="${esc(S.f.q)}" placeholder="Código, descrição, local, envolvido"></label>
+   <label class="f">Ano<select id="fAno2">${opts(anos(),S.f.ano,'Todos')}</select></label>
+   <label class="f">Tipo<select id="fTipo">${opts(TIPOS.map(t=>[t.k,t.n]),S.f.tipo,'Todos')}</select></label>
+   <label class="f">Situação<select id="fSt">${opts(ST_OC,S.f.st,'Todas')}</select></label>
+   <label class="f">Local<select id="fLoc">${opts(locs,S.f.local,'Todos')}</select></label></div></div>
+  ${L.length?`<div class="card" style="padding:6px 10px"><table class="stack"><thead><tr><th>Código</th><th>Data</th><th>Tipo</th><th>Local</th><th>Descrição</th><th>Risco</th><th>Ações</th><th>Situação</th></tr></thead><tbody>
+  ${L.map(o=>{const r=risk(o.prob,o.sev),ac=ocAcs(o.id),ab=ac.filter(acOpen).length,lt=ac.filter(acLate).length;
+   return `<tr class="clk" data-act="abrirOc" data-id="${esc(o.id)}"><td><b>${esc(o.codigo)}</b></td><td style="white-space:nowrap">${fd(o.data)}</td><td>${tpPill(o.tipo)}</td><td>${esc(o.local)}</td><td>${esc((o.descricao||'').slice(0,110))}${(o.descricao||'').length>110?'…':''}</td><td><span class="pill" style="background:${r.c};color:#1a1a1a">${esc(r.n)}</span></td><td style="white-space:nowrap">${ac.length?`${ab} abertas${lt?` · <b style="color:var(--r)">${lt} venc.</b>`:''}`:'—'}</td><td>${stPill(o.status)}</td></tr>`}).join('')}
+  </tbody></table></div><p class="sm muted">${L.length} ocorrência(s).</p>`
+  :`<div class="card"><h3>Nenhuma ocorrência encontrada</h3><p class="muted">${S.ocs.length?'Ajuste os filtros acima.':'Registre a primeira ocorrência pelo botão “+ Nova ocorrência”.'}</p></div>`}`;
+}
+
+function vOc(){
+  const o=S.ocs.find(x=>x.id===S.sel);
+  if(!o)return S.ld.o?`<div class="card"><h3>Ocorrência não encontrada</h3><p><a href="#ocorrencias">Voltar à lista</a></p></div>`:`<div class="card muted">Carregando…</div>`;
+  const si=ST_OC.indexOf(o.status),ac=ocAcs(o.id),r=risk(o.prob,o.sev);
+  const tabs=[['registro','Registro'],['envolvidos',`Envolvidos (${(o.envolvidos||[]).length})`],['analise','Análise de causa'],['plano',`Plano de ação (${ac.length})`],['evid',`Evidências (${(o.fotos||[]).length})`],['hist','Histórico']];
+  const body={registro:tRegistro,envolvidos:tEnv,analise:tAnalise,plano:tPlano,evid:tEvid,hist:tHist}[S.tab]||tRegistro;
+  return `<p class="sm"><a href="#ocorrencias">← Ocorrências</a></p>
+  <div class="card">
+   <div class="row" style="justify-content:space-between;align-items:flex-start">
+    <div><div class="row">${tpPill(o.tipo)}<span class="pill" style="background:${r.c};color:#1a1a1a">Risco: ${esc(r.n)}${r.v?' ('+r.v+')':''}</span></div>
+     <h2 style="font-size:30px;margin-top:8px">${esc(o.codigo)} · ${esc(o.local||'Sem local')}</h2>
+     <p class="muted" style="margin:4px 0 0">${fd(o.data)}${o.hora?' às '+esc(o.hora):''} · registrada por ${esc(nm(o.criadoPor))}</p></div>
+    <div class="row">${S.canW?`<label class="f" style="min-width:190px">Situação<select data-st="${esc(o.id)}">${opts(ST_OC,o.status)}</select></label>`:stPill(o.status)}
+     <button class="btn sec sm" data-act="msgOc" data-id="${esc(o.id)}">Alerta de segurança</button></div>
+   </div>
+   <div class="steps">${ST_OC.map((s,i)=>`<span class="${i===si?'on':i<si?'done':''}">${esc(s)}</span>`).join('')}</div>
+  </div>
+  <div class="tabs" role="tablist">${tabs.map(([k,n])=>`<button role="tab" class="${S.tab===k?'on':''}" data-act="tab" data-t="${k}">${esc(n)}</button>`).join('')}</div>
+  ${body(o)}`;
+}
+const dis=()=>S.canW?'':' disabled';
+function tRegistro(o){
+  return `<form class="card" id="fReg" data-id="${esc(o.id)}"><div class="fgrid">
+   <label class="f">Tipo<select name="tipo"${dis()}>${opts(TIPOS.map(t=>[t.k,t.n]),o.tipo)}</select></label>
+   <label class="f">Data<input type="date" name="data" value="${esc(o.data)}"${dis()}></label>
+   <label class="f">Hora<input type="time" name="hora" value="${esc(o.hora)}"${dis()}></label>
+   <label class="f">Unidade / Cliente<input name="unidade" value="${esc(o.unidade)}" list="dlUn"${dis()}></label>
+   <label class="f">Local<input name="local" value="${esc(o.local)}" list="dlLoc"${dis()}></label>
+   <label class="f">Setor / Atividade<input name="setor" value="${esc(o.setor)}"${dis()}></label>
+   <label class="f full">Descrição da ocorrência<textarea name="descricao" rows="4"${dis()}>${esc(o.descricao)}</textarea></label>
+   <label class="f full">Ação imediata tomada<textarea name="acaoImediata"${dis()}>${esc(o.acaoImediata)}</textarea></label>
+   <label class="f">CAT emitida?<select name="cat"${dis()}>${opts([['nao','Não / não se aplica'],['sim','Sim']],o.cat?'sim':'nao')}</select></label>
+   <label class="f">Nº da CAT<input name="catNum" value="${esc(o.catNum)}"${dis()}></label>
+   <label class="f">Dias debitados (NBR 14280)<input type="number" min="0" name="diasDebitados" value="${esc(o.diasDebitados||'')}"${dis()}></label>
+  </div>${dl()}
+  ${S.canW?`<div class="row" style="margin-top:14px;justify-content:space-between"><button class="btn">Salvar registro</button>${S.admin?`<button type="button" class="btn dan sm" data-act="delOc" data-id="${esc(o.id)}">Excluir ocorrência</button>`:''}</div>`:''}</form>`;
+}
+function dl(){const u=[...new Set(S.ocs.map(o=>o.unidade).filter(Boolean))],l=[...new Set(S.ocs.map(o=>o.local).filter(Boolean))];return `<datalist id="dlUn">${u.map(x=>`<option value="${esc(x)}">`).join('')}</datalist><datalist id="dlLoc">${l.map(x=>`<option value="${esc(x)}">`).join('')}</datalist>`}
+function tEnv(o){
+  const E=o.envolvidos||[];
+  return `<div class="card">${E.length?`<table class="stack"><thead><tr><th>Nome</th><th>Função</th><th>Vínculo</th><th>Lesão / dano</th><th>Parte do corpo</th><th>Dias perdidos</th><th></th></tr></thead><tbody>
+   ${E.map((e,i)=>`<tr><td><b>${esc(e.nome)}</b></td><td>${esc(e.funcao)}</td><td>${esc(e.vinculo)}</td><td>${esc(e.lesao)}</td><td>${esc(e.parte)}</td><td>${esc(e.dias||0)}</td><td>${S.canW?`<button class="btn sec sm" data-act="delEnv" data-i="${i}">Remover</button>`:''}</td></tr>`).join('')}</tbody></table>`:'<p class="muted">Nenhum envolvido cadastrado. Para quase acidentes e desvios, cadastre quem relatou ou presenciou, se quiser.</p>'}
+  ${S.canW?`<form id="fEnv" data-id="${esc(o.id)}" style="margin-top:16px;border-top:1px solid var(--ln);padding-top:16px"><h3 style="font-size:16px;margin-bottom:10px">Adicionar envolvido</h3><div class="fgrid">
+   <label class="f">Nome<input name="nome" required></label><label class="f">Função<input name="funcao"></label>
+   <label class="f">Vínculo<select name="vinculo">${opts(['Próprio','Terceiro','Visitante','Cliente'])}</select></label>
+   <label class="f">Lesão / dano<input name="lesao" placeholder="Ex.: corte, entorse"></label><label class="f">Parte do corpo<input name="parte"></label>
+   <label class="f">Dias perdidos<input type="number" min="0" name="dias" value="0"></label></div>
+   <button class="btn" style="margin-top:12px">Adicionar</button></form>`:''}</div>`;
+}
+function tAnalise(o){
+  const w=o.whys||[],ish=o.ish||{},r=risk(o.prob,o.sev);
+  let mx='<span></span>'+[1,2,3,4,5].map(s=>`<span class="ax">S${s}</span>`).join('');
+  for(let p=5;p>=1;p--){mx+=`<span class="ax">P${p}</span>`+[1,2,3,4,5].map(s=>{const k=risk(p,s);return `<button type="button" title="Probabilidade ${p} × Severidade ${s}" style="background:${k.c}" class="${o.prob===p&&o.sev===s?'sel':''}" data-act="pxs" data-p="${p}" data-s="${s}"${dis()}>${p*s}</button>`}).join('')}
+  return `<form id="fAn" data-id="${esc(o.id)}"><div class="grid g2">
+   <div class="card"><h3 style="font-size:17px;margin-bottom:4px">5 Porquês</h3><p class="muted sm" style="margin:0 0 12px">Pergunte “por quê?” a partir do fato até chegar à causa que, eliminada, impede a repetição.</p>
+    ${[0,1,2,3,4].map(i=>`<div class="why"><b>${i+1}º</b><input name="w${i}" value="${esc(w[i])}" placeholder="Por que ${i?'isso aconteceu':'a ocorrência aconteceu'}?"${dis()}></div>`).join('')}</div>
+   <div class="card"><h3 style="font-size:17px;margin-bottom:4px">Classificação do risco (potencial)</h3><p class="muted sm" style="margin:0 0 12px">Clique na célula: probabilidade (P) × severidade potencial (S). Atual: <b>${esc(r.n)}${r.v?' · '+r.v:''}</b></p><div class="mx">${mx}</div></div>
+  </div>
+  <div class="card" style="margin-top:16px"><h3 style="font-size:17px;margin-bottom:12px">Diagrama de Ishikawa (6M)</h3>
+   <div class="fish">${M6.slice(0,3).map(([k,n])=>`<label class="f">${n}<textarea name="i_${k}" rows="2"${dis()}>${esc(ish[k])}</textarea></label>`).join('')}<span></span>
+    <div class="sp"></div><div class="hd">${esc(TP(o.tipo).n)}</div>
+    ${M6.slice(3).map(([k,n])=>`<label class="f">${n}<textarea name="i_${k}" rows="2"${dis()}>${esc(ish[k])}</textarea></label>`).join('')}</div></div>
+  <div class="card" style="margin-top:16px"><label class="f">Causa raiz (conclusão da investigação)<textarea name="causaRaiz" rows="3" placeholder="Obrigatório para liberar o plano de ação"${dis()}>${esc(o.causaRaiz)}</textarea></label>
+   ${S.canW?`<button class="btn" style="margin-top:12px">Salvar análise</button>`:''}</div></form>`;
+}
+function acRow(a){const lt=acLate(a);return `<tr class="clk" data-act="abrirAc" data-id="${esc(a.id)}"><td><b>${esc(a.codigo)}</b></td><td>${esc(a.oque)}</td><td>${esc(a.tipo)}</td><td>${esc(nm(a.respId,a.respNome))}</td><td style="white-space:nowrap;${lt?'color:var(--r);font-weight:600':''}">${fd(a.prazo)}</td><td>${stPill(a.status)}${a.efic?.res?`<br><span class="sm muted">${esc(a.efic.res)}</span>`:''}</td></tr>`}
+function tPlano(o){
+  const ac=ocAcs(o.id).sort((a,b)=>(a.prazo||'').localeCompare(b.prazo||''));
+  const lib=!!(o.causaRaiz||'').trim();
+  return `<div class="card"><div class="row" style="justify-content:space-between;margin-bottom:10px"><h3 style="font-size:17px">Ações de tratativa</h3>
+   ${S.canW?`<button class="btn" data-act="novaAc" data-id="${esc(o.id)}"${lib?'':' disabled'}>+ Nova ação</button>`:''}</div>
+   ${lib?'':`<div class="note">Conclua a <b>causa raiz</b> na aba Análise de causa para liberar o cadastro de ações (ações ligadas às causas). Ações imediatas já tomadas ficam no campo “Ação imediata” do registro.</div>`}
+   ${ac.length?`<table class="stack"><thead><tr><th>Código</th><th>O que fazer</th><th>Tipo</th><th>Responsável</th><th>Prazo</th><th>Situação</th></tr></thead><tbody>${ac.map(acRow).join('')}</tbody></table>`:'<p class="muted">Nenhuma ação cadastrada.</p>'}</div>`;
+}
+function tEvid(o){
+  const F=o.fotos||[];
+  return `<div class="card">${F.length?`<div class="ev">${F.map((f,i)=>{const u='/_blob/'+encodeURIComponent(f.id);return `<div><a href="${u}" target="_blank" rel="noopener">${(f.tipo||'').startsWith('image/')?`<img src="${u}" alt="${esc(f.nome)}" loading="lazy">`:'<div style="height:110px;display:grid;place-items:center;font-weight:700">PDF / arquivo</div>'}<span>${esc(f.nome)}</span></a>${S.canW?`<button class="btn sec sm" style="margin-top:4px;width:100%" data-act="delFoto" data-i="${i}">Remover</button>`:''}</div>`}).join('')}</div>`:'<p class="muted">Nenhuma evidência anexada.</p>'}
+   ${S.assets&&S.canW?`<label class="f" style="margin-top:14px">Anexar fotos ou documentos (imagem ou PDF)<input type="file" id="upOc" data-id="${esc(o.id)}" accept="image/*,application/pdf" multiple></label>`:`<p class="sm muted" style="margin-top:12px">${S.canW?'O envio de arquivos não está disponível para o seu nível de acesso.':''}</p>`}</div>`;
+}
+function tHist(o){const h=[...(o.hist||[])].reverse();return `<div class="card"><ul class="hist">${h.map(x=>`<li><time>${esc(fts(x.ts))}</time><b>${esc(nm(x.by))}</b> — ${esc(x.t)}</li>`).join('')||'<li class="muted">Sem histórico.</li>'}</ul></div>`}
+
+function filtAcs(){
+  const f=S.af,q=f.q.trim().toLowerCase();
+  return S.acs.filter(a=>(f.st==='todas'||(f.st==='abertas'&&acOpen(a))||(f.st==='vencidas'&&acLate(a))||(f.st==='concluidas'&&a.status==='Concluída')||(f.st==='verificar'&&a.status==='Concluída'&&!a.efic?.res))
+   &&(!q||[a.codigo,a.oque,a.ocCodigo,nm(a.respId,a.respNome)].join(' ').toLowerCase().includes(q)))
+   .sort((a,b)=>(a.prazo||'9').localeCompare(b.prazo||'9'));
+}
+function vAcoes(){
+  if(!S.ld.a)return `<div class="card muted">Carregando…</div>`;
+  const L=filtAcs(),c=k=>S.acs.filter(k).length;
+  const chips=[['abertas','Em aberto',c(acOpen)],['vencidas','Vencidas',c(acLate)],['verificar','Verificar eficácia',c(a=>a.status==='Concluída'&&!a.efic?.res)],['concluidas','Concluídas',c(a=>a.status==='Concluída')],['todas','Todas',S.acs.length]];
+  return `<div class="row" style="justify-content:space-between;margin-bottom:12px"><h2 style="font-size:28px">Plano de ação</h2><button class="btn sec sm" data-act="csvAc">Exportar Excel (CSV)</button></div>
+  <div class="row" style="margin-bottom:12px">${chips.map(([k,n,v])=>`<button class="btn sm ${S.af.st===k?'':'sec'}" data-act="afSt" data-k="${k}">${n} · ${v}</button>`).join('')}</div>
+  <div class="card" style="margin-bottom:14px"><label class="f">Buscar<input id="afq" value="${esc(S.af.q)}" placeholder="Ação, ocorrência ou responsável"></label></div>
+  ${L.length?`<div class="card" style="padding:6px 10px"><table class="stack"><thead><tr><th>Código</th><th>O que fazer</th><th>Tipo</th><th>Responsável</th><th>Prazo</th><th>Situação</th></tr></thead><tbody>${L.map(acRow).join('')}</tbody></table></div>`:`<div class="card"><p class="muted">Nenhuma ação neste filtro. As ações são criadas dentro de cada ocorrência, na aba Plano de ação.</p></div>`}`;
+}
+function vMinhas(){
+  if(!S.ld.a)return `<div class="card muted">Carregando…</div>`;
+  const M=S.acs.filter(a=>a.respId&&a.respId===S.me).sort((a,b)=>(acOpen(b)-acOpen(a))||(a.prazo||'9').localeCompare(b.prazo||'9'));
+  const ab=M.filter(acOpen),t=today();
+  return `<h2 style="font-size:28px">Minhas ações</h2><p class="muted" style="margin:4px 0 16px">${ab.length?`Você tem ${ab.length} ação(ões) em aberto${M.filter(acLate).length?`, ${M.filter(acLate).length} vencida(s)`:''}.`:'Nenhuma ação em aberto atribuída a você.'}</p>
+  ${M.map(a=>{const lt=acLate(a),dn=!acOpen(a),o=S.ocs.find(x=>x.id===a.ocId);
+   return `<div class="acard ${lt?'late':dn?'done':''}"><div class="row" style="justify-content:space-between;align-items:flex-start"><div><div class="sm muted">${esc(a.codigo)} · ${esc(a.ocCodigo)} · ${esc(a.tipo)}</div><h3 style="font-size:18px;margin:4px 0">${esc(a.oque)}</h3>
+    <div class="sm">${o?esc(TP(o.tipo).n)+' em '+esc(o.local||'—'):''}</div></div>
+    <div style="text-align:right">${stPill(a.status)}<div class="sm" style="margin-top:6px;${lt?'color:var(--r);font-weight:600':''}">Prazo ${fd(a.prazo)}${lt?` · ${ddiff(a.prazo,t)} dias de atraso`:''}</div></div></div>
+    <div class="row" style="margin-top:10px">${!dn&&S.canW?`${a.status==='Pendente'?`<button class="btn sec sm" data-act="acStatus" data-id="${esc(a.id)}" data-s="Em andamento">Iniciar</button>`:''}<button class="btn sm" data-act="abrirAc" data-id="${esc(a.id)}" data-concluir="1">Concluir com evidência</button>`:''}
+     <button class="btn sec sm" data-act="abrirAc" data-id="${esc(a.id)}">Detalhes e comentários</button></div></div>`}).join('')}
+  ${S.me?'':'<p class="muted">Faça login para ver as ações atribuídas a você.</p>'}`;
+}
+function vConfig(){
+  const ano=S.f.ano,h=S.cfg.hht?.[ano]||[];
+  return `<h2 style="font-size:28px;margin-bottom:14px">Configurações</h2>
+  <div class="grid g2"><form class="card" id="fHht"><h3 style="font-size:17px">Horas-homem trabalhadas (HHT) · <select id="fAno3" style="width:auto;display:inline-block">${opts(anos(),ano)}</select></h3>
+   <p class="muted sm">Base para TF = acidentes × 1.000.000 ÷ HHT e TG = dias perdidos e debitados × 1.000.000 ÷ HHT.</p>
+   <div class="fgrid" style="grid-template-columns:repeat(auto-fit,minmax(110px,1fr))">${MESES.map((m,i)=>`<label class="f">${m}<input type="number" min="0" step="1" name="m${i}" value="${esc(h[i]||'')}"${S.admin?'':' disabled'}></label>`).join('')}</div>
+   ${S.admin?'<button class="btn" style="margin-top:12px">Salvar HHT</button>':'<p class="sm muted">Somente editores alteram as configurações.</p>'}</form>
+  <form class="card" id="fSenha"><h3 style="font-size:17px">Minha senha</h3><div class="fgrid" style="margin-top:10px">
+   <label class="f">Senha atual<input type="password" name="atual" autocomplete="current-password" required></label>
+   <label class="f">Nova senha (mín. 8)<input type="password" name="nova" minlength="8" autocomplete="new-password" required></label></div>
+   <button class="btn" style="margin-top:12px">Alterar senha</button></form></div>
+  ${S.admin?vUsuarios():''}`;
+}
+
+function vUsuarios(){
+  return `<div class="card" style="margin-top:16px"><div class="row" style="justify-content:space-between"><h3 style="font-size:17px">Usuários e permissões</h3><a class="btn sec sm" style="text-decoration:none" href="/api/ocor/backup">Baixar backup (JSON)</a></div>
+   <p class="muted sm">O cadastro de pessoas e o nível de acesso (sem acesso, ver ou editar) de cada módulo ficam no portal inicial, em “Usuários e permissões”, e valem para Extintores, Treinamentos e Ocorrências.</p>
+   ${ME_ADMIN()?'<a class="btn" style="text-decoration:none;display:inline-block;margin-top:6px" href="/#usuarios">Abrir usuários e permissões</a>':'<p class="muted sm">Peça ao administrador para alterar acessos.</p>'}</div>`;
+}
+async function loadUsuarios(){}
+
+/* ---------- modais ---------- */
+const close=()=>{$('#ovl').innerHTML=''};
+function modal(html){$('#ovl').innerHTML=`<div class="ov" data-act="ovBg"><div class="md" role="dialog" aria-modal="true">${html}</div></div>`;const f=$('#ovl input,#ovl select,#ovl textarea');f&&f.focus()}
+function mNovaOc(){
+  modal(`<h2>Nova ocorrência</h2><form id="fNova"><div class="fgrid">
+   <label class="f">Tipo *<select name="tipo" required>${opts(TIPOS.map(t=>[t.k,t.n]),'', 'Selecione')}</select></label>
+   <label class="f">Data *<input type="date" name="data" value="${today()}" required></label>
+   <label class="f">Hora<input type="time" name="hora"></label>
+   <label class="f">Unidade / Cliente<input name="unidade" list="dlUn"></label>
+   <label class="f">Local *<input name="local" list="dlLoc" required placeholder="Ex.: Transbordo, Oficina"></label>
+   <label class="f">Setor / Atividade<input name="setor"></label>
+   <label class="f full">O que aconteceu? *<textarea name="descricao" rows="4" required></textarea></label>
+   <label class="f full">Ação imediata tomada<textarea name="acaoImediata"></textarea></label>
+   <label class="f">Nome do envolvido<input name="enome"></label><label class="f">Função<input name="efuncao"></label>
+   <label class="f">Lesão / dano<input name="elesao"></label></div>${dl()}
+   <div class="row" style="margin-top:16px;justify-content:flex-end"><button type="button" class="btn sec" data-act="close">Cancelar</button><button class="btn">Registrar</button></div></form>`);
+}
+function mNovaAc(ocId){
+  const o=S.ocs.find(x=>x.id===ocId);if(!o)return;
+  const causas=[o.causaRaiz,...(o.whys||[])].filter(x=>x&&x.trim());
+  modal(`<h2>Nova ação · ${esc(o.codigo)}</h2><form id="fAc" data-oc="${esc(ocId)}"><div class="fgrid">
+   <label class="f full">O que será feito? *<textarea name="oque" required rows="2"></textarea></label>
+   <label class="f full">Como será feito<textarea name="como" rows="2"></textarea></label>
+   <label class="f full">Causa tratada<select name="causa">${opts(causas,'')}</select></label>
+   <label class="f">Tipo<select name="tipo">${opts(TP_AC)}</select></label>
+   <label class="f">Prazo *<input type="date" name="prazo" required min="${today()}"></label>
+   <div class="f full pp"><label class="f">Responsável *<input id="ppq" autocomplete="off" placeholder="${S.user?'Digite o nome de uma pessoa da organização':'Nome do responsável'}" required></label><input type="hidden" name="respId" id="ppId"><div id="ppL"></div>
+    <p class="sm muted" style="margin:4px 0 0" id="ppInfo">${S.user?'Escolha da lista para que a pessoa veja a ação em “Minhas ações”. Se não estiver na lista, o nome digitado fica registrado.':''}</p></div>
+   <label class="f">WhatsApp do responsável<input name="respTel" id="ppTel" type="tel" inputmode="tel" placeholder="(11) 91234-5678"></label>
+   <p class="sm muted" style="margin:22px 0 0">Com o número, o aviso da ação vai direto para o WhatsApp da pessoa. Ideal para quem não tem acesso ao sistema.</p>
+  </div><div class="row" style="margin-top:16px;justify-content:flex-end"><button type="button" class="btn sec" data-act="close">Cancelar</button><button class="btn">Criar ação</button></div></form>`);
+}
+let ppT;
+async function ppSearch(q){
+  if(!S.user?.search)return;
+  try{const r=await S.user.search(q);const hits=(Array.isArray(r)?r:r?.results||r?.hits||[]).slice(0,8);const L=$('#ppL');if(!L)return;
+   L.innerHTML=hits.length?`<div class="pp-l">${hits.map(h=>`<button type="button" data-act="pick" data-id="${esc(h.id)}" data-n="${esc(h.name||h.email||'')}">${esc(h.name||'Sem nome')}${h.email?` <span class="sm muted">${esc(h.email)}</span>`:''}</button>`).join('')}</div>`:''}catch(e){}
+}
+function mAc(id,concluir){
+  const a=S.acs.find(x=>x.id===id);if(!a)return;const ed=canEditAc(a),o=S.ocs.find(x=>x.id===a.ocId);
+  const canEf=S.canW&&(S.admin||o?.criadoPor===S.me)&&a.status==='Concluída';
+  modal(`<div class="row" style="justify-content:space-between;align-items:flex-start"><div><div class="sm muted">${esc(a.codigo)} · <a href="#oc-${esc(a.ocId)}" data-act="close">${esc(a.ocCodigo)}</a> · ${esc(a.tipo)}</div><h2 style="margin:4px 0 6px">${esc(a.oque)}</h2></div>${stPill(a.status)}</div>
+   ${a.como?`<p style="margin:0 0 6px"><b>Como:</b> ${esc(a.como)}</p>`:''}${a.causa?`<p class="sm muted" style="margin:0 0 6px">Causa tratada: ${esc(a.causa)}</p>`:''}
+   <p class="sm" style="margin:0 0 14px">Responsável: <b>${esc(nm(a.respId,a.respNome))}</b>${a.respTel?` · WhatsApp ${esc(telF(a.respTel))}`:''} · Prazo: <b style="${acLate(a)?'color:var(--r)':''}">${fd(a.prazo)}</b>${a.concluidoEm?` · Concluída em ${esc(fts(a.concluidoEm))}`:''}</p>
+   ${ed?`<form id="fAcEd" data-id="${esc(a.id)}" class="fgrid" style="border-top:1px solid var(--ln);padding-top:14px">
+    <label class="f">Situação<select name="status">${opts(ST_AC,concluir?'Concluída':a.status)}</select></label>
+    <label class="f">Prazo<input type="date" name="prazo" value="${esc(a.prazo)}"${S.admin||a.criadoPor===S.me?'':' disabled'}></label>
+    <label class="f">WhatsApp do responsável<input name="respTel" type="tel" inputmode="tel" value="${esc(telF(a.respTel))}" placeholder="(11) 91234-5678"></label>
+    <label class="f full">Descrição da conclusão / evidência<textarea name="conclusao" rows="3" placeholder="O que foi feito, onde está a evidência">${esc(a.conclusao)}</textarea></label>
+    ${S.assets?`<label class="f full">Anexar evidência (foto ou PDF)<input type="file" id="upAc" data-id="${esc(a.id)}" accept="image/*,application/pdf" multiple></label>`:''}
+    <div class="full row" style="justify-content:space-between"><button class="btn">Salvar</button>${S.admin?`<button type="button" class="btn dan sm" data-act="delAc" data-id="${esc(a.id)}">Excluir ação</button>`:''}</div></form>`:''}
+   ${(a.fotos||[]).length?`<div class="ev" style="margin-top:12px">${a.fotos.map(f=>{const u='/_blob/'+encodeURIComponent(f.id);return `<a href="${u}" target="_blank" rel="noopener">${(f.tipo||'').startsWith('image/')?`<img src="${u}" alt="${esc(f.nome)}">`:'<div style="height:110px;display:grid;place-items:center;font-weight:700">PDF</div>'}<span>${esc(f.nome)}</span></a>`}).join('')}</div>`:''}
+   ${canEf?`<form id="fEf" data-id="${esc(a.id)}" class="card" style="margin-top:14px;background:var(--soft)"><h3 style="font-size:16px;margin-bottom:8px">Verificação de eficácia</h3><div class="fgrid">
+    <label class="f">Resultado<select name="res">${opts(['Eficaz','Não eficaz'],a.efic?.res||'','Selecione')}</select></label><label class="f full">Observação<input name="obs" value="${esc(a.efic?.obs)}"></label></div>
+    <button class="btn sm" style="margin-top:10px">Registrar verificação</button></form>`:a.efic?.res?`<p class="sm" style="margin-top:12px">Eficácia: <b>${esc(a.efic.res)}</b> por ${esc(nm(a.efic.by))}${a.efic.obs?' — '+esc(a.efic.obs):''}</p>`:''}
+   <h3 style="font-size:16px;margin:18px 0 8px">Comentários e histórico</h3>
+   ${[...(a.coms||[])].reverse().map(c=>`<div class="cm"><span class="sm muted">${esc(fts(c.ts))} · <b>${esc(nm(c.by))}</b></span><br>${esc(c.t)}</div>`).join('')||'<p class="muted sm">Sem comentários.</p>'}
+   ${S.canW?`<form id="fCom" data-id="${esc(a.id)}" class="row" style="margin-top:8px;flex-wrap:nowrap"><input name="t" placeholder="Escreva um comentário" required><button class="btn">Enviar</button></form>`:''}
+   <div class="row" style="margin-top:16px;justify-content:space-between"><button class="btn sec sm" data-act="avisar" data-id="${esc(a.id)}">Avisar responsável</button><button class="btn sec" data-act="close">Fechar</button></div>`);
+}
+function msgAc(a){return `*Ação de SSMA atribuída a você*\n${a.codigo} · Ocorrência ${a.ocCodigo}\nO que fazer: ${a.oque}\nPrazo: ${fd(a.prazo)}\nSituação: ${a.status}\n\n*Atenção:* para a ação ser considerada concluída, é obrigatório comprovar a execução com evidência: *foto ou documento* que mostre o que foi feito (ex.: foto do antes e depois, lista de presença, nota fiscal, ordem de serviço).\n\nQuando concluir, responda esta mensagem enviando a foto ou o documento da evidência para o SESMT registrar.${a.respId?' Você pode acompanhar a situação no sistema de Ocorrências SSMA, aba "Minhas ações".':''}`}
+function msgOc(o){return `*ALERTA DE SEGURANÇA · ${o.codigo}*\n${TP(o.tipo).n} em ${o.local||'—'} (${fd(o.data)})\n\nO que aconteceu: ${o.descricao||''}\n${o.causaRaiz?`\nCausa: ${o.causaRaiz}\n`:''}${o.acaoImediata?`\nAção imediata: ${o.acaoImediata}\n`:''}\nReforce com sua equipe: pare e avalie os riscos antes de iniciar a atividade. Em caso de dúvida, procure o SESMT.`}
+function mMsg(title,txt,tel){const tn=telN(tel);
+  modal(`<h2>${esc(title)}</h2><pre class="msg" id="msgT">${esc(txt)}</pre>
+   <div class="row" style="margin-top:12px"><button class="btn" data-act="copy">Copiar texto</button><a class="btn sec" style="text-decoration:none" href="https://wa.me/${tn}?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">${tn?'Enviar no WhatsApp para '+esc(telF(tn)):'Abrir no WhatsApp'}</a><button class="btn sec" data-act="close">Fechar</button></div>
+   ${tel!==undefined&&!tn?'<p class="sm muted">Sem WhatsApp cadastrado: você escolhe o contato no WhatsApp. Cadastre o número na ação para ir direto.</p>':''}<p class="sm muted">O sistema não envia e-mails sozinho: copie o texto e cole no e-mail ou no WhatsApp.</p>`);
+}
+
+/* ---------- CSV ---------- */
+async function csv(name,rows){
+  const s='﻿'+rows.map(r=>r.map(c=>{const v=String(c??'').replace(/"/g,'""');return /[;"\n\r]/.test(v)?`"${v}"`:v}).join(';')).join('\r\n');
+  if(!S.dl){try{await navigator.clipboard.writeText(s.slice(1));toast('Download indisponível: tabela copiada para colar no Excel.')}catch(e){toast('Exportação indisponível nesta visualização.')}return}
+  try{await S.dl.save({filename:name,data:s})}catch(e){toast('Download cancelado.')}
+}
+const csvOc=()=>csv(`ocorrencias_${today()}.csv`,[['Código','Data','Hora','Tipo','Unidade','Local','Setor','Descrição','Ação imediata','Envolvidos','Dias perdidos','CAT','Nº CAT','Probabilidade','Severidade','Risco','Causa raiz','Situação','Ações abertas','Ações vencidas'],
+ ...filtOcs().map(o=>{const ac=ocAcs(o.id),r=risk(o.prob,o.sev);return [o.codigo,fd(o.data),o.hora,TP(o.tipo).n,o.unidade,o.local,o.setor,o.descricao,o.acaoImediata,(o.envolvidos||[]).map(e=>e.nome).join(', '),(o.envolvidos||[]).reduce((s,e)=>s+(+e.dias||0),0),o.cat?'Sim':'Não',o.catNum,o.prob||'',o.sev||'',r.n,o.causaRaiz,o.status,ac.filter(acOpen).length,ac.filter(acLate).length]})]);
+const csvAc=()=>csv(`plano_de_acao_${today()}.csv`,[['Código','Ocorrência','O que','Como','Causa','Tipo','Responsável','WhatsApp','Prazo','Situação','Vencida','Conclusão','Concluída em','Eficácia'],
+ ...filtAcs().map(a=>[a.codigo,a.ocCodigo,a.oque,a.como,a.causa,a.tipo,nm(a.respId,a.respNome),telF(a.respTel),fd(a.prazo),a.status,acLate(a)?'Sim':'Não',a.conclusao,a.concluidoEm?fts(a.concluidoEm):'',a.efic?.res||''])]);
+
+/* ---------- uploads ---------- */
+async function upload(files){
+  const out=[];
+  for(const f of files){if(f.size>32*1048576){toast(f.name+' passa de 32 MB.');continue}
+   try{const r=await S.assets.upload(f);out.push({id:r.id,nome:f.name.slice(0,120),tipo:r.contentType||f.type})}catch(e){toast('Falha ao enviar '+f.name)}}
+  return out;
+}
+
+/* ---------- eventos ---------- */
+document.addEventListener('click',async e=>{
+  const el=e.target.closest('[data-act]');if(!el)return;const a=el.dataset.act,id=el.dataset.id;
+  if(a==='ovBg'){if(e.target===el)close();return}
+  if(a==='close'){close();return}
+  if(a==='novaOc')return mNovaOc();
+  if(a==='sair'){window.aaLogout();return}
+  if(a==='uAtivo'){const u=(S.usuarios||[]).find(x=>x.id===id);if(!u)return;if(await guard(()=>S.adm.update(id,{ativo:!u.ativo}),u.ativo?'Usuário desativado.':'Usuário reativado.')){await S.adm.reload();loadUsuarios()}return}
+  if(a==='uSenha'){const p=tmpPass();if(await guard(()=>S.adm.update(id,{senha:p})))mMsg('Nova senha gerada','Nova senha de acesso ao sistema de Ocorrências SSMA: '+p+'\nTroque em Configurações → Minha senha após entrar.');return}
+  if(a==='abrirOc'){location.hash='oc-'+id;return}
+  if(a==='tab'){S.tab=el.dataset.t;render();return}
+  if(a==='abrirAc')return mAc(id,el.dataset.concluir);
+  if(a==='novaAc')return mNovaAc(id);
+  if(a==='afSt'){S.af.st=el.dataset.k;render();return}
+  if(a==='csvOc')return csvOc();if(a==='csvAc')return csvAc();
+  if(a==='pick'){$('#ppId').value=id;$('#ppq').value=el.dataset.n;S.names[id]=el.dataset.n;$('#ppL').innerHTML='';$('#ppInfo').textContent='Pessoa selecionada: ela verá a ação em “Minhas ações”.';const tl=lastTel(id,'');if(tl&&!$('#ppTel').value)$('#ppTel').value=telF(tl);return}
+  if(a==='copy'){try{await navigator.clipboard.writeText($('#msgT').textContent);toast('Texto copiado.')}catch(err){toast('Selecione o texto e copie manualmente.')}return}
+  if(a==='avisar'){const x=S.acs.find(z=>z.id===id);x&&mMsg('Avisar responsável',msgAc(x),x.respTel);return}
+  if(a==='msgOc'){const x=S.ocs.find(z=>z.id===id);x&&mMsg('Alerta de segurança',msgOc(x));return}
+  if(a==='pxs'){const p=+el.dataset.p,s=+el.dataset.s;saveOc(S.sel,{prob:p,sev:s},`Risco classificado: P${p} × S${s} = ${p*s} (${risk(p,s).n})`);return}
+  if(a==='delEnv'){const o=S.ocs.find(x=>x.id===S.sel);const E=[...(o.envolvidos||[])];const [r]=E.splice(+el.dataset.i,1);saveOc(o.id,{envolvidos:E},'Envolvido removido: '+(r?.nome||''));return}
+  if(a==='delFoto'){const o=S.ocs.find(x=>x.id===S.sel);const F=[...(o.fotos||[])];const [r]=F.splice(+el.dataset.i,1);saveOc(o.id,{fotos:F},'Evidência removida: '+(r?.nome||''));return}
+  if(a==='acStatus'){saveAc(id,{status:el.dataset.s},'Situação alterada para '+el.dataset.s,'Ação atualizada.');return}
+  if(a==='delOc'){if(el.dataset.ok!=='1'){el.dataset.ok='1';el.textContent='Clique de novo para confirmar';return}
+    const ac=ocAcs(id);const ok=await guard(async()=>{for(const x of ac)await S.db.collection('acoes').doc(x.id).delete();await S.db.collection('ocorrencias').doc(id).delete()},'Ocorrência excluída.');if(ok)location.hash='ocorrencias';return}
+  if(a==='delAc'){if(el.dataset.ok!=='1'){el.dataset.ok='1';el.textContent='Confirmar exclusão';return}
+    const ok=await guard(()=>S.db.collection('acoes').doc(id).delete(),'Ação excluída.');if(ok)close();return}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#ovl').innerHTML)close()});
+document.addEventListener('input',e=>{
+  const t=e.target;
+  if(t.id==='fq'){S.f.q=t.value;rerenderKeep(t)}
+  if(t.id==='afq'){S.af.q=t.value;rerenderKeep(t)}
+  if(t.id==='ppq'){$('#ppId').value='';const ip=$('#ppInfo');if(ip&&S.user)ip.textContent='Escolha da lista para que a pessoa veja a ação em “Minhas ações”. Se não estiver na lista, o nome digitado fica registrado.';clearTimeout(ppT);ppT=setTimeout(()=>{ppSearch(t.value);const tl=lastTel('',t.value.trim()),pt=$('#ppTel');if(tl&&pt&&!pt.value)pt.value=telF(tl)},250)}
+});
+document.addEventListener('focusin',e=>{if(e.target.id==='ppq')ppSearch(e.target.value||'')});
+function rerenderKeep(t){const id=t.id,p=t.selectionStart;render();const n=document.getElementById(id);if(n){n.focus();try{n.setSelectionRange(p,p)}catch(e){}}}
+document.addEventListener('change',async e=>{
+  const t=e.target;
+  if(t.id==='fAno'||t.id==='fAno3'){S.f.ano=t.value;render();return}
+  if(t.dataset.upapel){const v=t.value;if(!await guard(()=>S.adm.update(t.dataset.upapel,{papel:v}),'Perfil atualizado.'))t.value=v==='admin'?'viewer':'admin';await S.adm.reload();loadUsuarios();return}
+  if(t.id==='fAno2'){S.f.ano=t.value;render();return}
+  if(t.id==='fTipo'){S.f.tipo=t.value;render();return}
+  if(t.id==='fSt'){S.f.st=t.value;render();return}
+  if(t.id==='fLoc'){S.f.local=t.value;render();return}
+  if(t.dataset.st){const o=S.ocs.find(x=>x.id===t.dataset.st);const v=t.value;
+    if(v==='Encerrada'&&ocAcs(o.id).some(acOpen)){toast('Há ações em aberto. Conclua ou cancele antes de encerrar.');t.value=o.status;return}
+    if(v==='Plano de ação'&&!(o.causaRaiz||'').trim()){toast('Registre a causa raiz antes de passar para o plano de ação.');t.value=o.status;return}
+    saveOc(o.id,{status:v},'Situação alterada para '+v,'Situação atualizada.');return}
+  if(t.id==='upOc'&&t.files.length){toast('Enviando…');const n=await upload([...t.files]);if(n.length){const o=S.ocs.find(x=>x.id===t.dataset.id);saveOc(o.id,{fotos:[...(o.fotos||[]),...n]},`${n.length} evidência(s) anexada(s)`,'Evidência anexada.')}return}
+  if(t.id==='upAc'&&t.files.length){toast('Enviando…');const n=await upload([...t.files]);if(n.length){const a=S.acs.find(x=>x.id===t.dataset.id);await saveAc(a.id,{fotos:[...(a.fotos||[]),...n]},`${n.length} evidência(s) anexada(s)`,'Evidência anexada.');mAc(a.id)}return}
+});
+document.addEventListener('submit',async e=>{
+  e.preventDefault();document.activeElement?.blur?.();const f=e.target,d=Object.fromEntries(new FormData(f)),id=f.dataset.id;
+  if(f.id==='fNova'){
+    if(!S.ld.o){toast('Aguarde os dados carregarem.');return}
+    const env=d.enome?.trim()?[{nome:d.enome.trim(),funcao:d.efuncao||'',vinculo:'Próprio',lesao:d.elesao||'',parte:'',dias:0}]:[];
+    const doc={codigo:nextCode((d.data||today()).slice(0,4)),tipo:d.tipo,data:d.data,hora:d.hora||'',unidade:d.unidade||'',local:(d.local||'').trim(),setor:d.setor||'',descricao:d.descricao||'',acaoImediata:d.acaoImediata||'',
+      status:'Aberta',envolvidos:env,whys:['','','','',''],ish:{},causaRaiz:'',prob:0,sev:0,cat:false,catNum:'',diasDebitados:0,fotos:[],criadoPor:S.me,criadoEm:Date.now(),atualizadoEm:Date.now(),hist:[{ts:Date.now(),by:S.me,t:'Ocorrência registrada'}]};
+    const ref=S.db.collection('ocorrencias').doc();
+    if(await guard(()=>ref.set(doc),'Ocorrência '+doc.codigo+' registrada.')){close();S.keepTab='analise';location.hash='oc-'+ref.id}
+    return}
+  if(f.id==='fReg'){const p={tipo:d.tipo,data:d.data,hora:d.hora,unidade:d.unidade,local:d.local.trim(),setor:d.setor,descricao:d.descricao,acaoImediata:d.acaoImediata,cat:d.cat==='sim',catNum:d.catNum,diasDebitados:+d.diasDebitados||0};saveOc(id,p,'Registro atualizado','Registro salvo.');return}
+  if(f.id==='fEnv'){const o=S.ocs.find(x=>x.id===id);const E=[...(o.envolvidos||[]),{nome:d.nome.trim(),funcao:d.funcao,vinculo:d.vinculo,lesao:d.lesao,parte:d.parte,dias:+d.dias||0}];saveOc(id,{envolvidos:E},'Envolvido adicionado: '+d.nome.trim(),'Envolvido adicionado.');return}
+  if(f.id==='fAn'){const o=S.ocs.find(x=>x.id===id);const ish={};M6.forEach(([k])=>ish[k]=d['i_'+k]||'');const p={whys:[0,1,2,3,4].map(i=>d['w'+i]||''),ish,causaRaiz:d.causaRaiz||''};
+    if(o.status==='Aberta')p.status='Em investigação';
+    saveOc(id,p,'Análise de causa atualizada'+(p.status?' · situação: Em investigação':''),'Análise salva.');return}
+  if(f.id==='fAc'){const ocId=f.dataset.oc,o=S.ocs.find(x=>x.id===ocId);const respId=d.respId||'',respNome=respId?'':($('#ppq').value||'').trim();
+    if(!respId&&!respNome){toast('Informe o responsável.');return}
+    const doc={codigo:nextAc(),ocId,ocCodigo:o.codigo,oque:d.oque.trim(),como:d.como||'',causa:d.causa||'',tipo:d.tipo,prazo:d.prazo,respId,respNome,respTel:telN(d.respTel),status:'Pendente',conclusao:'',fotos:[],coms:[{ts:Date.now(),by:S.me,t:'Ação criada'}],criadoPor:S.me,criadoEm:Date.now(),atualizadoEm:Date.now()};
+    const ok=await guard(()=>S.db.collection('acoes').doc().set(doc),'Ação '+doc.codigo+' criada.');
+    if(ok){mMsg('Avisar responsável',msgAc(doc),doc.respTel);if(o.status==='Aberta'||o.status==='Em investigação')saveOc(ocId,{status:'Plano de ação'},`Ação ${doc.codigo} criada · situação: Plano de ação`);else saveOc(ocId,{},`Ação ${doc.codigo} criada`)}
+    return}
+  if(f.id==='fAcEd'){const a=S.acs.find(x=>x.id===id);const p={status:d.status,conclusao:d.conclusao||'',respTel:telN(d.respTel)};if(d.prazo)p.prazo=d.prazo;
+    if(d.status==='Concluída'&&!p.conclusao.trim()&&!(a.fotos||[]).length){toast('Descreva a conclusão ou anexe uma evidência.');return}
+    if(d.status==='Concluída'&&a.status!=='Concluída')p.concluidoEm=Date.now();
+    const ch=[];if(p.status!==a.status)ch.push('situação: '+p.status);if(p.prazo&&p.prazo!==a.prazo)ch.push('prazo: '+fd(p.prazo));if(p.conclusao!==(a.conclusao||''))ch.push('conclusão atualizada');if(p.respTel!==(a.respTel||''))ch.push('WhatsApp do responsável');
+    if(!ch.length){close();return}
+    if(await saveAc(id,p,'Atualizado — '+ch.join(', '),'Ação salva.')){close();
+      if(p.status==='Concluída'){const o=S.ocs.find(x=>x.id===a.ocId);if(o&&o.status==='Plano de ação'&&ocAcs(o.id).every(x=>x.id===id||!acOpen(x)))saveOc(o.id,{status:'Em verificação'},'Todas as ações concluídas · situação: Em verificação')}}
+    return}
+  if(f.id==='fEf'){if(!d.res){toast('Selecione o resultado.');return}if(await saveAc(id,{efic:{res:d.res,obs:d.obs||'',by:S.me,em:Date.now()}},'Eficácia verificada: '+d.res+(d.obs?' — '+d.obs:''),'Verificação registrada.'))mAc(id);return}
+  if(f.id==='fCom'){const a=S.acs.find(x=>x.id===id);if(await saveAc(id,{},d.t.trim()))mAc(id);return}
+  if(f.id==='fSenha'){if(await guard(()=>S.adm.senha({atual:d.atual,nova:d.nova}),'Senha alterada.'))f.reset();return}
+  if(f.id==='fUser'){if(await guard(()=>S.adm.create({nome:d.nome,email:d.email,senha:d.senha,papel:d.papel}),'Usuário cadastrado.')){mMsg('Acesso criado',`Olá, ${d.nome}! Seu acesso ao sistema de Ocorrências SSMA foi criado.\nEndereço: ${location.origin}\nE-mail: ${d.email}\nSenha inicial: ${d.senha}\nNo celular, abra o endereço e use "Adicionar à tela inicial" para instalar o app.`);await S.adm.reload();loadUsuarios()}return}
+  if(f.id==='fHht'){const hh={...(S.cfg.hht||{})};hh[S.f.ano]=MESES.map((m,i)=>+d['m'+i]||0);await guard(()=>S.db.doc('config/geral').set({...S.cfg,hht:hh}),'HHT salvo.');return}
+});
+
+function live(){const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.closest('#main form')&&a.type!=='file'){S.pend=true;return}render()}
+document.addEventListener('focusout',()=>setTimeout(()=>{const x=document.activeElement;if(S.pend&&!(x&&/^(INPUT|TEXTAREA|SELECT)$/.test(x.tagName)&&x.closest('#main form'))){S.pend=false;render()}},0));
+/* ---------- rota ---------- */
+function route(){
+  const h=location.hash.slice(1);
+  if(h.startsWith('oc-')){const nid=h.slice(3);if(S.sel!==nid||S.view!=='oc')S.tab=S.keepTab||'registro';S.keepTab=null;S.sel=nid;S.view='oc'}
+  else{S.view=['painel','ocorrencias','acoes','minhas','config'].includes(h)?h:'painel';S.tab='registro'}
+  close();render();window.scrollTo(0,0);if(S.view==='config')loadUsuarios();
+}
+addEventListener('hashchange',route);
+route();
+
+/* ---------- conexão ---------- */
+(async()=>{
+  const timer=setTimeout(()=>{if(!S.ld.o){S.stale=true;render()}},10000);
+  const [db,user,assets,dlc]=await Promise.all([claude.use('db'),claude.use('user'),claude.use('assets'),claude.use('downloads')].map(p=>p.catch(()=>null)));
+  S.db=db;S.user=user;S.assets=assets;S.dl=dlc;try{S.adm=await claude.use('admin')}catch(e){}
+  if(!db){clearTimeout(timer);S.nodb=true;S.ld.o=S.ld.a=true;render();return}
+  if(user){try{S.me=await user.id()}catch(e){}
+    try{S.admin=!!(await user.canEdit())}catch(e){}
+    S.canW=S.admin;if(S.view==='config')loadUsuarios();
+    try{const me=await user.me();if(me?.name){$('#who').textContent=me.name;if(S.me)S.names[S.me]=me.name}}catch(e){}}
+  const fin=()=>{if(S.ld.o&&S.ld.a){clearTimeout(timer);if(S.stale){S.stale=false}}};
+  S.uo=db.collection('ocorrencias').onSnapshot(s=>{S.ocs=s.docs.map(d=>({...d.data(),id:d.id}));if(!s.metadata.fromCache){S.ld.o=true;fin()}live()},e=>{S.ld.o=true;fin();toast('Erro ao carregar ocorrências.');render()});
+  S.ua=db.collection('acoes').onSnapshot(s=>{S.acs=s.docs.map(d=>({...d.data(),id:d.id}));if(!s.metadata.fromCache){S.ld.a=true;fin()}live()},e=>{S.ld.a=true;fin();render()});
+  S.uc=db.doc('config/geral').onSnapshot(s=>{S.cfg=s.exists?{...s.data()}:{};live()},()=>{});
+})();
+}
+</script>
+</body>
+</html>

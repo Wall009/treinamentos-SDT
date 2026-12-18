@@ -1,13 +1,13 @@
-# Para testar no seu computador: docker compose up --build  → http://localhost:3000
+# Opcional: testar no seu computador com "docker compose up -d" e abrir http://localhost:3000
 services:
-  treinamentos:
+  ssma:
     build: .
+    container_name: ssma-unificado
+    restart: unless-stopped
+    env_file: .env
     ports:
       - "3000:3000"
-    environment:
-      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-sesmt123}
-      VIEW_PASSWORD: ${VIEW_PASSWORD:-}
-      SESSION_SECRET: ${SESSION_SECRET:-teste-local}
     volumes:
-      - ./data:/data
-    restart: unless-stopped
+      - ssma_data:/data
+volumes:
+  ssma_data:

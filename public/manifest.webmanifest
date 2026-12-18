@@ -1,16 +1,16 @@
 {
-  "name": "Controle de Treinamentos — AA Alternativa",
-  "short_name": "Treinamentos",
-  "description": "Cronograma, listas de presença e desenvolvimento dos colaboradores · SESMT",
-  "start_url": "/#painel",
+  "name": "SESMT · AA Alternativa",
+  "short_name": "SESMT AA",
+  "description": "Extintores, treinamentos e ocorrências de SSMA da AA Alternativa.",
+  "lang": "pt-BR",
+  "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#ffffff",
-  "theme_color": "#1f6b3a",
-  "lang": "pt-BR",
+  "background_color": "#f4f6f3",
+  "theme_color": "#416B44",
   "icons": [
     { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }

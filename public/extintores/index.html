@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inspeção de Extintores</title>
+<meta name="theme-color" content="#416B44">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Extintores AA">
+<script src="/shell.js" data-mod="ext"></script>
+<script src="/extintores/shim.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sóbrio, operacional, de SESMT — clareza antes de enfeite.
+   IDEA: o quadro de gestão à vista + a ficha de inspeção mensal em papel.
+   PICTURE: quadro de equipamentos por área, cada extintor uma etiqueta verde/vermelha.
+   COLOUR and TYPE: verde AA 416B44, branco, amarelo F2B705, vermelho só p/ NC; Inter Tight + Inter.
+   LAYOUT: igual ao sistema de Ocorrências: barra verde com abas, painel, listas, fichas. */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f3,#0f1411);--pn:light-dark(#fff,#18201b);--ink:light-dark(#18211b,#e7ece8);--mu:light-dark(#5d6b61,#9aa89f);--ln:light-dark(#dde3de,#2a352e);--g:#416B44;--y:#F2B705;--r:light-dark(#b3261e,#ff6b5e);--o:light-dark(#d9640b,#ff9a4d);--ok:light-dark(#2e7d32,#6fcf75);--soft:light-dark(#eef3ee,#1f2a22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{font-size:16px;background:var(--pn);border:1px solid var(--ln);border-radius:8px;padding:9px 11px;width:100%;min-height:42px}
+textarea{min-height:70px;resize:vertical}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.btn{border:0;border-radius:8px;padding:10px 16px;min-height:42px;background:var(--g);color:#fff;font-weight:600;cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center}
+.btn.sec{background:var(--soft);color:var(--ink);border:1px solid var(--ln)}.btn.dan{background:var(--r);color:#fff}.btn.sm{padding:6px 11px;min-height:34px;font-size:13px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--g);color:#fff;padding:12px max(4vw,14px) 0;position:sticky;top:0;z-index:20}
+.tr{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:14px}.logo{background:#fff;border-radius:10px;padding:5px 10px;display:flex;flex:none}.logo img{height:46px;width:auto;display:block}@media(max-width:600px){.logo img{height:36px}}.brand h1{font-size:20px}.brand small{opacity:.8;display:block;font-size:12px}
+.nav{display:flex;gap:2px;overflow-x:auto;margin-top:10px}
+.nav a{color:#fff;text-decoration:none;padding:10px 14px;border-radius:8px 8px 0 0;font-weight:500;white-space:nowrap;opacity:.85;flex:none}
+.nav a.on{background:var(--bg);color:var(--ink);opacity:1}
+.bdg{background:var(--y);color:#1a1a1a;border-radius:99px;font-size:11px;font-weight:700;padding:1px 7px;margin-left:5px}
+.wrap{max-width:1240px;margin:0 auto;padding:22px max(4vw,14px) 60px}
+.note{background:light-dark(#fff8dc,#2e2810);border:1px solid light-dark(#f0dc8c,#5a4c17);border-radius:10px;padding:10px 14px;margin-bottom:16px;font-size:14px}
+.card{background:var(--pn);border:1px solid var(--ln);border-radius:12px;padding:18px}
+.muted{color:var(--mu)}.sm{font-size:13px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grid{display:grid;gap:16px}.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+label.f{display:block;font-size:13px;font-weight:600;color:var(--mu)}label.f>*{margin-top:4px}
+.full{grid-column:1/-1}
+.pill{display:inline-block;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:600;white-space:nowrap;background:var(--soft)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.vb{display:inline-block;border-radius:6px;padding:1px 7px;font-size:13px;font-weight:600;white-space:nowrap}
+.vb.ok{background:var(--soft)}.vb.prox{background:#ffe082;color:#1a1a1a}.vb.venc{background:var(--r);color:#fff}.vb.na{color:var(--mu)}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;font-weight:500;opacity:0;pointer-events:none;transition:opacity .2s;z-index:60;max-width:90vw}
+#toast.on{opacity:1}
+</style>
+<header class="top">
+  <div class="tr">
+    <div class="brand">
+      <span class="logo"><img src="/logo.png" alt="Grupo AA Alternativa"></span>
+      <div><h1>Inspeção de Extintores</h1><small>Inspeção mensal de combate a incêndio · NR-23 / NBR 12962</small></div>
+    </div>
+    <div class="row"><span id="who" class="sm" style="opacity:.9"></span><a class="btn" style="background:var(--y);color:#1a1a1a" href="#nova" id="bNova">+ Nova inspeção</a></div>
+  </div>
+  <nav class="nav" id="nav">
+    <a href="#painel" data-v="painel">Painel</a>
+    <a href="#inspecoes" data-v="inspecoes">Inspeções</a>
+    <a href="#ncs" data-v="ncs">Não conformidades<span class="bdg" id="bNc" hidden></span></a>
+    <a href="#equipamentos" data-v="equipamentos">Equipamentos</a>
+    <a href="#config" data-v="config">Como funciona</a>
+  </nav>
+</header>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:16px}
+@media(max-width:860px){.hero{grid-template-columns:1fr}}
+.big{background:var(--g);color:#fff;border-radius:14px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;min-height:260px}
+.big .n{font:700 clamp(64px,11vw,120px)/.95 "Inter Tight",sans-serif;letter-spacing:-2px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+.kpis div{background:rgba(255,255,255,.12);border-radius:10px;padding:10px}.kpis b{display:block;font:700 22px "Inter Tight",sans-serif}.kpis span{font-size:12px;opacity:.85}
+.ar{margin-bottom:14px}.arh{display:flex;justify-content:space-between;gap:8px;margin-bottom:6px;font-size:14px}
+.tiles{display:flex;flex-wrap:wrap;gap:6px}
+.tile{border:0;border-radius:6px;min-width:62px;padding:7px 6px;font:700 12px "Inter Tight",sans-serif;cursor:pointer;color:#fff;background:var(--ok);min-height:36px}
+.tile.nc{background:var(--r)}.tile.nl{background:repeating-linear-gradient(45deg,var(--r) 0 6px,#7a1712 6px 12px)}
+.tile.ni{background:none;border:1.5px dashed var(--mu);color:var(--mu)}
+.tile.h{border-radius:18px}.tile.p{outline:2px solid var(--y);outline-offset:-2px}
+.lg{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--mu);margin-top:6px}.lg i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:5px}
+.bars{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;align-items:end;height:170px;margin-top:10px}
+.bars .c{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;font-size:11px;color:var(--mu)}
+.bars .b{background:var(--g);border-radius:4px 4px 0 0;min-height:2px}.bars .b.lo{background:var(--o)}
+.bars .v{font-weight:600;color:var(--ink);font-size:11px}
+.hrow{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 3em;gap:8px;align-items:center;margin:7px 0;font-size:13px}
+.hrow .t{height:12px;background:var(--soft);border-radius:6px;overflow:hidden}.hrow .t i{display:block;height:100%;border-radius:6px}
+.hrow b{text-align:right}
+@media(max-width:600px){.hrow{grid-template-columns:minmax(0,8em) minmax(0,1fr) 2.6em}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<main class="wrap" id="main" aria-live="polite"><div class="card muted">Carregando dados…</div></main>
+
+<style>
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:12px;color:var(--mu);font-weight:600;padding:8px;border-bottom:1px solid var(--ln);white-space:nowrap}
+td{padding:10px 8px;border-bottom:1px solid var(--ln);vertical-align:top}
+tr.clk{cursor:pointer}tr.clk:hover td{background:var(--soft)}
+.fa{margin-top:16px}.fa h3{font-size:18px;margin-bottom:8px}
+.eqr{border:1px solid var(--ln);border-radius:10px;padding:12px;background:var(--pn);margin-bottom:8px;display:grid;grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(0,.7fr)) minmax(0,1.3fr);gap:10px;align-items:end}
+@media(max-width:820px){.eqr{grid-template-columns:repeat(2,minmax(0,1fr))}.eqr .eqh,.eqr .seg{grid-column:1/-1}}
+.eqh b{font:700 17px "Inter Tight",sans-serif;display:block}.eqh span{font-size:13px;color:var(--mu)}
+.seg{display:flex;gap:4px}.seg label{flex:1}.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg span{display:grid;place-items:center;min-height:42px;border:1px solid var(--ln);border-radius:8px;font-weight:700;font-size:13px;cursor:pointer;text-align:center;padding:0 6px;background:var(--soft)}
+.seg input:checked+span{background:var(--g);color:#fff;border-color:var(--g)}
+.seg input[value=NC]:checked+span,.seg input[value=NL]:checked+span{background:var(--r);border-color:var(--r)}
+.seg input:focus-visible+span{outline:3px solid var(--y)}
+.ncb{display:none;grid-column:1/-1;border-top:1px dashed var(--ln);padding-top:10px}
+.eqr:has(input[value=NC]:checked) .ncb,.eqr:has(input[value=NL]:checked) .ncb{display:block}
+.eqr:has(input[value=NC]:checked),.eqr:has(input[value=NL]:checked){border-color:var(--r);border-left-width:5px}
+.its{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0 10px}.its label{position:relative}.its input{position:absolute;opacity:0}
+.its span{display:grid;place-items:center;width:42px;height:42px;border:1px solid var(--ln);border-radius:8px;font-weight:700;cursor:pointer;background:var(--soft)}
+.its input:checked+span{background:var(--r);color:#fff;border-color:var(--r)}.its input:focus-visible+span{outline:3px solid var(--y)}
+.chk{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--ln);border-radius:8px;padding:8px 12px;background:var(--pn);cursor:pointer;min-height:42px}.chk input{width:18px;height:18px;min-height:0}
+ol.leg{margin:6px 0 0;padding-left:22px;font-size:13px;columns:2 300px}
+.ev{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.ev a{display:block;border:1px solid var(--ln);border-radius:10px;overflow:hidden;background:var(--soft);text-decoration:none;color:var(--ink);font-size:12px}
+.ev img{width:100%;height:110px;object-fit:cover;display:block}.ev span{display:block;padding:6px 8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:50;display:flex;align-items:flex-start;justify-content:center;padding:4vh 12px;overflow-y:auto}
+.md{background:var(--pn);border-radius:14px;width:min(760px,100%);padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.md h2{font-size:22px;margin-bottom:12px}
+.cm{background:var(--soft);border-radius:8px;padding:8px 10px;margin-bottom:6px;font-size:14px}
+pre.msg{white-space:pre-wrap;background:var(--soft);border-radius:8px;padding:10px;font:13px/1.5 Inter,sans-serif;max-height:50vh;overflow:auto}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mu);font-size:12px}.stack td:empty{display:none}}
+</style>
+<div id="ovl"></div>
+<div id="toast" role="status"></div>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`};
+const ymNow=()=>today().slice(0,7);
+const pd=s=>{if(!s||!/^\d{4}-\d{2}-\d{2}$/.test(s))return null;const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const fd=s=>{const d=pd(s);return d?`${pad(d.getDate())}/${pad(d.getMonth()+1)}/${d.getFullYear()}`:'—'};
+const fym=s=>/^\d{4}-\d{2}$/.test(s||'')?`${s.slice(5)}/${s.slice(0,4)}`:'—';
+const fts=ms=>{try{return new Date(ms).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})}catch(e){return ''}};
+const ymdOf=ms=>{const d=new Date(ms);return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`};
+const ddiff=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
+const madd=(ym,n)=>{let [y,m]=ym.split('-').map(Number);m+=n;y+=Math.floor((m-1)/12);m=((m-1)%12+12)%12+1;return `${y}-${pad(m)}`};
+const MESES=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+const fmes=ym=>/^\d{4}-\d{2}$/.test(ym||'')?`${MESES[+ym.slice(5)-1]}/${ym.slice(0,4)}`:'—';
+
+const IT={
+ extintor:['Lacre e pino de segurança intactos','Manômetro com ponteiro na faixa verde (CO2 não tem: NA)','Carga dentro da validade (etiqueta da empresa de manutenção)','Teste hidrostático dentro da validade (5 anos)','Selo do INMETRO presente e legível','Mangueira, difusor ou punho sem rachaduras, dobras ou obstrução','Cilindro sem amassados, corrosão ou vazamento','Placa de sinalização visível e demarcação de piso conservada','Acesso desobstruído, alça a no máximo 1,60 m do piso'],
+ hidrante:['Mangueira presente, aduchada, sem furos ou ressecamento','Esguicho presente e sem danos','Chaves Storz (2) presentes','Abrigo: porta abre, visor íntegro, sem sujeira ou objetos','Registro sem vazamento, volante presente','Sinalização do hidrante visível','Acesso desobstruído','Teste das mangueiras dentro da validade (etiqueta)'],
+ placa:['Placas fixadas e legíveis','Visíveis no escuro (fotoluminescentes)','Quantidade encontrada igual à prevista']};
+const CATN={extintor:'Extintor',hidrante:'Hidrante',placa:'Placas de saída'};
+const AREAS0=['ADM','Transbordo Externo','Transbordo Interno','Operacional'];
+const ST_NC=['Pendente','Em andamento','Concluída','Cancelada'];
+
+const S={eqs:[],insps:[],ncs:[],ld:{e:false,i:false,n:false},me:null,canW:true,admin:false,names:{},asked:new Set(),
+ view:'painel',sel:null,edit:null,mes:null,ef:{q:'',area:'',cat:'',ativo:'1'},nf:{q:'',st:'abertas'},db:null,user:null,assets:null,dl:null,stale:false,nodb:false};
+
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),2800)};
+const nm=(id,fb)=>(id&&S.names[id])||fb||(id?'Usuário':'—');
+const byCod=(a,b)=>(a.codigo||'').localeCompare(b.codigo||'','pt',{numeric:true});
+const telN=t=>{let d=String(t||'').replace(/\D/g,'');d=d.replace(/^0+/,'');if(d.length===10||d.length===11)d='55'+d;return d.length>=12?d:''};
+const telF=t=>{const d=telN(t);if(!d)return '';const n=d.slice(2);return `(${n.slice(0,2)}) ${n.length===11?n.slice(2,7)+'-'+n.slice(7):n.slice(2,6)+'-'+n.slice(6)}`};
+const ncOpen=n=>n.status==='Pendente'||n.status==='Em andamento';
+const ncLate=n=>ncOpen(n)&&n.prazo&&n.prazo<today();
+const eqOf=id=>S.eqs.find(e=>e.id===id);
+const act=cat=>S.eqs.filter(e=>e.ativo!==false&&(!cat||e.cat===cat)).sort(byCod);
+const areas=()=>{const s=[...AREAS0];S.eqs.forEach(e=>e.area&&!s.includes(e.area)&&s.push(e.area));return s.filter(a=>S.eqs.some(e=>e.area===a&&e.ativo!==false)||AREAS0.includes(a))};
+const tipoTxt=e=>e.cat==='placa'?`${e.qtd||0} placa(s) prevista(s)`:e.cat==='hidrante'?'Abrigo de hidrante':[e.tipo,e.cap].filter(Boolean).join(' ');
+function vst(v,warn){if(!v)return{k:'na',n:'—'};const n=ymNow();if(v<n)return{k:'venc',n:'Vencido'};if(v<=madd(n,warn))return{k:'prox',n:'A vencer'};return{k:'ok',n:'Em dia'}}
+const vb=(v,w)=>{const s=vst(v,w);return `<span class="vb ${s.k}" title="${esc(s.n)}">${fym(v)}</span>`};
+const resPill=r=>{const m={C:['Conforme','#2e7d32'],NC:['Não conforme','#b3261e'],NL:['Não localizado','#7a1712']};const x=m[r]||['Não inspecionado','#888'];return `<span class="pill"><span class="dot" style="background:${x[1]}"></span>${x[0]}</span>`};
+const stPill=s=>{const m={'Pendente':'#d9640b','Em andamento':'#2f7ea8','Concluída':'#2e7d32','Cancelada':'#888'};return `<span class="pill"><span class="dot" style="background:${m[s]||'#888'}"></span>${esc(s)}</span>`};
+const opts=(arr,v,ph)=>(ph!==undefined?`<option value="">${esc(ph)}</option>`:'')+arr.map(o=>{const [k,n]=Array.isArray(o)?o:[o,o];return `<option value="${esc(k)}"${String(k)===String(v)?' selected':''}>${esc(n)}</option>`}).join('');
+const itTxt=(cat,it)=>(it||[]).map(k=>`<span title="${esc((IT[cat]||[])[k-1]||'')}" style="text-decoration:underline dotted">${k}</span>`).join(', ');
+const dis=()=>S.canW?'':' disabled';
+
+/* resultado por equipamento no mês: a inspeção mais recente do mês prevalece */
+function resMap(mes){const m={};S.insps.filter(i=>i.mes===mes).sort((a,b)=>(a.data||'').localeCompare(b.data||'')||(a.criadoEm||0)-(b.criadoEm||0)).forEach(i=>(i.res||[]).forEach(r=>{m[r.eq]={...r,insp:i}}));return m}
+function cnt(L,rm){let c=0,n=0,nl=0,ins=0;L.forEach(e=>{const r=rm[e.id];if(!r)return;ins++;if(r.r==='C')c++;else{n++;if(r.r==='NL')nl++}});return{c,n,nl,ins,tot:L.length}}
+function meses(){const s=new Set([ymNow()]);S.insps.forEach(i=>i.mes&&s.add(i.mes));return [...s].sort().reverse()}
+function curMes(){if(S.mes)return S.mes;const m=S.insps.map(i=>i.mes).filter(Boolean).sort().pop();return m&&m>=madd(ymNow(),-1)?(S.insps.some(i=>i.mes===ymNow())?ymNow():m):ymNow()}
+
+/* ---------- escrita ---------- */
+async function guard(fn,ok){
+  if(!S.db){toast('Sem conexão com o banco de dados.');return false}
+  try{await fn();if(ok)toast(ok);return true}
+  catch(e){const c=e?.code;if(c==='invalid_argument'||c==='permission_denied'){S.canW=false;toast('Somente o SESMT pode alterar os dados (acesso de Editor).');render()}else if(c==='quota_exceeded')toast('Limite de armazenamento atingido.');else toast('Não foi possível salvar. Tente novamente.');return false}
+}
+const H=(arr,t)=>[...(arr||[]),{ts:Date.now(),by:S.me,t}].slice(-150);
+function saveNc(id,patch,txt,ok){const n=S.ncs.find(x=>x.id===id);if(!n)return;const p={...patch,atualizadoEm:Date.now()};if(txt)p.coms=H(n.coms,txt);return guard(()=>S.db.collection('ncs').doc(id).update(p),ok)}
+let ncSeq=0;
+function nextNc(){let mx=ncSeq;S.ncs.forEach(n=>{const m=/^NC-(\d+)$/.exec(n.codigo||'');if(m)mx=Math.max(mx,+m[1])});ncSeq=mx+1;return `NC-${String(mx+1).padStart(4,'0')}`}
+function nextInsp(mes){let mx=0;const p='INSP-'+mes.replace('-','')+'-';S.insps.forEach(i=>{if((i.codigo||'').startsWith(p))mx=Math.max(mx,+(i.codigo.slice(p.length))||0)});return p+pad(mx+1)}
+
+/* ---------- render ---------- */
+function render(){
+  const v=S.view;
+  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v||(v==='insp'&&a.dataset.v==='inspecoes')));
+  const ab=S.ncs.filter(ncOpen).length,b=$('#bNc');b.hidden=!ab;b.textContent=ab;
+  $('#bNova').hidden=!S.canW||!S.db;
+  let pre='';
+  if(S.nodb)pre=`<div class="note">Sem conexão com o servidor. Verifique a internet e recarregue a página.</div>`;
+  else if(S.stale)pre=`<div class="note">Ainda não foi possível carregar os dados. Verifique a conexão; a página continua tentando.</div>`;
+  else if(!S.canW)pre=`<div class="note">Você está no modo <b>visualização</b>. As inspeções e as tratativas são registradas pelo SESMT. Para enviar a evidência de uma tratativa sua, responda a mensagem do SESMT com foto ou documento.</div>`;
+  const f={painel:vPainel,inspecoes:vInsps,insp:vInsp,nova:vForm,ncs:vNcs,equipamentos:vEqs,config:vConfig}[v]||vPainel;
+  $('#main').innerHTML=pre+f();
+  resolveNames();
+}
+async function resolveNames(){
+  if(!S.user)return;const ids=new Set();
+  S.insps.forEach(i=>ids.add(i.criadoPor));S.ncs.forEach(n=>{ids.add(n.criadoPor);(n.coms||[]).forEach(c=>ids.add(c.by))});
+  const need=[...ids].filter(i=>i&&typeof i==='string'&&!S.asked.has(i));if(!need.length)return;need.forEach(i=>S.asked.add(i));
+  try{const ps=await S.user.profiles(need);let ch=false;for(const i of need){const n=ps?.[i]?.name||'';if(n){S.names[i]=n;ch=true}}if(ch)render()}catch(e){}
+}
+const loading=`<div class="card muted">Carregando…</div>`;
+
+function vPainel(){
+  if(!S.ld.e||!S.ld.i)return loading;
+  const mes=curMes(),rm=resMap(mes),ex=act('extintor'),ce=cnt(ex,rm),ch=cnt(act('hidrante'),rm),cp=cnt(act('placa'),rm);
+  const pct=ce.ins?Math.round(100*ce.c/ce.ins):null;
+  const ncAb=S.ncs.filter(ncOpen),ncLt=S.ncs.filter(ncLate);
+  const prox=ex.flatMap(e=>[['Carga',e.vCarga,2],['Teste hidrostático',e.vTeste,6]].map(([t,v,w])=>({e,t,v,s:vst(v,w)}))).filter(x=>x.s.k==='venc'||x.s.k==='prox').sort((a,b)=>a.v.localeCompare(b.v));
+  const fezMes=S.insps.some(i=>i.mes===mes);
+  const board=areas().map(a=>{const L=act().filter(e=>e.area===a);if(!L.length)return '';const c=cnt(L,rm);
+   return `<div class="ar"><div class="arh"><b>${esc(a)}</b><span class="muted">${c.ins?`${c.c} de ${c.ins} conformes`:'não inspecionada'}</span></div><div class="tiles">${L.map(e=>{const r=rm[e.id];const k=!r?'ni':r.r==='C'?'c':r.r==='NL'?'nl':'nc';
+    return `<button class="tile ${k}${e.cat==='hidrante'?' h':e.cat==='placa'?' p':''}" data-act="abrirEq" data-id="${esc(e.id)}" title="${esc(e.codigo+' · '+(e.local||'')+' · '+tipoTxt(e)+(r&&r.r!=='C'?' · '+(r.r==='NL'?'não localizado':'itens NC: '+(r.it||[]).join(', ')):''))}">${esc(e.codigo)}</button>`}).join('')}</div></div>`}).join('');
+  const yr=mes.slice(0,4);
+  const pm=MESES.map((m,i)=>{const ym=`${yr}-${pad(i+1)}`,c=cnt(ex,resMap(ym));return{m,ym,p:c.ins?Math.round(100*c.c/c.ins):null}});
+  const bars=pm.map(x=>`<div class="c"><span class="v">${x.p===null?'':x.p+'%'}</span><div class="b${x.p!==null&&x.p<90?' lo':''}" style="height:${x.p||0}%;${x.ym===mes?'outline:2px solid var(--y)':''}"></div><span>${x.m}</span></div>`).join('');
+  const byIt=IT.extintor.map((t,k)=>({t,k:k+1,n:ex.filter(e=>rm[e.id]?.r==='NC'&&(rm[e.id].it||[]).includes(k+1)).length})).filter(x=>x.n).sort((a,b)=>b.n-a.n);
+  if(ce.nl)byIt.push({t:'Extintor não localizado',k:'—',n:ce.nl});
+  const mi=Math.max(1,...byIt.map(x=>x.n));
+  const byA=areas().map(a=>({a,c:cnt(ex.filter(e=>e.area===a),rm)})).filter(x=>x.c.tot);
+  const nlt=[...ncAb].sort((a,b)=>(a.prazo||'9').localeCompare(b.prazo||'9')).slice(0,8),t=today();
+  return `
+  <div class="row" style="justify-content:space-between;margin-bottom:14px"><h2 style="font-size:28px">Combate a incêndio · ${esc(fmes(mes))}</h2>
+   <label class="row sm">Mês <select id="fMes" style="width:auto">${opts(meses().map(m=>[m,fmes(m)]),mes)}</select></label></div>
+  ${fezMes?'':`<div class="note">A inspeção de <b>${esc(fmes(mes))}</b> ainda não foi registrada.${S.canW?' <a href="#nova">Registrar agora</a>.':''}</div>`}
+  <section class="hero">
+   <div class="big">
+    <div><div class="sm" style="opacity:.85">Extintores conformes no mês</div>
+     <div class="n">${pct===null?'—':pct+'%'}</div>
+     <div class="sm" style="opacity:.85">${ce.ins?`${ce.c} de ${ce.ins} extintores inspecionados · ${ce.tot} cadastrados`:'Nenhum extintor inspecionado neste mês.'}</div></div>
+    <div class="kpis">
+     <div><b>${ce.n}</b><span>extintores NC${ce.nl?` (${ce.nl} não localiz.)`:''}</span></div>
+     <div><b>${ch.ins?ch.c+'/'+ch.ins:'—'}</b><span>hidrantes conformes</span></div>
+     <div><b>${cp.ins?cp.c+'/'+cp.ins:'—'}</b><span>grupos de placas conformes</span></div>
+     <div><b>${ncAb.length}</b><span>NCs em aberto</span></div>
+     <div><b style="color:${ncLt.length?'#ffd54f':'#fff'}">${ncLt.length}</b><span>NCs vencidas</span></div>
+     <div><b style="color:${prox.length?'#ffd54f':'#fff'}">${prox.length}</b><span>vencimentos próximos</span></div>
+    </div>
+   </div>
+   <div class="card"><h3 style="font-size:18px">Quadro de equipamentos · ${esc(fmes(mes))}</h3>
+    <p class="muted sm" style="margin:4px 0 12px">Cada etiqueta é um equipamento. Clique para ver a ficha e o histórico.</p>
+    ${board||'<p class="muted">Nenhum equipamento cadastrado.</p>'}
+    <div class="lg"><span><i style="background:var(--ok)"></i>Conforme</span><span><i style="background:var(--r)"></i>Não conforme</span><span><i style="background:repeating-linear-gradient(45deg,var(--r) 0 4px,#7a1712 4px 8px)"></i>Não localizado</span><span><i style="border:1.5px dashed var(--mu)"></i>Não inspecionado</span><span><i style="background:var(--ok);border-radius:8px"></i>Hidrante</span><span><i style="background:var(--ok);outline:2px solid var(--y);outline-offset:-2px"></i>Placas</span></div></div>
+  </section>
+  <div class="grid g2" style="margin-top:16px">
+   <div class="card"><h3 style="font-size:17px">Conformidade dos extintores por mês · ${esc(yr)}</h3><p class="sm muted" style="margin:4px 0 0">Laranja: abaixo de 90%.</p><div class="bars">${bars}</div></div>
+   <div class="card"><h3 style="font-size:17px">Itens que mais reprovam · ${esc(fmes(mes))}</h3>${byIt.length?byIt.map(x=>`<div class="hrow"><span>${x.k==='—'?'':x.k+'. '}${esc(x.t)}</span><span class="t"><i style="width:${x.n/mi*100}%;background:var(--r)"></i></span><b>${x.n}</b></div>`).join(''):'<p class="muted">Nenhum item não conforme no mês.</p>'}</div>
+   <div class="card"><h3 style="font-size:17px">Conformidade por área</h3>${byA.map(({a,c})=>{const p=c.ins?Math.round(100*c.c/c.ins):0;return `<div class="hrow"><span>${esc(a)}</span><span class="t"><i style="width:${p}%;background:${p<90?'var(--o)':'var(--g)'}"></i></span><b>${c.ins?p+'%':'—'}</b></div>`}).join('')}</div>
+   <div class="card"><h3 style="font-size:17px">Vencimentos de carga e teste hidrostático</h3>
+    ${prox.length?`<table class="stack"><thead><tr><th>Extintor</th><th>Local</th><th>Item</th><th>Vence</th></tr></thead><tbody>${prox.slice(0,8).map(x=>`<tr class="clk" data-act="abrirEq" data-id="${esc(x.e.id)}"><td><b>${esc(x.e.codigo)}</b></td><td>${esc(x.e.local)}</td><td>${esc(x.t)}</td><td>${vb(x.v,x.t==='Carga'?2:6)}</td></tr>`).join('')}</tbody></table>`:'<p class="muted">Nenhuma carga vence nos próximos 2 meses e nenhum teste hidrostático nos próximos 6 meses.</p>'}</div>
+  </div>
+  <div class="card" style="margin-top:16px"><div class="row" style="justify-content:space-between"><h3 style="font-size:17px">Não conformidades em aberto</h3><a href="#ncs" class="sm">Ver todas</a></div>
+   ${nlt.length?`<table class="stack"><thead><tr><th>NC</th><th>Equipamento</th><th>Problema</th><th>Ação corretiva</th><th>Responsável</th><th>Prazo</th></tr></thead><tbody>${nlt.map(n=>`<tr class="clk" data-act="abrirNc" data-id="${esc(n.id)}"><td><b>${esc(n.codigo)}</b></td><td>${esc(n.eqCod)} · ${esc(n.area)}</td><td>${esc(n.desc)}</td><td>${esc(n.acao)}</td><td>${esc(n.respNome||'—')}</td><td style="white-space:nowrap;${ncLate(n)?'color:var(--r);font-weight:600':''}">${fd(n.prazo)}${ncLate(n)?` · ${ddiff(n.prazo,t)}d atraso`:''}</td></tr>`).join('')}</tbody></table>`:'<p class="muted">Nenhuma não conformidade em aberto.</p>'}</div>`;
+}
+
+function inspCnt(i){const r={c:0,n:0,h:0,hc:0,p:0,pc:0};(i.res||[]).forEach(x=>{const e=eqOf(x.eq);const cat=e?.cat||x.cat||'extintor';if(cat==='extintor'){x.r==='C'?r.c++:r.n++}else if(cat==='hidrante'){r.h++;if(x.r==='C')r.hc++}else{r.p++;if(x.r==='C')r.pc++}});return r}
+function vInsps(){
+  if(!S.ld.i)return loading;
+  const L=[...S.insps].sort((a,b)=>(b.data||'').localeCompare(a.data||'')||(b.criadoEm||0)-(a.criadoEm||0));
+  return `<div class="row" style="justify-content:space-between;margin-bottom:12px"><h2 style="font-size:28px">Inspeções mensais</h2>${S.canW?'<a class="btn" href="#nova">+ Nova inspeção</a>':''}</div>
+  ${L.length?`<div class="card" style="padding:6px 10px"><table class="stack"><thead><tr><th>Código</th><th>Mês</th><th>Data</th><th>Áreas</th><th>Inspetor</th><th>Extintores</th><th>Hidrantes</th><th>Placas</th><th>NCs abertas</th></tr></thead><tbody>
+  ${L.map(i=>{const c=inspCnt(i),na=S.ncs.filter(n=>n.inspId===i.id&&ncOpen(n)).length;return `<tr class="clk" data-act="abrirInsp" data-id="${esc(i.id)}"><td><b>${esc(i.codigo)}</b></td><td>${esc(fmes(i.mes))}</td><td style="white-space:nowrap">${fd(i.data)}</td><td>${esc((i.areas||[]).join(', '))}</td><td>${esc(i.inspetor)}</td><td style="white-space:nowrap">${c.c+c.n?`${c.c} C · <b style="color:${c.n?'var(--r)':'inherit'}">${c.n} NC</b>`:'—'}</td><td>${c.h?c.hc+'/'+c.h:'—'}</td><td>${c.p?c.pc+'/'+c.p:'—'}</td><td>${na||'—'}</td></tr>`}).join('')}</tbody></table></div>`
+  :`<div class="card"><h3>Nenhuma inspeção registrada</h3><p class="muted">Registre a primeira pelo botão “+ Nova inspeção”.</p></div>`}`;
+}
+
+function vInsp(){
+  const i=S.insps.find(x=>x.id===S.sel);
+  if(!i)return S.ld.i?`<div class="card"><h3>Inspeção não encontrada</h3><p><a href="#inspecoes">Voltar</a></p></div>`:loading;
+  const c=inspCnt(i),ncs=S.ncs.filter(n=>n.inspId===i.id).sort(byCod);
+  const by={};(i.res||[]).forEach(r=>{const e=eqOf(r.eq)||{codigo:r.cod,area:'Sem área',cat:'extintor'};(by[e.area]=by[e.area]||[]).push({r,e})});
+  const secs=Object.keys(by).sort((a,b)=>areas().indexOf(a)-areas().indexOf(b)).map(a=>`<div class="card" style="margin-top:14px"><h3 style="font-size:17px;margin-bottom:8px">${esc(a)}</h3><table class="stack"><thead><tr><th>Nº</th><th>Local</th><th>Tipo</th><th>Venc. carga</th><th>Venc. teste</th><th>Itens NC</th><th>Resultado</th></tr></thead><tbody>
+   ${by[a].sort((x,y)=>byCod(x.e,y.e)).map(({r,e})=>`<tr class="clk" data-act="abrirEq" data-id="${esc(r.eq)}"><td><b>${esc(e.codigo)}</b></td><td>${esc(e.local)}</td><td>${esc(tipoTxt(e))}${e.cat==='placa'&&r.enc!=null?` · ${esc(r.enc)} encontrada(s)`:''}</td><td>${e.cat==='extintor'?esc(fym(r.vc)):''}</td><td>${e.cat==='extintor'?esc(fym(r.vt)):e.cat==='hidrante'&&r.vm?'Mang.: '+esc(fym(r.vm)):''}</td><td>${itTxt(e.cat,r.it)}</td><td>${resPill(r.r)}</td></tr>`).join('')}</tbody></table></div>`).join('');
+  return `<p class="sm"><a href="#inspecoes">← Inspeções</a></p>
+  <div class="card"><div class="row" style="justify-content:space-between;align-items:flex-start">
+   <div><h2 style="font-size:30px">${esc(i.codigo)} · ${esc(fmes(i.mes))}</h2>
+    <p class="muted" style="margin:6px 0 0">${fd(i.data)}${i.inicio?` · ${esc(i.inicio)}${i.fim?' às '+esc(i.fim):''}`:''} · Inspetor: <b>${esc(i.inspetor||'—')}</b>${i.funcao?' ('+esc(i.funcao)+')':''}${i.acomp?' · Acompanhante: '+esc(i.acomp):''}</p>
+    <p class="sm" style="margin:6px 0 0">Áreas: ${esc((i.areas||[]).join(', '))}</p></div>
+   <div class="row"><button class="btn sec sm" data-act="msgInsp" data-id="${esc(i.id)}">Resumo para a gestão</button><button class="btn sec sm" data-act="csvInsp" data-id="${esc(i.id)}">Exportar (CSV)</button>
+    ${S.canW?`<a class="btn sm" href="#ed-${esc(i.id)}">Editar</a>`:''}${S.admin?`<button class="btn dan sm" data-act="delInsp" data-id="${esc(i.id)}">Excluir</button>`:''}</div></div>
+   <div class="row" style="margin-top:14px;gap:18px"><span><b style="font-size:22px">${c.c}</b> extintores C</span><span><b style="font-size:22px;color:${c.n?'var(--r)':'inherit'}">${c.n}</b> extintores NC</span><span><b style="font-size:22px">${c.h?c.hc+'/'+c.h:'—'}</b> hidrantes C</span><span><b style="font-size:22px">${c.p?c.pc+'/'+c.p:'—'}</b> placas C</span></div>
+   ${i.obs?`<p style="margin:12px 0 0"><b>Observações:</b> ${esc(i.obs)}</p>`:''}</div>
+  ${secs}
+  <div class="card" style="margin-top:14px"><h3 style="font-size:17px;margin-bottom:8px">Não conformidades e ações (${ncs.length})</h3>
+   ${ncs.length?ncTable(ncs):'<p class="muted">Nenhuma não conformidade nesta inspeção.</p>'}</div>`;
+}
+function ncTable(L){const t=today();return `<table class="stack"><thead><tr><th>NC</th><th>Equipamento</th><th>Item</th><th>Problema</th><th>Ação corretiva</th><th>Responsável</th><th>Prazo</th><th>Situação</th></tr></thead><tbody>${L.map(n=>`<tr class="clk" data-act="abrirNc" data-id="${esc(n.id)}"><td><b>${esc(n.codigo)}</b></td><td>${esc(n.eqCod)}<br><span class="sm muted">${esc(n.area)} · ${esc(n.local)}</span></td><td>${n.nl?'Não localizado':itTxt(n.cat,n.itens)}</td><td>${esc(n.desc)}${fotoTxt(n)}</td><td>${esc(n.acao)}</td><td>${esc(n.respNome||'—')}</td><td style="white-space:nowrap;${ncLate(n)?'color:var(--r);font-weight:600':''}">${fd(n.prazo)}${ncLate(n)?`<br>${ddiff(n.prazo,t)} dias de atraso`:''}</td><td>${stPill(n.status)}${n.concluidoEm?`<br><span class="sm muted">${esc(fts(n.concluidoEm))}</span>`:''}</td></tr>`).join('')}</tbody></table>`}
+
+function vForm(){
+  if(!S.canW)return `<div class="card"><h3>Somente o SESMT registra inspeções</h3><p><a href="#painel">Voltar ao painel</a></p></div>`;
+  if(!S.ld.e||!S.ld.i||!S.ld.n)return loading;
+  const i=S.edit?S.insps.find(x=>x.id===S.edit):null;
+  if(S.edit&&!i)return `<div class="card"><h3>Inspeção não encontrada</h3></div>`;
+  const rm={};(i?.res||[]).forEach(r=>rm[r.eq]=r);
+  const ncm={};S.ncs.filter(n=>i&&n.inspId===i.id).forEach(n=>ncm[n.eq]=n);
+  const AS=areas().filter(a=>act().some(e=>e.area===a)),selA=i?i.areas||[]:AS;
+  const row=e=>{const r=rm[e.id],id=esc(e.id),rv=r?.r||'C',n=ncm[e.id];
+   return `<div class="eqr"><div class="eqh"><b>${esc(e.codigo)}</b><span>${esc(e.local||'—')} · ${esc(tipoTxt(e))}</span></div>
+    ${e.cat==='extintor'?`<label class="f">Venc. carga<input type="month" name="vc_${id}" value="${esc(r?.vc??e.vCarga??'')}"></label><label class="f">Venc. teste hidrost.<input type="month" name="vt_${id}" value="${esc(r?.vt??e.vTeste??'')}"></label>`
+     :e.cat==='placa'?`<label class="f">Qtd. encontrada<input type="number" min="0" name="enc_${id}" value="${esc(r?.enc??'')}" placeholder="Prevista: ${esc(e.qtd||0)}"></label><span></span>`
+     :`<label class="f">Validade teste mangueiras<input type="month" name="vm_${id}" value="${esc(r?.vm??e.vMang??'')}"></label><span></span>`}
+    <div class="seg" role="radiogroup" aria-label="Resultado ${esc(e.codigo)}">${['C','NC','NL'].map(v=>`<label><input type="radio" name="r_${id}" value="${v}"${rv===v?' checked':''}><span>${v==='C'?'Conforme':v==='NC'?'Não conforme':'Não localiz.'}</span></label>`).join('')}</div>
+    <div class="ncb"><div class="sm muted">Itens não conformes (só para “Não conforme”):</div>
+     <div class="its">${IT[e.cat].map((t,k)=>`<label title="${esc(t)}"><input type="checkbox" name="it_${id}" value="${k+1}"${(r?.it||[]).includes(k+1)?' checked':''} aria-label="${esc((k+1)+'. '+t)}"><span>${k+1}</span></label>`).join('')}</div>
+     ${n?`<p class="sm" style="margin:0">Tratativa já registrada: <b>${esc(n.codigo)}</b> · ${esc(n.acao||n.desc)}. Altere na aba Não conformidades.</p>`
+     :`<div class="fgrid"><label class="f">Descrição do problema<input name="nd_${id}" placeholder="Ex.: local obstruído"></label><label class="f">Ação corretiva<input name="na_${id}" placeholder="Ex.: desobstruir o local"></label><label class="f">Responsável<input name="nr_${id}" list="dlResp"></label><label class="f">WhatsApp<input name="nt_${id}" type="tel" inputmode="tel" placeholder="(11) 91234-5678"></label><label class="f">Prazo<input type="date" name="np_${id}"></label>${S.assets?`<label class="f">Foto da NC<input type="file" name="nf_${id}" accept="image/*,application/pdf" multiple></label>`:''}</div>`}</div></div>`};
+  const leg=cat=>`<details style="margin:4px 0 10px"><summary class="sm" style="cursor:pointer;font-weight:600">Itens do checklist · ${esc(CATN[cat])}</summary><ol class="leg">${IT[cat].map(t=>`<li>${esc(t)}</li>`).join('')}</ol></details>`;
+  const resp=[...new Set(S.ncs.map(n=>n.respNome).filter(Boolean))];
+  const insp0=S.insps.map(x=>x.inspetor).filter(Boolean).pop()||S.names[S.me]||'';
+  return `<p class="sm"><a href="${i?'#insp-'+esc(i.id):'#inspecoes'}">← ${i?'Voltar à inspeção':'Inspeções'}</a></p>
+  <form id="fInsp" data-id="${esc(i?.id||'')}">
+  <div class="card"><h2 style="font-size:26px;margin-bottom:4px">${i?'Editar '+esc(i.codigo):'Nova inspeção mensal'}</h2>
+   <p class="muted sm" style="margin:0 0 14px">Tudo vem marcado como Conforme. Marque só o que estiver diferente. Extintor com lacre rompido, manômetro fora da faixa verde ou carga vencida deve ser retirado e substituído na hora.</p>
+   <div class="fgrid">
+    <label class="f">Mês de referência *<input type="month" name="mes" value="${esc(i?.mes||ymNow())}" required></label>
+    <label class="f">Data da inspeção *<input type="date" name="data" value="${esc(i?.data||today())}" required></label>
+    <label class="f">Início<input type="time" name="inicio" value="${esc(i?.inicio||'')}"></label>
+    <label class="f">Término<input type="time" name="fim" value="${esc(i?.fim||'')}"></label>
+    <label class="f">Inspetor *<input name="inspetor" value="${esc(i?.inspetor||insp0)}" required></label>
+    <label class="f">Função<input name="funcao" value="${esc(i?.funcao||'TST')}"></label>
+    <label class="f">Acompanhante<input name="acomp" value="${esc(i?.acomp||'')}"></label></div>
+   <div class="f" style="margin-top:14px;font-size:13px;font-weight:600;color:var(--mu)">Áreas inspecionadas</div>
+   <div class="row" style="margin-top:6px">${AS.map(a=>`<label class="chk"><input type="checkbox" name="area" value="${esc(a)}"${selA.includes(a)?' checked':''}>${esc(a)} <span class="sm muted">(${act().filter(e=>e.area===a).length})</span></label>`).join('')}</div></div>
+  ${AS.map(a=>{const L=act().filter(e=>e.area===a),cats=[...new Set(L.map(e=>e.cat))];return `<section class="fa" data-area="${esc(a)}"${selA.includes(a)?'':' hidden'}><h3>${esc(a)}</h3>${cats.map(c=>leg(c)+L.filter(e=>e.cat===c).map(row).join('')).join('')}</section>`}).join('')}
+  <datalist id="dlResp">${resp.map(x=>`<option value="${esc(x)}">`).join('')}</datalist>
+  <div class="card" style="margin-top:16px"><label class="f">Observações gerais<textarea name="obs">${esc(i?.obs||'')}</textarea></label>
+   <div class="row" style="margin-top:14px;justify-content:space-between"><span class="sm muted">Ao salvar, cada não conformidade vira uma tratativa com responsável e prazo.</span><button class="btn">${i?'Salvar alterações':'Registrar inspeção'}</button></div></div>
+  </form>`;
+}
+
+function filtNcs(){const f=S.nf,q=f.q.trim().toLowerCase();
+  return S.ncs.filter(n=>(f.st==='todas'||(f.st==='abertas'&&ncOpen(n))||(f.st==='vencidas'&&ncLate(n))||(f.st==='concluidas'&&n.status==='Concluída'))
+   &&(!q||[n.codigo,n.eqCod,n.area,n.local,n.desc,n.acao,n.respNome,n.inspCodigo].join(' ').toLowerCase().includes(q)))
+   .sort((a,b)=>(a.prazo||'9').localeCompare(b.prazo||'9')||byCod(a,b))}
+function vNcs(){
+  if(!S.ld.n)return loading;
+  const L=filtNcs(),c=k=>S.ncs.filter(k).length;
+  const chips=[['abertas','Em aberto',c(ncOpen)],['vencidas','Vencidas',c(ncLate)],['concluidas','Concluídas',c(n=>n.status==='Concluída')],['todas','Todas',S.ncs.length]];
+  return `<div class="row" style="justify-content:space-between;margin-bottom:12px"><h2 style="font-size:28px">Não conformidades e ações</h2><button class="btn sec sm" data-act="csvNc">Exportar Excel (CSV)</button></div>
+  <div class="row" style="margin-bottom:12px">${chips.map(([k,n,v])=>`<button class="btn sm ${S.nf.st===k?'':'sec'}" data-act="nfSt" data-k="${k}">${n} · ${v}</button>`).join('')}</div>
+  <div class="card" style="margin-bottom:14px"><label class="f">Buscar<input id="nfq" value="${esc(S.nf.q)}" placeholder="Equipamento, área, problema, responsável"></label></div>
+  ${L.length?`<div class="card" style="padding:6px 10px">${ncTable(L)}</div>`:`<div class="card"><p class="muted">Nenhuma não conformidade neste filtro. Elas são criadas ao registrar uma inspeção.</p></div>`}`;
+}
+
+function vEqs(){
+  if(!S.ld.e)return loading;
+  const f=S.ef,q=f.q.trim().toLowerCase(),rm=resMap(curMes());
+  const L=S.eqs.filter(e=>(f.ativo===''||(f.ativo==='1')===(e.ativo!==false))&&(!f.area||e.area===f.area)&&(!f.cat||e.cat===f.cat)&&(!q||[e.codigo,e.local,e.tipo,e.area].join(' ').toLowerCase().includes(q))).sort((a,b)=>areas().indexOf(a.area)-areas().indexOf(b.area)||byCod(a,b));
+  return `<div class="row" style="justify-content:space-between;margin-bottom:12px"><h2 style="font-size:28px">Equipamentos</h2><div class="row"><button class="btn sec sm" data-act="csvEq">Exportar Excel (CSV)</button>${S.canW?'<button class="btn" data-act="novoEq">+ Novo equipamento</button>':''}</div></div>
+  <div class="card" style="margin-bottom:14px"><div class="fgrid">
+   <label class="f">Buscar<input id="efq" value="${esc(f.q)}" placeholder="Código, local, tipo"></label>
+   <label class="f">Área<select id="efA">${opts(areas(),f.area,'Todas')}</select></label>
+   <label class="f">Categoria<select id="efC">${opts(Object.entries(CATN),f.cat,'Todas')}</select></label>
+   <label class="f">Situação<select id="efS">${opts([['1','Ativos'],['0','Inativos / retirados']],f.ativo,'Todos')}</select></label></div></div>
+  ${L.length?`<div class="card" style="padding:6px 10px"><table class="stack"><thead><tr><th>Código</th><th>Área</th><th>Local</th><th>Tipo / capacidade</th><th>Venc. carga</th><th>Venc. teste</th><th>Último resultado (${esc(fmes(curMes()))})</th><th>NCs abertas</th></tr></thead><tbody>
+  ${L.map(e=>{const na=S.ncs.filter(n=>n.eq===e.id&&ncOpen(n)).length;return `<tr class="clk" data-act="abrirEq" data-id="${esc(e.id)}"><td><b>${esc(e.codigo)}</b>${e.ativo===false?' <span class="pill">inativo</span>':''}</td><td>${esc(e.area)}</td><td>${esc(e.local)}</td><td>${esc(tipoTxt(e))}</td><td>${e.cat==='extintor'?vb(e.vCarga,2):''}</td><td>${e.cat==='extintor'?vb(e.vTeste,6):e.cat==='hidrante'&&e.vMang?vb(e.vMang,2):''}</td><td>${resPill(rm[e.id]?.r)}</td><td>${na||'—'}</td></tr>`}).join('')}</tbody></table></div><p class="sm muted">${L.length} equipamento(s). Amarelo: carga vence em até 2 meses ou teste em até 6 meses. Vermelho: vencido.</p>`
+  :`<div class="card"><p class="muted">Nenhum equipamento neste filtro.</p></div>`}`;
+}
+
+function vConfig(){
+  return `<h2 style="font-size:28px;margin-bottom:14px">Como funciona</h2>
+  <div class="grid g2">
+   <div class="card"><h3 style="font-size:17px;margin-bottom:8px">Rotina mensal</h3><ol class="sm" style="padding-left:18px;margin:0">
+    <li>Faça a inspeção em campo com o formulário em papel ou direto pelo celular.</li>
+    <li>Em <b>+ Nova inspeção</b>, escolha o mês e as áreas. Tudo vem como Conforme: marque só o que estiver diferente e os itens que reprovaram.</li>
+    <li>Confira os vencimentos de carga e teste hidrostático; se mudaram após a recarga, corrija ali mesmo e o cadastro é atualizado.</li>
+    <li>Cada não conformidade vira uma tratativa com responsável, prazo e WhatsApp. Use “Avisar responsável” para mandar a ação.</li>
+    <li>Quando o responsável devolver a foto ou o documento, anexe a evidência e conclua a NC.</li>
+    <li>Use “Resumo para a gestão” na inspeção para enviar o resultado do mês.</li>
+    <li>Se a inspeção foi feita em dois momentos (ex.: ADM e Transbordo de manhã, Operacional à tarde), registre duas inspeções no mesmo mês: o painel junta as duas.</li></ol></div>
+   <div class="card"><h3 style="font-size:17px;margin-bottom:8px">Acesso</h3><ol class="sm" style="padding-left:18px;margin:0">
+    <li>Envie o endereço do app para a gestão. No celular, abra no navegador e use <b>Adicionar à tela inicial</b> para instalar.</li>
+    <li><b>Permissão “Editar”:</b> registra inspeções, cadastra equipamentos e atualiza as tratativas.</li>
+    <li><b>Permissão “Ver”:</b> acompanha o painel, o quadro, as inspeções e as NCs, sem alterar nada.</li>
+    <li>O servidor só aceita alterações de quem tem permissão de edição neste módulo. As permissões são dadas pelo administrador no portal.</li>
+    ${S.admin?'<li><a href="/api/ext/backup">Baixar cópia de segurança completa (JSON)</a></li>':''}</ol></div>
+   ${Object.keys(IT).map(c=>`<div class="card"><h3 style="font-size:17px">Checklist · ${esc(CATN[c])}</h3><ol class="leg" style="columns:1">${IT[c].map(t=>`<li>${esc(t)}</li>`).join('')}</ol></div>`).join('')}
+  </div>`;
+}
+
+/* ---------- modais ---------- */
+const close=()=>{$('#ovl').innerHTML=''};
+function modal(html){$('#ovl').innerHTML=`<div class="ov" data-act="ovBg"><div class="md" role="dialog" aria-modal="true">${html}</div></div>`;const f=$('#ovl input:not([type=hidden]),#ovl select,#ovl textarea');f&&f.focus()}
+function mEq(id){
+  const e=id?eqOf(id):{cat:'extintor',ativo:true};if(!e)return;const ed=S.canW;
+  const hist=S.insps.flatMap(i=>(i.res||[]).filter(r=>r.eq===id).map(r=>({i,r}))).sort((a,b)=>(b.i.data||'').localeCompare(a.i.data||''));
+  const ncs=S.ncs.filter(n=>n.eq===id).sort((a,b)=>(b.criadoEm||0)-(a.criadoEm||0));
+  modal(`<h2>${id?esc(e.codigo)+' · '+esc(CATN[e.cat]):'Novo equipamento'}</h2>
+   <form id="fEq" data-id="${esc(id||'')}"><div class="fgrid">
+    <label class="f">Código *<input name="codigo" value="${esc(e.codigo)}" required placeholder="Ex.: ADM-07"${dis()}></label>
+    <label class="f">Categoria<select name="cat" id="eqCat"${dis()}>${opts(Object.entries(CATN),e.cat)}</select></label>
+    <label class="f">Área *<input name="area" value="${esc(e.area)}" list="dlArea" required${dis()}></label>
+    <label class="f">Local exato<input name="local" value="${esc(e.local)}"${dis()}></label>
+    <label class="f">Tipo (agente)<input name="tipo" value="${esc(e.tipo)}" list="dlTipo" placeholder="Pó ABC, Água, CO2…"${dis()}></label>
+    <label class="f">Capacidade<input name="cap" value="${esc(e.cap)}" placeholder="4 kg, 10 L"${dis()}></label>
+    <label class="f">Venc. carga (extintor)<input type="month" name="vCarga" value="${esc(e.vCarga)}"${dis()}></label>
+    <label class="f">Venc. teste hidrostático<input type="month" name="vTeste" value="${esc(e.vTeste)}"${dis()}></label>
+    <label class="f">Qtd. prevista (placas)<input type="number" min="0" name="qtd" value="${esc(e.qtd??'')}"${dis()}></label>
+    <label class="f">Validade teste mangueiras (hidrante)<input type="month" name="vMang" value="${esc(e.vMang)}"${dis()}></label>
+    <label class="f">Situação<select name="ativo"${dis()}>${opts([['1','Ativo'],['0','Inativo / retirado']],e.ativo===false?'0':'1')}</select></label>
+    <label class="f full">Observações<input name="obs" value="${esc(e.obs)}"${dis()}></label></div>
+    <datalist id="dlArea">${areas().map(a=>`<option value="${esc(a)}">`).join('')}</datalist><datalist id="dlTipo">${['Pó ABC','Pó BC','Água','Espuma','CO2'].map(a=>`<option value="${a}">`).join('')}</datalist>
+    <div class="row" style="margin-top:14px;justify-content:space-between">${ed?'<button class="btn">Salvar</button>':''}${S.admin&&id?`<button type="button" class="btn dan sm" data-act="delEq" data-id="${esc(id)}">Excluir do cadastro</button>`:''}</div></form>
+   ${id?`<h3 style="font-size:16px;margin:18px 0 6px">Histórico de inspeções</h3>${hist.length?`<table><thead><tr><th>Data</th><th>Inspeção</th><th>Resultado</th><th>Itens NC</th></tr></thead><tbody>${hist.map(({i,r})=>`<tr><td>${fd(i.data)}</td><td>${esc(i.codigo)}</td><td>${resPill(r.r)}</td><td>${itTxt(e.cat,r.it)}</td></tr>`).join('')}</tbody></table>`:'<p class="muted sm">Ainda não inspecionado.</p>'}
+    <h3 style="font-size:16px;margin:18px 0 6px">Não conformidades</h3>${ncs.length?ncs.map(n=>`<div class="cm" data-act="abrirNc" data-id="${esc(n.id)}" style="cursor:pointer"><b>${esc(n.codigo)}</b> · ${esc(n.desc)} · ${stPill(n.status)}</div>`).join(''):'<p class="muted sm">Nenhuma.</p>'}`:''}
+   <div class="row" style="margin-top:16px;justify-content:flex-end"><button class="btn sec" data-act="close">Fechar</button></div>`);
+}
+function gal(n,k){const F=n[k]||[];if(!F.length)return '<p class="sm muted" style="margin:0">Nenhuma foto.</p>';
+  return `<div class="ev">${F.map((f,i)=>{const u='/_blob/'+encodeURIComponent(f.id);return `<div><a href="${u}" target="_blank" rel="noopener">${(f.tipo||'').startsWith('image/')?`<img src="${u}" alt="${esc(f.nome)}" loading="lazy">`:'<div style="height:110px;display:grid;place-items:center;font-weight:700">PDF</div>'}<span>${esc(f.nome)}</span></a>${S.canW?`<button type="button" class="btn sec sm" style="margin-top:4px;width:100%" data-act="delFotoNc" data-id="${esc(n.id)}" data-k="${k}" data-i="${i}">Remover</button>`:''}</div>`}).join('')}</div>`}
+const fotoTxt=n=>{const a=(n.fotosNc||[]).length,b=(n.fotos||[]).length;return a||b?`<br><span class="sm muted">${a?a+' foto(s) da NC':''}${a&&b?' · ':''}${b?b+' evidência(s)':''}</span>`:''};
+function mNc(id){
+  const n=S.ncs.find(x=>x.id===id);if(!n)return;const ed=S.canW;
+  modal(`<div class="row" style="justify-content:space-between;align-items:flex-start"><div><div class="sm muted">${esc(n.codigo)} · ${esc(n.inspCodigo)} · ${esc(fmes(n.mes))}</div><h2 style="margin:4px 0 6px">${esc(n.eqCod)} · ${esc(n.area)}</h2><p class="sm muted" style="margin:0">${esc(n.local)}${n.nl?' · extintor não localizado':n.itens?.length?' · itens: '+(n.itens||[]).map(k=>k+'. '+(IT[n.cat]||[])[k-1]).join('; '):''}</p></div>${stPill(n.status)}</div>
+   <form id="fNc" data-id="${esc(n.id)}" class="fgrid" style="border-top:1px solid var(--ln);padding-top:14px;margin-top:12px">
+    <label class="f full">Descrição do problema<input name="desc" value="${esc(n.desc)}"${dis()}></label>
+    <label class="f full">Ação corretiva<input name="acao" value="${esc(n.acao)}"${dis()}></label>
+    <label class="f">Responsável<input name="respNome" value="${esc(n.respNome)}"${dis()}></label>
+    <label class="f">WhatsApp do responsável<input name="respTel" type="tel" inputmode="tel" value="${esc(telF(n.respTel))}" placeholder="(11) 91234-5678"${dis()}></label>
+    <label class="f">Prazo<input type="date" name="prazo" value="${esc(n.prazo)}"${dis()}></label>
+    <label class="f">Situação<select name="status"${dis()}>${opts(ST_NC,n.status)}</select></label>
+    <label class="f full">Conclusão / evidência<textarea name="conclusao" rows="2" placeholder="O que foi feito"${dis()}>${esc(n.conclusao)}</textarea></label>
+    ${ed?`<div class="full row" style="justify-content:space-between"><button class="btn">Salvar</button>${S.admin?`<button type="button" class="btn dan sm" data-act="delNc" data-id="${esc(n.id)}">Excluir NC</button>`:''}</div>`:''}</form>
+   <div class="grid g2" style="margin-top:16px">
+    <div class="card" style="background:var(--soft)"><h3 style="font-size:16px">Foto da não conformidade</h3><p class="sm muted" style="margin:2px 0 10px">Como o equipamento foi encontrado na inspeção.</p>
+     ${gal(n,'fotosNc')}${ed&&S.assets?`<label class="f" style="margin-top:10px">Incluir foto da NC<input type="file" id="upNcF" data-id="${esc(n.id)}" accept="image/*,application/pdf" multiple></label>`:''}</div>
+    <div class="card" style="background:var(--soft)"><h3 style="font-size:16px">Evidência da correção</h3><p class="sm muted" style="margin:2px 0 10px">Foto ou documento depois de resolvido.</p>
+     ${gal(n,'fotos')}${ed&&S.assets?`<label class="f" style="margin-top:10px">Incluir evidência da correção<input type="file" id="upNc" data-id="${esc(n.id)}" accept="image/*,application/pdf" multiple></label>`:''}</div></div>
+   <h3 style="font-size:16px;margin:18px 0 8px">Histórico</h3>
+   ${[...(n.coms||[])].reverse().map(c=>`<div class="cm"><span class="sm muted">${esc(fts(c.ts))} · <b>${esc(nm(c.by))}</b></span><br>${esc(c.t)}</div>`).join('')||'<p class="muted sm">Sem registros.</p>'}
+   ${ed?`<form id="fCom" data-id="${esc(n.id)}" class="row" style="margin-top:8px;flex-wrap:nowrap"><input name="t" placeholder="Escreva um comentário" required><button class="btn">Enviar</button></form>`:''}
+   <div class="row" style="margin-top:16px;justify-content:space-between"><button class="btn sec sm" data-act="avisar" data-id="${esc(n.id)}">Avisar responsável</button><button class="btn sec" data-act="close">Fechar</button></div>`);
+}
+function msgNc(n){return `*Não conformidade · Combate a incêndio*\n${n.codigo} · ${n.eqCod} (${n.area} · ${n.local})\nProblema: ${n.desc}\nAção: ${n.acao||'—'}\nPrazo: ${fd(n.prazo)}\n\nPara a ação ser concluída, é obrigatório comprovar com *foto ou documento* (ex.: foto do antes e depois, ordem de serviço).\nQuando concluir, responda esta mensagem com a evidência para o SESMT registrar.`}
+function msgInsp(i){const c=inspCnt(i),ncs=S.ncs.filter(n=>n.inspId===i.id).sort(byCod);const p=c.c+c.n?Math.round(100*c.c/(c.c+c.n)):0;
+ return `*Inspeção mensal de combate a incêndio · ${fmes(i.mes)}*\n${i.codigo} · ${fd(i.data)} · ${(i.areas||[]).join(', ')}\nInspetor: ${i.inspetor||'—'}\n\nExtintores: ${c.c+c.n} inspecionados · ${c.c} conformes (${p}%) · ${c.n} não conformes${c.h?`\nHidrantes: ${c.hc}/${c.h} conformes`:''}${c.p?`\nPlacas de saída: ${c.pc}/${c.p} grupos conformes`:''}\n${ncs.length?`\n*Não conformidades:*\n${ncs.map(n=>`• ${n.eqCod}: ${n.desc} → ${n.acao||'—'} (${n.respNome||'—'}, até ${fd(n.prazo)}) · ${n.status}`).join('\n')}`:'\nNenhuma não conformidade.'}\n\nAcompanhe no sistema de Inspeção de Extintores: ${location.origin}`}
+function mMsg(title,txt,tel){const tn=telN(tel);
+  modal(`<h2>${esc(title)}</h2><pre class="msg" id="msgT">${esc(txt)}</pre>
+   <div class="row" style="margin-top:12px"><button class="btn" data-act="copy">Copiar texto</button><a class="btn sec" href="https://wa.me/${tn}?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">${tn?'Enviar no WhatsApp para '+esc(telF(tn)):'Abrir no WhatsApp'}</a><button class="btn sec" data-act="close">Fechar</button></div>
+   <p class="sm muted">O sistema não envia mensagens sozinho: copie o texto ou abra o WhatsApp.</p>`);
+}
+
+/* ---------- CSV ---------- */
+async function csv(name,rows){
+  const s='﻿'+rows.map(r=>r.map(c=>{const v=String(c??'').replace(/"/g,'""');return /[;"\n\r]/.test(v)?`"${v}"`:v}).join(';')).join('\r\n');
+  if(!S.dl){try{await navigator.clipboard.writeText(s.slice(1));toast('Download indisponível: tabela copiada para colar no Excel.')}catch(e){toast('Exportação indisponível nesta visualização.')}return}
+  try{await S.dl.save({filename:name,data:s})}catch(e){toast('Download cancelado.')}
+}
+const csvEq=()=>{const rm=resMap(curMes());return csv(`equipamentos_${today()}.csv`,[['Código','Categoria','Área','Local','Tipo','Capacidade','Venc. carga','Venc. teste hidrostático','Qtd. placas','Situação','Resultado '+fmes(curMes())],...S.eqs.slice().sort(byCod).map(e=>[e.codigo,CATN[e.cat],e.area,e.local,e.tipo,e.cap,fym(e.vCarga),fym(e.vTeste),e.qtd??'',e.ativo===false?'Inativo':'Ativo',{C:'Conforme',NC:'Não conforme',NL:'Não localizado'}[rm[e.id]?.r]||'Não inspecionado'])])};
+const csvNc=()=>csv(`nao_conformidades_${today()}.csv`,[['NC','Inspeção','Mês','Equipamento','Área','Local','Itens','Problema','Ação corretiva','Responsável','WhatsApp','Prazo','Situação','Vencida','Conclusão','Concluída em'],...filtNcs().map(n=>[n.codigo,n.inspCodigo,fmes(n.mes),n.eqCod,n.area,n.local,n.nl?'Não localizado':(n.itens||[]).join(', '),n.desc,n.acao,n.respNome,telF(n.respTel),fd(n.prazo),n.status,ncLate(n)?'Sim':'Não',n.conclusao,n.concluidoEm?fts(n.concluidoEm):''])]);
+const csvInsp=i=>csv(`${i.codigo}.csv`,[['Inspeção','Data','Área','Nº','Categoria','Local','Tipo','Venc. carga','Venc. teste','Itens NC','Resultado'],...(i.res||[]).map(r=>{const e=eqOf(r.eq)||{};return [i.codigo,fd(i.data),e.area,e.codigo||r.cod,CATN[e.cat],e.local,tipoTxt(e),fym(r.vc),fym(r.vt),(r.it||[]).join(', '),{C:'Conforme',NC:'Não conforme',NL:'Não localizado'}[r.r]]})]);
+
+async function upload(files){const out=[];for(const f of files){if(f.size>32*1048576){toast(f.name+' passa de 32 MB.');continue}
+  try{const r=await S.assets.upload(f);out.push({id:r.id,nome:f.name.slice(0,120),tipo:r.contentType||f.type})}catch(e){toast('Falha ao enviar '+f.name)}}return out}
+
+/* ---------- eventos ---------- */
+document.addEventListener('click',async e=>{
+  const el=e.target.closest('[data-act]');if(!el)return;const a=el.dataset.act,id=el.dataset.id;
+  if(a==='ovBg'){if(e.target===el)close();return}
+  if(a==='close'){close();return}
+  if(a==='abrirInsp'){location.hash='insp-'+id;return}
+  if(a==='abrirEq')return mEq(id);
+  if(a==='novoEq')return mEq(null);
+  if(a==='abrirNc')return mNc(id);
+  if(a==='nfSt'){S.nf.st=el.dataset.k;render();return}
+  if(a==='csvNc')return csvNc();if(a==='csvEq')return csvEq();
+  if(a==='csvInsp'){const i=S.insps.find(x=>x.id===id);i&&csvInsp(i);return}
+  if(a==='copy'){try{await navigator.clipboard.writeText($('#msgT').textContent);toast('Texto copiado.')}catch(err){toast('Selecione o texto e copie manualmente.')}return}
+  if(a==='avisar'){const n=S.ncs.find(z=>z.id===id);n&&mMsg('Avisar responsável',msgNc(n),n.respTel);return}
+  if(a==='msgInsp'){const i=S.insps.find(z=>z.id===id);i&&mMsg('Resumo para a gestão',msgInsp(i));return}
+  if(a==='delInsp'){if(el.dataset.ok!=='1'){el.dataset.ok='1';el.textContent='Clique de novo: apaga também as NCs desta inspeção';return}
+    const L=S.ncs.filter(n=>n.inspId===id);if(await guard(async()=>{for(const n of L)await S.db.collection('ncs').doc(n.id).delete();await S.db.collection('inspecoes').doc(id).delete()},'Inspeção excluída.'))location.hash='inspecoes';return}
+  if(a==='delFotoNc'){const n=S.ncs.find(x=>x.id===id),k=el.dataset.k;if(!n||!['fotos','fotosNc'].includes(k))return;
+    if(el.dataset.ok!=='1'){el.dataset.ok='1';el.textContent='Confirmar';return}
+    const F=[...(n[k]||[])];const [r]=F.splice(+el.dataset.i,1);if(await saveNc(id,{[k]:F},(k==='fotosNc'?'Foto da NC removida: ':'Evidência removida: ')+(r?.nome||''),'Foto removida.'))mNc(id);return}
+  if(a==='delNc'){if(el.dataset.ok!=='1'){el.dataset.ok='1';el.textContent='Confirmar exclusão';return}if(await guard(()=>S.db.collection('ncs').doc(id).delete(),'NC excluída.'))close();return}
+  if(a==='delEq'){if(el.dataset.ok!=='1'){el.dataset.ok='1';el.textContent='Confirmar? (prefira marcar como inativo)';return}if(await guard(()=>S.db.collection('equipamentos').doc(id).delete(),'Equipamento excluído.'))close();return}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#ovl').innerHTML)close()});
+function rerenderKeep(t){const id=t.id,p=t.selectionStart;render();const n=document.getElementById(id);if(n){n.focus();try{n.setSelectionRange(p,p)}catch(e){}}}
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='nfq'){S.nf.q=t.value;rerenderKeep(t)}if(t.id==='efq'){S.ef.q=t.value;rerenderKeep(t)}});
+document.addEventListener('change',async e=>{
+  const t=e.target;
+  if(t.id==='fMes'){S.mes=t.value;render();return}
+  if(t.id==='efA'){S.ef.area=t.value;render();return}if(t.id==='efC'){S.ef.cat=t.value;render();return}if(t.id==='efS'){S.ef.ativo=t.value;render();return}
+  if(t.name==='area'&&t.closest('#fInsp')){const s=document.querySelector(`.fa[data-area="${CSS.escape(t.value)}"]`);if(s)s.hidden=!t.checked;return}
+  if(t.name?.startsWith('it_')&&t.checked){const r=t.closest('.eqr')?.querySelector('input[value=NC]');if(r)r.checked=true;return}
+  if(t.id==='upNcF'&&t.files.length){toast('Enviando…');const f=await upload([...t.files]);if(f.length){const n=S.ncs.find(x=>x.id===t.dataset.id);await saveNc(n.id,{fotosNc:[...(n.fotosNc||[]),...f]},`${f.length} foto(s) da NC incluída(s)`,'Foto da NC incluída.');mNc(n.id)}return}
+  if(t.id==='upNc'&&t.files.length){toast('Enviando…');const f=await upload([...t.files]);if(f.length){const n=S.ncs.find(x=>x.id===t.dataset.id);await saveNc(n.id,{fotos:[...(n.fotos||[]),...f]},`${f.length} evidência(s) anexada(s)`,'Evidência anexada.');mNc(n.id)}return}
+});
+document.addEventListener('submit',async e=>{
+  e.preventDefault();const f=e.target,d=Object.fromEntries(new FormData(f)),id=f.dataset.id;
+  if(f.id==='fInsp'){
+    const fdt=new FormData(f),AS=fdt.getAll('area');if(!AS.length){toast('Escolha ao menos uma área.');return}
+    const old=id?S.insps.find(x=>x.id===id):null;const ncm={};S.ncs.filter(n=>old&&n.inspId===old.id).forEach(n=>ncm[n.eq]=n);
+    const res=[],novas=[],ups=[];
+    for(const q of act().filter(x=>AS.includes(x.area))){
+      const r=fdt.get('r_'+q.id)||'C',it=fdt.getAll('it_'+q.id).map(Number);
+      if(r==='NC'&&!it.length){toast(`${q.codigo}: marque o(s) item(ns) não conforme(s).`);document.querySelector(`[name="r_${CSS.escape(q.id)}"]`)?.closest('.eqr')?.scrollIntoView({block:'center'});return}
+      const o={eq:q.id,cod:q.codigo,r,it:r==='NC'?it:[]};
+      if(q.cat==='extintor'){o.vc=fdt.get('vc_'+q.id)||'';o.vt=fdt.get('vt_'+q.id)||'';if(o.vc!==(q.vCarga||'')||o.vt!==(q.vTeste||''))ups.push([q.id,{vCarga:o.vc,vTeste:o.vt}])}
+      if(q.cat==='placa'){const v=fdt.get('enc_'+q.id);o.enc=v===''||v==null?null:+v}
+      if(q.cat==='hidrante'){o.vm=fdt.get('vm_'+q.id)||'';if(o.vm!==(q.vMang||''))ups.push([q.id,{vMang:o.vm}])}
+      res.push(o);
+      if(r!=='C'&&!ncm[q.id]){const g=k=>(fdt.get(k+'_'+q.id)||'').trim();
+        novas.push({eq:q.id,eqCod:q.codigo,area:q.area,local:q.local||'',cat:q.cat,itens:o.it,nl:r==='NL',desc:g('nd')||(r==='NL'?'Equipamento não localizado':o.it.map(k=>IT[q.cat][k-1]).join('; ')+' — não conforme'),acao:g('na'),respNome:g('nr'),respTel:telN(g('nt')),prazo:g('np'),_f:fdt.getAll('nf_'+q.id).filter(x=>x&&x.size)})}
+    }
+    const sb=f.querySelector('button:not([type=button])');if(sb)sb.disabled=true;
+    if(S.assets&&novas.some(n=>n._f.length)){toast('Enviando fotos das NCs…');for(const n of novas)n.fotosNc=n._f.length?await upload(n._f):[]}
+    novas.forEach(n=>{n.fotosNc=n.fotosNc||[];delete n._f});
+    const doc={mes:d.mes,data:d.data,inicio:d.inicio||'',fim:d.fim||'',inspetor:d.inspetor.trim(),funcao:d.funcao||'',acomp:d.acomp||'',areas:AS,res,obs:d.obs||'',atualizadoEm:Date.now()};
+    let ref,cod;
+    const ok=await guard(async()=>{
+      if(old){ref=S.db.collection('inspecoes').doc(old.id);cod=old.codigo;await ref.update(doc)}
+      else{ref=S.db.collection('inspecoes').doc();cod=nextInsp(d.mes);await ref.set({...doc,codigo:cod,criadoPor:S.me,criadoEm:Date.now()})}
+      for(const [eid,p] of ups)await S.db.collection('equipamentos').doc(eid).update({...p,atualizadoEm:Date.now()});
+      for(const n of novas)await S.db.collection('ncs').doc().set({...n,codigo:nextNc(),inspId:ref.id,inspCodigo:cod,mes:d.mes,status:'Pendente',conclusao:'',fotos:[],coms:[{ts:Date.now(),by:S.me,t:'NC registrada na inspeção '+cod}],criadoPor:S.me,criadoEm:Date.now(),atualizadoEm:Date.now()});
+    },(old?'Inspeção atualizada':'Inspeção registrada')+(novas.length?` · ${novas.length} NC(s) aberta(s)`:'')+'.');
+    if(ok){S.mes=d.mes;location.hash='insp-'+ref.id}else if(sb)sb.disabled=false;
+    return}
+  if(f.id==='fEq'){
+    const cod=(d.codigo||'').trim().toUpperCase();if(!cod){toast('Informe o código.');return}
+    if(S.eqs.some(x=>x.codigo===cod&&x.id!==id)){toast('Já existe um equipamento com o código '+cod+'.');return}
+    const p={codigo:cod,cat:d.cat,area:d.area.trim(),local:d.local||'',tipo:d.tipo||'',cap:d.cap||'',vCarga:d.vCarga||'',vTeste:d.vTeste||'',qtd:d.qtd===''?null:+d.qtd,vMang:d.vMang||'',ativo:d.ativo!=='0',obs:d.obs||'',atualizadoEm:Date.now()};
+    const ok=await guard(()=>id?S.db.collection('equipamentos').doc(id).update(p):S.db.collection('equipamentos').doc().set({...p,criadoEm:Date.now()}),'Equipamento salvo.');if(ok)close();return}
+  if(f.id==='fNc'){const n=S.ncs.find(x=>x.id===id);const p={desc:d.desc||'',acao:d.acao||'',respNome:(d.respNome||'').trim(),respTel:telN(d.respTel),prazo:d.prazo||'',status:d.status,conclusao:d.conclusao||''};
+    if(p.status==='Concluída'&&!p.conclusao.trim()&&!(n.fotos||[]).length){toast('Descreva a conclusão ou anexe uma evidência.');return}
+    if(p.status==='Concluída'&&n.status!=='Concluída')p.concluidoEm=Date.now();
+    const ch=Object.keys(p).filter(k=>k!=='concluidoEm'&&String(p[k]??'')!==String(n[k]??''));if(!ch.length){close();return}
+    const L={desc:'descrição',acao:'ação',respNome:'responsável',respTel:'WhatsApp',prazo:'prazo',status:'situação: '+p.status,conclusao:'conclusão'};
+    if(await saveNc(id,p,'Atualizado — '+ch.map(k=>L[k]).join(', '),'NC salva.'))close();return}
+  if(f.id==='fCom'){if(await saveNc(id,{},d.t.trim()))mNc(id);return}
+});
+
+function live(){const a=document.activeElement;if(S.view==='nova'&&$('#fInsp')){S.pend=true;return}if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.closest('#main form')&&a.type!=='file'){S.pend=true;return}render()}
+document.addEventListener('focusout',()=>setTimeout(()=>{const x=document.activeElement;if(S.pend&&S.view!=='nova'&&!(x&&/^(INPUT|TEXTAREA|SELECT)$/.test(x.tagName)&&x.closest('#main form'))){S.pend=false;render()}},0));
+function route(){
+  const h=location.hash.slice(1);S.pend=false;
+  if(h.startsWith('insp-')){S.sel=h.slice(5);S.view='insp'}
+  else if(h.startsWith('ed-')){S.edit=h.slice(3);S.view='nova'}
+  else if(h==='nova'){S.edit=null;S.view='nova'}
+  else S.view=['painel','inspecoes','ncs','equipamentos','config'].includes(h)?h:'painel';
+  close();render();window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+route();
+
+(async()=>{
+  const timer=setTimeout(()=>{if(!S.ld.i){S.stale=true;render()}},10000);
+  const [db,user,assets,dlc]=await Promise.all([claude.use('db'),claude.use('user'),claude.use('assets'),claude.use('downloads')].map(p=>p.catch(()=>null)));
+  S.db=db;S.user=user;S.assets=assets;S.dl=dlc;
+  if(!db){clearTimeout(timer);S.nodb=true;S.ld.e=S.ld.i=S.ld.n=true;render();return}
+  if(user){try{S.me=await user.id()}catch(e){}try{S.admin=!!(await user.canEdit())}catch(e){}S.canW=S.admin;
+    try{const me=await user.me();if(me?.name){$('#who').textContent=me.name;if(S.me)S.names[S.me]=me.name}}catch(e){}}
+  else S.canW=false;
+  const fin=()=>{if(S.ld.e&&S.ld.i&&S.ld.n){clearTimeout(timer);S.stale=false}};
+  const sub=(c,k,set)=>db.collection(c).onSnapshot(s=>{set(s.docs.map(d=>({...d.data(),id:d.id})));if(!s.metadata.fromCache){S.ld[k]=true;fin()}live()},()=>{S.ld[k]=true;fin();toast('Erro ao carregar '+c+'.');render()});
+  S.u1=sub('equipamentos','e',v=>S.eqs=v);S.u2=sub('inspecoes','i',v=>S.insps=v);S.u3=sub('ncs','n',v=>S.ncs=v);
+})();
+}
+</script>
+</body>
+</html>

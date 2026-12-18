@@ -1,0 +1,1293 @@
+{
+ "equipamentos": {
+  "ADM-01": {
+   "codigo": "ADM-01",
+   "cat": "extintor",
+   "area": "ADM",
+   "local": "Escritório",
+   "tipo": "Água",
+   "cap": "10 L",
+   "vCarga": "2027-11",
+   "vTeste": "2031-11",
+   "qtd": null,
+   "vMang": "",
+   "ativo": true,
+   "obs": "",
+   "criadoEm": 1796900000000
+  },
+  "ADM-02": {
+   "codigo": "ADM-02",
+   "cat": "extintor",
+   "area": "ADM",
+   "local": "Escritório",
+   "tipo": "Pó ABC",
+   "cap": "4 kg",
+   "vCarga": "2027-08",
+   "vTeste": "2031-08",
+   "qtd": null,
+   "vMang": "",
+   "ativo": true,
+   "obs": "",
+   "criadoEm": 1796900000000
+  },
+  "ADM-03": {
+   "codigo": "ADM-03",
+   "cat": "extintor",
+   "area": "ADM",
+   "local": "Recepção",
+   "tipo": "Pó ABC",
+   "cap": "4 kg",
+   "vCarga": "2027-11",
+   "vTeste": "2031-11",
+   "qtd": null,
+   "vMang": "",
+   "ativo": true,
+   "obs": "",
+   "criadoEm": 1796900000000
+  },
+  "ADM-04": {
+   "codigo": "ADM-04",
+   "cat": "extintor",
+   "area": "ADM",
+   "local": "Sala Comercial",
+   "tipo": "Pó ABC",
+   "cap": "4 kg",
+   "vCarga": "2027-08",
+   "vTeste": "2031-08",
+   "qtd": null,
+   "vMang": "",
+   "ativo": true,
+   "obs": "",
+   "criadoEm": 1796900000000
+  },
+  "ADM-05": {
+   "codigo": "ADM-05",
+   "cat": "extintor",
+   "area": "ADM",
+   "local": "Porta Comercial",
+   "tipo": "Água",
+   "cap": "10 L",
+   "vCarga": "2027-08",
+   "vTeste": "2031-08",
+   "qtd": null,
+   "vMang": "",
+   "ativo": true,
+   "obs": "",
+   "criadoEm": 1796900000000
+  },
+  "ADM-06": {
+   "codigo": "ADM-06",
+   "cat": "extintor",
+   "area": "ADM",
+   "local": "Porta Comercial",
+   "tipo": "Pó ABC",
+   "cap": "4 kg",
+   "vCarga": "2027-11",
+   "vTeste": "2031-09",
+   "qtd": null,
+   "vMang": "",
+   "ativo": true,
+   "obs": "",
+   "criadoEm": 1796900000000
+  },
+  "TE-01": {
+   "codigo": "TE-01",
+   "cat": "extintor",
+   "area": "Transbordo Externo",
+   "local": "Entrada do transbordo",
+   "tipo": "Água",
+   "cap": "10 L",
+   "vCarga": "2027-11",
+   "vTeste": "2031-07",
+   "qtd": null,
+   "vMang": "",
+   "ativo": true,
+   "obs": "",
+   "criadoEm": 1796900000000
+  },
+  "TE-02": {
+   "codigo": "TE-02",
+   "cat": "extintor",
+   "area": "Transbordo Externo",
+   "local": "Entrada do transbordo",
+   "tipo": "Pó ABC",
+   "cap": "4 kg",
+   "vCarga": "2027-11",
+   "vTeste": "2031-07",
+   "qtd": null,
+   "vMang": "",
+   "ativo": true,
+   "obs": "",
+   "criadoEm": 1796900000000
+  },
+  "TE-03": {
+   "codigo": "TE-03",
+   "cat": "extintor",
+   "area": "Transbordo Externo",
+   "local": "Entrada do transbordo",
+   "tipo": "Pó ABC",
+   "cap": "4 kg",
+   "vCarga": "2027-11",
+   "vTeste": "2031-11",
+   "qtd": null,
+   "vMang": "",
+   "ativo": true,
+   "obs": "",
+   "criadoEm": 1796900000000
+  },
+  "TE-04": {
+   "codigo": "TE-04",
+   "cat": "extintor",
+   "area": "Transbordo Externo",
+   "local": "Entrada do transbordo",
+   "tipo": "Espuma",
+   "cap": "10 L",
+   "vCarga": "2027-11",
+   "vTeste": "2031-07",
+   "qtd": null,
+   "vMang": "",
+   "ativo": true,
+   "obs": "",
+   "criadoEm": 1796900000000
+  },
+  "TI-01": {
+   "codigo": "TI-01",
+   "cat": "extintor",
+   "area": "Transbordo Interno",
+   "local": "Próx. porta (1)",
+   "tipo": "Pó ABC",
+   "cap": "4 kg",
+   "vCarga": "2027-11",
+   "vTeste": "2031-11",
+   "qtd": null,
+   "vMang": "",
+   "ativo": true,
+   "obs": "",
+   "criadoEm": 1796900000000
+  },
+  "TI-02": {
+   "codigo": "TI-02",
+   "cat": "extintor",
+   "area": "Transbordo Interno",
+   "local": "Próx. porta (1)",
+   "tipo": "Pó ABC",
+   "cap": "4 kg",
+   "vCarga": "2027-11",
+   "vTeste": "2031-11",
+   "qtd": null,
+   "vMang": "",
+   "ativo": true,
+   "obs": "",
+   "criadoEm": 1796900000000
+  },
+  "TI-03": {
+   "codigo": "TI-03",
+   "cat": "extintor",
+   "area": "Transbordo Interno",
+   "local": "Próx. esteira (m)",
+   "tipo": "Pó ABC",
+   "cap": "4 kg",
+   "vCarga": "2027-11",
+   "vTeste": "2031-11",
+   "qtd": null,
+   "vMang": "",
+   "ativo": true,
+   "obs": "",
+   "criadoEm": 1796900000000
+  },
+  "TI-04": {
+   "codigo": "TI-04",
+   "cat": "extintor",
+   "area": "Transbordo Interno",
+   "local": "Próx. porta (1)",
+   "tipo": "Pó ABC",
+   "cap": "4 kg",
+   "vCarga": "2027-07",
+   "vTeste": "2031-07",
+   "qtd": null,
+   "vMang": "",
+   "ativo": true,
+   "obs": "",
+   "criadoEm": 1796900000000
+  },
+  "TI-05": {
+   "codigo": "TI-05",
+   "cat": "extintor",
+   "area": "Transbordo Interno",
+   "local": "Próx. porta (1)",
+   "tipo": "Água",
+   "cap": "10 L",
+   "vCarga": "2027-11",
+   "vTeste": "2031-11",
+   "qtd": null,
+   "vMang": "",
+   "ativo": true,
+   "obs": "",
+   "criadoEm": 1796900000000
+  },
+  "TI-06": {
+   "codigo": "TI-06",
+   "cat": "extintor",
+   "area": "Transbordo Interno",
+   "local": "Próx. porta (1)",
+   "tipo": "Água",
+   "cap": "10 L",
+   "vCarga": "2027-11",
+   "vTeste": "2031-11",
+   "qtd": null,
+   "vMang": "",
+   "ativo": true,
+   "obs": "",
+   "criadoEm": 1796900000000
+  },
+  "TI-07": {
+   "codigo": "TI-07",
+   "cat": "extintor",
+   "area": "Transbordo Interno",
+   "local": "Meio do pátio",
+   "tipo": "Água",
+   "cap": "10 L",
+   "vCarga": "2027-11",
+   "vTeste": "2031-11",
+   "qtd": null,
+   "vMang": "",
+   "ativo": true,
+   "obs": "",
+   "criadoEm": 1796900000000
+  },
+  "TI-08": {
+   "codigo": "TI-08",
+   "cat": "extintor",
+   "area": "Transbordo Interno",
+   "local": "Próx. saída (2)",
+   "tipo": "Água",
+   "cap": "10 L",
+   "vCarga": "2027-08",
+   "vTeste": "2031-08",
+   "qtd": null,
+   "vMang": "",
+   "ativo": true,
+   "obs": "",
+   "criadoEm": 1796900000000
+  },
+  "TI-09": {
+   "codigo": "TI-09",
+   "cat": "extintor",
+   "area": "Transbordo Interno",
+   "local": "Próx. saída (2)",
+   "tipo": "Água",
+   "cap": "10 L",
+   "vCarga": "2027-11",
+   "vTeste": "2031-11",
+   "qtd": null,
+   "vMang": "",
+   "ativo": true,
+   "obs": "",
+   "criadoEm": 1796900000000
+  },
+  "TI-10": {
+   "codigo": "TI-10",
+   "cat": "extintor",
+   "area": "Transbordo Interno",
+   "local": "Próx. porta (2)",
+   "tipo": "Água",
+   "cap": "10 L",
+   "vCarga": "2027-07",
+   "vTeste": "2031-07",
+   "qtd": null,
+   "vMang": "",
+   "ativo": true,
+   "obs": "",
+   "criadoEm": 1796900000000
+  },
+  "TI-11": {
+   "codigo": "TI-11",
+   "cat": "extintor",
+   "area": "Transbordo Interno",
+   "local": "Próx. esteira (m)",
+   "tipo": "Espuma",
+   "cap": "10 L",
+   "vCarga": "2027-07",
+   "vTeste": "2031-07",
+   "qtd": null,
+   "vMang": "",
+   "ativo": true,
+   "obs": "",
+   "criadoEm": 1796900000000
+  },
+  "TI-12": {
+   "codigo": "TI-12",
+   "cat": "extintor",
+   "area": "Transbordo Interno",
+   "local": "Próx. porta (1)",
+   "tipo": "Espuma",
+   "cap": "10 L",
+   "vCarga": "2027-07",
+   "vTeste": "2031-07",
+   "qtd": null,
+   "vMang": "",
+   "ativo": true,
+   "obs": "",
+   "criadoEm": 1796900000000
+  },
+  "TI-13": {
+   "codigo": "TI-13",
+   "cat": "extintor",
+   "area": "Transbordo Interno",
+   "local": "Meio do pátio",
+   "tipo": "Espuma",
+   "cap": "10 L",
+   "vCarga": "2027-08",
+   "vTeste": "2031-08",
+   "qtd": null,
+   "vMang": "",
+   "ativo": true,
+   "obs": "",
+   "criadoEm": 1796900000000
+  },
+  "TI-14": {
+   "codigo": "TI-14",
+   "cat": "extintor",
+   "area": "Transbordo Interno",
+   "local": "Próx. saída (2)",
+   "tipo": "Espuma",
+   "cap": "10 L",
+   "vCarga": "2027-08",
+   "vTeste": "2031-08",
+   "qtd": null,
+   "vMang": "",
+   "ativo": true,
+   "obs": "",
+   "criadoEm": 1796900000000
+  },
+  "TI-15": {
+   "codigo": "TI-15",
+   "cat": "extintor",
+   "area": "Transbordo Interno",
+   "local": "Próx. saída (2)",
+   "tipo": "Espuma",
+   "cap": "10 L",
+   "vCarga": "2027-11",
+   "vTeste": "2031-06",
+   "qtd": null,
+   "vMang": "",
+   "ativo": true,
+   "obs": "",
+   "criadoEm": 1796900000000
+  },
+  "OP-01": {
+   "codigo": "OP-01",
+   "cat": "extintor",
+   "area": "Operacional",
+   "local": "Sala ADM – Operacional",
+   "tipo": "Pó ABC",
+   "cap": "4 kg",
+   "vCarga": "2027-11",
+   "vTeste": "2031-11",
+   "qtd": null,
+   "vMang": "",
+   "ativo": true,
+   "obs": "",
+   "criadoEm": 1796900000000
+  },
+  "OP-02": {
+   "codigo": "OP-02",
+   "cat": "extintor",
+   "area": "Operacional",
+   "local": "Mecânica",
+   "tipo": "Pó ABC",
+   "cap": "4 kg",
+   "vCarga": "2027-11",
+   "vTeste": "2031-11",
+   "qtd": null,
+   "vMang": "",
+   "ativo": true,
+   "obs": "",
+   "criadoEm": 1796900000000
+  },
+  "OP-03": {
+   "codigo": "OP-03",
+   "cat": "extintor",
+   "area": "Operacional",
+   "local": "Mecânica",
+   "tipo": "Água",
+   "cap": "10 L",
+   "vCarga": "2027-08",
+   "vTeste": "2031-08",
+   "qtd": null,
+   "vMang": "",
+   "ativo": true,
+   "obs": "",
+   "criadoEm": 1796900000000
+  },
+  "OP-04": {
+   "codigo": "OP-04",
+   "cat": "extintor",
+   "area": "Operacional",
+   "local": "Abastecimento",
+   "tipo": "Pó ABC",
+   "cap": "4 kg",
+   "vCarga": "2027-08",
+   "vTeste": "2031-08",
+   "qtd": null,
+   "vMang": "",
+   "ativo": true,
+   "obs": "",
+   "criadoEm": 1796900000000
+  },
+  "OP-05": {
+   "codigo": "OP-05",
+   "cat": "extintor",
+   "area": "Operacional",
+   "local": "Abastecimento",
+   "tipo": "CO2",
+   "cap": "",
+   "vCarga": "2027-12",
+   "vTeste": "2031-12",
+   "qtd": null,
+   "vMang": "",
+   "ativo": true,
+   "obs": "Capacidade não anotada na inspeção de 09/12/2026",
+   "criadoEm": 1796900000000
+  },
+  "OP-06": {
+   "codigo": "OP-06",
+   "cat": "extintor",
+   "area": "Operacional",
+   "local": "Solda",
+   "tipo": "Pó ABC",
+   "cap": "4 kg",
+   "vCarga": "2027-08",
+   "vTeste": "2031-08",
+   "qtd": null,
+   "vMang": "",
+   "ativo": true,
+   "obs": "",
+   "criadoEm": 1796900000000
+  },
+  "OP-07": {
+   "codigo": "OP-07",
+   "cat": "extintor",
+   "area": "Operacional",
+   "local": "Solda",
+   "tipo": "Pó BC",
+   "cap": "4 kg",
+   "vCarga": "",
+   "vTeste": "",
+   "qtd": null,
+   "vMang": "",
+   "ativo": true,
+   "obs": "Não localizado na inspeção de 09/12/2026",
+   "criadoEm": 1796900000000
+  },
+  "H-01": {
+   "codigo": "H-01",
+   "cat": "hidrante",
+   "area": "Transbordo Interno",
+   "local": "Porta de saída",
+   "tipo": "",
+   "cap": "",
+   "vCarga": "",
+   "vTeste": "",
+   "qtd": null,
+   "vMang": "",
+   "ativo": true,
+   "obs": "1 mangueira, 1 esguicho e 2 chaves Storz",
+   "criadoEm": 1796900000000
+  },
+  "H-02": {
+   "codigo": "H-02",
+   "cat": "hidrante",
+   "area": "Transbordo Interno",
+   "local": "Meio do pátio",
+   "tipo": "",
+   "cap": "",
+   "vCarga": "",
+   "vTeste": "",
+   "qtd": null,
+   "vMang": "",
+   "ativo": true,
+   "obs": "1 mangueira, 1 esguicho e 2 chaves Storz",
+   "criadoEm": 1796900000000
+  },
+  "PL-TI": {
+   "codigo": "PL-TI",
+   "cat": "placa",
+   "area": "Transbordo Interno",
+   "local": "Placas de saída de emergência",
+   "tipo": "",
+   "cap": "",
+   "vCarga": "",
+   "vTeste": "",
+   "qtd": 7,
+   "vMang": "",
+   "ativo": true,
+   "obs": "",
+   "criadoEm": 1796900000000
+  },
+  "PL-TE": {
+   "codigo": "PL-TE",
+   "cat": "placa",
+   "area": "Transbordo Externo",
+   "local": "Placa de saída de emergência",
+   "tipo": "",
+   "cap": "",
+   "vCarga": "",
+   "vTeste": "",
+   "qtd": 1,
+   "vMang": "",
+   "ativo": true,
+   "obs": "",
+   "criadoEm": 1796900000000
+  }
+ },
+ "inspecoes": {
+  "insp-2026-12-01": {
+   "codigo": "INSP-202612-01",
+   "mes": "2026-12",
+   "data": "2026-12-09",
+   "inicio": "13:00",
+   "fim": "14:00",
+   "inspetor": "Karolinne Dias",
+   "funcao": "TST",
+   "acomp": "",
+   "areas": [
+    "ADM",
+    "Transbordo Externo",
+    "Transbordo Interno"
+   ],
+   "res": [
+    {
+     "eq": "ADM-01",
+     "cod": "ADM-01",
+     "r": "C",
+     "it": [],
+     "vc": "2027-11",
+     "vt": "2031-11"
+    },
+    {
+     "eq": "ADM-02",
+     "cod": "ADM-02",
+     "r": "C",
+     "it": [],
+     "vc": "2027-08",
+     "vt": "2031-08"
+    },
+    {
+     "eq": "ADM-03",
+     "cod": "ADM-03",
+     "r": "C",
+     "it": [],
+     "vc": "2027-11",
+     "vt": "2031-11"
+    },
+    {
+     "eq": "ADM-04",
+     "cod": "ADM-04",
+     "r": "C",
+     "it": [],
+     "vc": "2027-08",
+     "vt": "2031-08"
+    },
+    {
+     "eq": "ADM-05",
+     "cod": "ADM-05",
+     "r": "C",
+     "it": [],
+     "vc": "2027-08",
+     "vt": "2031-08"
+    },
+    {
+     "eq": "ADM-06",
+     "cod": "ADM-06",
+     "r": "C",
+     "it": [],
+     "vc": "2027-11",
+     "vt": "2031-09"
+    },
+    {
+     "eq": "TE-01",
+     "cod": "TE-01",
+     "r": "C",
+     "it": [],
+     "vc": "2027-11",
+     "vt": "2031-07"
+    },
+    {
+     "eq": "TE-02",
+     "cod": "TE-02",
+     "r": "C",
+     "it": [],
+     "vc": "2027-11",
+     "vt": "2031-07"
+    },
+    {
+     "eq": "TE-03",
+     "cod": "TE-03",
+     "r": "C",
+     "it": [],
+     "vc": "2027-11",
+     "vt": "2031-11"
+    },
+    {
+     "eq": "TE-04",
+     "cod": "TE-04",
+     "r": "C",
+     "it": [],
+     "vc": "2027-11",
+     "vt": "2031-07"
+    },
+    {
+     "eq": "TI-01",
+     "cod": "TI-01",
+     "r": "C",
+     "it": [],
+     "vc": "2027-11",
+     "vt": "2031-11"
+    },
+    {
+     "eq": "TI-02",
+     "cod": "TI-02",
+     "r": "C",
+     "it": [],
+     "vc": "2027-11",
+     "vt": "2031-11"
+    },
+    {
+     "eq": "TI-03",
+     "cod": "TI-03",
+     "r": "C",
+     "it": [],
+     "vc": "2027-11",
+     "vt": "2031-11"
+    },
+    {
+     "eq": "TI-04",
+     "cod": "TI-04",
+     "r": "NC",
+     "it": [
+      9
+     ],
+     "vc": "2027-07",
+     "vt": "2031-07"
+    },
+    {
+     "eq": "TI-05",
+     "cod": "TI-05",
+     "r": "C",
+     "it": [],
+     "vc": "2027-11",
+     "vt": "2031-11"
+    },
+    {
+     "eq": "TI-06",
+     "cod": "TI-06",
+     "r": "C",
+     "it": [],
+     "vc": "2027-11",
+     "vt": "2031-11"
+    },
+    {
+     "eq": "TI-07",
+     "cod": "TI-07",
+     "r": "C",
+     "it": [],
+     "vc": "2027-11",
+     "vt": "2031-11"
+    },
+    {
+     "eq": "TI-08",
+     "cod": "TI-08",
+     "r": "C",
+     "it": [],
+     "vc": "2027-08",
+     "vt": "2031-08"
+    },
+    {
+     "eq": "TI-09",
+     "cod": "TI-09",
+     "r": "NC",
+     "it": [
+      9
+     ],
+     "vc": "2027-11",
+     "vt": "2031-11"
+    },
+    {
+     "eq": "TI-10",
+     "cod": "TI-10",
+     "r": "C",
+     "it": [],
+     "vc": "2027-07",
+     "vt": "2031-07"
+    },
+    {
+     "eq": "TI-11",
+     "cod": "TI-11",
+     "r": "C",
+     "it": [],
+     "vc": "2027-07",
+     "vt": "2031-07"
+    },
+    {
+     "eq": "TI-12",
+     "cod": "TI-12",
+     "r": "C",
+     "it": [],
+     "vc": "2027-07",
+     "vt": "2031-07"
+    },
+    {
+     "eq": "TI-13",
+     "cod": "TI-13",
+     "r": "NC",
+     "it": [
+      5
+     ],
+     "vc": "2027-08",
+     "vt": "2031-08"
+    },
+    {
+     "eq": "TI-14",
+     "cod": "TI-14",
+     "r": "C",
+     "it": [],
+     "vc": "2027-08",
+     "vt": "2031-08"
+    },
+    {
+     "eq": "TI-15",
+     "cod": "TI-15",
+     "r": "NC",
+     "it": [
+      6,
+      9
+     ],
+     "vc": "2027-11",
+     "vt": "2031-06"
+    },
+    {
+     "eq": "H-01",
+     "cod": "H-01",
+     "r": "C",
+     "it": [],
+     "vm": ""
+    },
+    {
+     "eq": "H-02",
+     "cod": "H-02",
+     "r": "C",
+     "it": [],
+     "vm": ""
+    },
+    {
+     "eq": "PL-TI",
+     "cod": "PL-TI",
+     "r": "C",
+     "it": [],
+     "enc": null
+    },
+    {
+     "eq": "PL-TE",
+     "cod": "PL-TE",
+     "r": "C",
+     "it": [],
+     "enc": null
+    }
+   ],
+   "obs": "Lançado do formulário em papel. Base: inventário de 25/11/2026.",
+   "criadoPor": null,
+   "criadoEm": 1796900000001,
+   "atualizadoEm": 1796900000001
+  },
+  "insp-2026-12-02": {
+   "codigo": "INSP-202612-02",
+   "mes": "2026-12",
+   "data": "2026-12-09",
+   "inicio": "14:00",
+   "fim": "15:50",
+   "inspetor": "Karolinne Dias",
+   "funcao": "TST",
+   "acomp": "",
+   "areas": [
+    "Operacional"
+   ],
+   "res": [
+    {
+     "eq": "OP-01",
+     "cod": "OP-01",
+     "r": "NC",
+     "it": [
+      8
+     ],
+     "vc": "2027-11",
+     "vt": "2031-11"
+    },
+    {
+     "eq": "OP-02",
+     "cod": "OP-02",
+     "r": "NC",
+     "it": [
+      8
+     ],
+     "vc": "2027-11",
+     "vt": "2031-11"
+    },
+    {
+     "eq": "OP-03",
+     "cod": "OP-03",
+     "r": "NC",
+     "it": [
+      8
+     ],
+     "vc": "2027-08",
+     "vt": "2031-08"
+    },
+    {
+     "eq": "OP-04",
+     "cod": "OP-04",
+     "r": "C",
+     "it": [],
+     "vc": "2027-08",
+     "vt": "2031-08"
+    },
+    {
+     "eq": "OP-05",
+     "cod": "OP-05",
+     "r": "C",
+     "it": [],
+     "vc": "2027-12",
+     "vt": "2031-12"
+    },
+    {
+     "eq": "OP-06",
+     "cod": "OP-06",
+     "r": "NC",
+     "it": [
+      8
+     ],
+     "vc": "2027-08",
+     "vt": "2031-08"
+    },
+    {
+     "eq": "OP-07",
+     "cod": "OP-07",
+     "r": "NL",
+     "it": [],
+     "vc": "",
+     "vt": ""
+    }
+   ],
+   "obs": "Lançado do formulário em papel (área Operacional).",
+   "criadoPor": null,
+   "criadoEm": 1796900000002,
+   "atualizadoEm": 1796900000002
+  }
+ },
+ "ncs": {
+  "nc-0001": {
+   "acao": "Desobstruir o local",
+   "area": "Transbordo Interno",
+   "atualizadoEm": 1796908869341,
+   "cat": "extintor",
+   "codigo": "NC-0001",
+   "coms": [
+    {
+     "by": null,
+     "t": "NC registrada na inspeção INSP-202612-01 (lançada do formulário em papel)",
+     "ts": 1796900000003
+    },
+    {
+     "by": "u:Karolinne",
+     "t": "1 foto(s) da NC incluída(s)",
+     "ts": 1796908795008
+    },
+    {
+     "by": "u:Karolinne",
+     "t": "Atualizado — WhatsApp",
+     "ts": 1796908869341
+    }
+   ],
+   "conclusao": "",
+   "criadoEm": 1796900000003,
+   "criadoPor": null,
+   "desc": "Local obstruído",
+   "eq": "TI-04",
+   "eqCod": "TI-04",
+   "fotos": [],
+   "fotosNc": [
+    {
+     "id": "b0f2473544ece29e23d554c06c1bea40",
+     "nome": "Imagem IT-04.jpeg",
+     "tipo": "image/jpeg"
+    }
+   ],
+   "inspCodigo": "INSP-202612-01",
+   "inspId": "insp-2026-12-01",
+   "itens": [
+    9
+   ],
+   "local": "Próx. porta (1)",
+   "mes": "2026-12",
+   "nl": false,
+   "prazo": "2026-12-20",
+   "respNome": "Elisson",
+   "respTel": "5511947106682",
+   "status": "Pendente"
+  },
+  "nc-0002": {
+   "acao": "Desobstruir o local",
+   "area": "Transbordo Interno",
+   "atualizadoEm": 1796909405362,
+   "cat": "extintor",
+   "codigo": "NC-0002",
+   "coms": [
+    {
+     "by": null,
+     "t": "NC registrada na inspeção INSP-202612-01 (lançada do formulário em papel)",
+     "ts": 1796900000003
+    },
+    {
+     "by": "u:Karolinne",
+     "t": "2 foto(s) da NC incluída(s)",
+     "ts": 1796909395626
+    },
+    {
+     "by": "u:Karolinne",
+     "t": "Atualizado — WhatsApp",
+     "ts": 1796909405362
+    }
+   ],
+   "conclusao": "",
+   "criadoEm": 1796900000003,
+   "criadoPor": null,
+   "desc": "Local obstruído",
+   "eq": "TI-09",
+   "eqCod": "TI-09",
+   "fotos": [],
+   "fotosNc": [
+    {
+     "id": "7df8e2ae48c76e7b49a333f74f8f0dca",
+     "nome": "Imagem IT-09..jpeg",
+     "tipo": "image/jpeg"
+    },
+    {
+     "id": "8571a438fcc7e8755550c3768e2fd41e",
+     "nome": "Imagem IT-09.jpeg",
+     "tipo": "image/jpeg"
+    }
+   ],
+   "inspCodigo": "INSP-202612-01",
+   "inspId": "insp-2026-12-01",
+   "itens": [
+    9
+   ],
+   "local": "Próx. saída (2)",
+   "mes": "2026-12",
+   "nl": false,
+   "prazo": "2026-12-20",
+   "respNome": "Elisson",
+   "respTel": "5511947106682",
+   "status": "Pendente"
+  },
+  "nc-0003": {
+   "acao": "Realizar a troca do extintor",
+   "area": "Transbordo Interno",
+   "atualizadoEm": 1796900000003,
+   "cat": "extintor",
+   "codigo": "NC-0003",
+   "coms": [
+    {
+     "by": null,
+     "t": "NC registrada na inspeção INSP-202612-01 (lançada do formulário em papel)",
+     "ts": 1796900000003
+    }
+   ],
+   "conclusao": "",
+   "criadoEm": 1796900000003,
+   "criadoPor": null,
+   "desc": "Selo danificado",
+   "eq": "TI-13",
+   "eqCod": "TI-13",
+   "fotos": [],
+   "inspCodigo": "INSP-202612-01",
+   "inspId": "insp-2026-12-01",
+   "itens": [
+    5
+   ],
+   "local": "Meio do pátio",
+   "mes": "2026-12",
+   "nl": false,
+   "prazo": "2026-12-20",
+   "respNome": "Karolinne",
+   "respTel": "",
+   "status": "Pendente"
+  },
+  "nc-0004": {
+   "acao": "Realizar a troca do extintor e desobstruir o local",
+   "area": "Transbordo Interno",
+   "atualizadoEm": 1796909540925,
+   "cat": "extintor",
+   "codigo": "NC-0004",
+   "coms": [
+    {
+     "by": null,
+     "t": "NC registrada na inspeção INSP-202612-01 (lançada do formulário em papel)",
+     "ts": 1796900000003
+    },
+    {
+     "by": "u:Karolinne",
+     "t": "1 foto(s) da NC incluída(s)",
+     "ts": 1796909074498
+    },
+    {
+     "by": "u:Karolinne",
+     "t": "Atualizado — WhatsApp",
+     "ts": 1796909125528
+    },
+    {
+     "by": "u:Karolinne",
+     "t": "2 foto(s) da NC incluída(s)",
+     "ts": 1796909540925
+    }
+   ],
+   "conclusao": "",
+   "criadoEm": 1796900000003,
+   "criadoPor": null,
+   "desc": "Local obstruído e difusor danificado",
+   "eq": "TI-15",
+   "eqCod": "TI-15",
+   "fotos": [],
+   "fotosNc": [
+    {
+     "id": "dc9ef98ba57d87b8bce74bea05e4cc5e",
+     "nome": "Imagem IT-15.jpeg",
+     "tipo": "image/jpeg"
+    },
+    {
+     "id": "c8fe1e1f6389c8480e040fc5b7beb45a",
+     "nome": "Imagem IT-15...jpeg",
+     "tipo": "image/jpeg"
+    },
+    {
+     "id": "15aa8feecff4c08eb1550474742cafc0",
+     "nome": "Imagem IT-15..jpeg",
+     "tipo": "image/jpeg"
+    }
+   ],
+   "inspCodigo": "INSP-202612-01",
+   "inspId": "insp-2026-12-01",
+   "itens": [
+    6,
+    9
+   ],
+   "local": "Próx. saída (2)",
+   "mes": "2026-12",
+   "nl": false,
+   "prazo": "2026-12-20",
+   "respNome": "Karolinne / Elisson",
+   "respTel": "5511947106682",
+   "status": "Pendente"
+  },
+  "nc-0005": {
+   "acao": "Instalar placa de sinalização/ Realocar Porta Chaves",
+   "area": "Operacional",
+   "atualizadoEm": 1796909284402,
+   "cat": "extintor",
+   "codigo": "NC-0005",
+   "coms": [
+    {
+     "by": null,
+     "t": "NC registrada na inspeção INSP-202612-02 (lançada do formulário em papel)",
+     "ts": 1796900000003
+    },
+    {
+     "by": "u:Karolinne",
+     "t": "1 foto(s) da NC incluída(s)",
+     "ts": 1796909268850
+    },
+    {
+     "by": "u:Karolinne",
+     "t": "Atualizado — ação",
+     "ts": 1796909284402
+    }
+   ],
+   "conclusao": "",
+   "criadoEm": 1796900000003,
+   "criadoPor": null,
+   "desc": "Sem placa de sinalização",
+   "eq": "OP-01",
+   "eqCod": "OP-01",
+   "fotos": [],
+   "fotosNc": [
+    {
+     "id": "bace7ed480ea8d498fc3ae5278ca1109",
+     "nome": "Imagem OP-01.jpeg",
+     "tipo": "image/jpeg"
+    }
+   ],
+   "inspCodigo": "INSP-202612-02",
+   "inspId": "insp-2026-12-02",
+   "itens": [
+    8
+   ],
+   "local": "Sala ADM – Operacional",
+   "mes": "2026-12",
+   "nl": false,
+   "prazo": "2026-12-20",
+   "respNome": "José Roberto",
+   "respTel": "",
+   "status": "Pendente"
+  },
+  "nc-0006": {
+   "acao": "Realizar pintura (demarcação) no piso",
+   "area": "Operacional",
+   "atualizadoEm": 1796908161663,
+   "cat": "extintor",
+   "codigo": "NC-0006",
+   "coms": [
+    {
+     "by": null,
+     "t": "NC registrada na inspeção INSP-202612-02 (lançada do formulário em papel)",
+     "ts": 1796900000003
+    },
+    {
+     "by": "u:Karolinne",
+     "t": "Atualizado — responsável",
+     "ts": 1796908161663
+    }
+   ],
+   "conclusao": "",
+   "criadoEm": 1796900000003,
+   "criadoPor": null,
+   "desc": "Sem pintura no piso",
+   "eq": "OP-02",
+   "eqCod": "OP-02",
+   "fotos": [],
+   "inspCodigo": "INSP-202612-02",
+   "inspId": "insp-2026-12-02",
+   "itens": [
+    8
+   ],
+   "local": "Mecânica",
+   "mes": "2026-12",
+   "nl": false,
+   "prazo": "2027-01-10",
+   "respNome": "Abner",
+   "respTel": "",
+   "status": "Pendente"
+  },
+  "nc-0007": {
+   "acao": "Realizar pintura (demarcação) no piso",
+   "area": "Operacional",
+   "atualizadoEm": 1796908178957,
+   "cat": "extintor",
+   "codigo": "NC-0007",
+   "coms": [
+    {
+     "by": null,
+     "t": "NC registrada na inspeção INSP-202612-02 (lançada do formulário em papel)",
+     "ts": 1796900000003
+    },
+    {
+     "by": "u:Karolinne",
+     "t": "Atualizado — responsável",
+     "ts": 1796908178957
+    }
+   ],
+   "conclusao": "",
+   "criadoEm": 1796900000003,
+   "criadoPor": null,
+   "desc": "Sem pintura no piso",
+   "eq": "OP-03",
+   "eqCod": "OP-03",
+   "fotos": [],
+   "inspCodigo": "INSP-202612-02",
+   "inspId": "insp-2026-12-02",
+   "itens": [
+    8
+   ],
+   "local": "Mecânica",
+   "mes": "2026-12",
+   "nl": false,
+   "prazo": "2027-01-10",
+   "respNome": "Abner",
+   "respTel": "",
+   "status": "Pendente"
+  },
+  "nc-0008": {
+   "acao": "Realizar pintura (demarcação) no piso",
+   "area": "Operacional",
+   "atualizadoEm": 1796908204356,
+   "cat": "extintor",
+   "codigo": "NC-0008",
+   "coms": [
+    {
+     "by": null,
+     "t": "NC registrada na inspeção INSP-202612-02 (lançada do formulário em papel)",
+     "ts": 1796900000003
+    },
+    {
+     "by": "u:Karolinne",
+     "t": "Atualizado — responsável",
+     "ts": 1796908204356
+    }
+   ],
+   "conclusao": "",
+   "criadoEm": 1796900000003,
+   "criadoPor": null,
+   "desc": "Sem pintura no piso",
+   "eq": "OP-06",
+   "eqCod": "OP-06",
+   "fotos": [],
+   "inspCodigo": "INSP-202612-02",
+   "inspId": "insp-2026-12-02",
+   "itens": [
+    8
+   ],
+   "local": "Solda",
+   "mes": "2026-12",
+   "nl": false,
+   "prazo": "2027-01-10",
+   "respNome": "Abner",
+   "respTel": "",
+   "status": "Pendente"
+  },
+  "nc-0009": {
+   "acao": "Repor o extintor",
+   "area": "Operacional",
+   "atualizadoEm": 1796909597174,
+   "cat": "extintor",
+   "codigo": "NC-0009",
+   "coms": [
+    {
+     "by": null,
+     "t": "NC registrada na inspeção INSP-202612-02 (lançada do formulário em papel)",
+     "ts": 1796900000003
+    },
+    {
+     "by": "u:Karolinne",
+     "t": "Atualizado — descrição",
+     "ts": 1796909597174
+    }
+   ],
+   "conclusao": "",
+   "criadoEm": 1796900000003,
+   "criadoPor": null,
+   "desc": "Extintor não localizado no setor da Solda",
+   "eq": "OP-07",
+   "eqCod": "OP-07",
+   "fotos": [],
+   "inspCodigo": "INSP-202612-02",
+   "inspId": "insp-2026-12-02",
+   "itens": [],
+   "local": "Solda",
+   "mes": "2026-12",
+   "nl": true,
+   "prazo": "2026-12-30",
+   "respNome": "Karolinne",
+   "respTel": "",
+   "status": "Pendente"
+  }
+ }
+}
