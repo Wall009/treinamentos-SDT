@@ -1,0 +1,9 @@
+{
+  "name": "controle-treinamentos",
+  "version": "1.0.0",
+  "description": "Controle de Treinamentos - AA Alternativa (SESMT)",
+  "main": "server.js",
+  "private": true,
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}

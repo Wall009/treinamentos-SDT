@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Controle de Treinamentos</title>
+<meta name="theme-color" content="#1f6b3a">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Treinamentos">
+<script src="/app-api.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Mesmo layout do sistema de Inspeção de Extintores: barra verde com abas, painel, listas, fichas. */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f3,#0f1411);--pn:light-dark(#fff,#18201b);--ink:light-dark(#18211b,#e7ece8);--mu:light-dark(#5d6b61,#9aa89f);--ln:light-dark(#dde3de,#2a352e);--g:#416B44;--y:#F2B705;--r:light-dark(#b3261e,#ff6b5e);--o:light-dark(#d9640b,#ff9a4d);--ok:light-dark(#2e7d32,#6fcf75);--soft:light-dark(#eef3ee,#1f2a22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{font-size:16px;background:var(--pn);border:1px solid var(--ln);border-radius:8px;padding:9px 11px;width:100%;min-height:42px}
+textarea{min-height:70px;resize:vertical}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.btn{border:0;border-radius:8px;padding:10px 16px;min-height:42px;background:var(--g);color:#fff;font-weight:600;cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center}
+.btn.sec{background:var(--soft);color:var(--ink);border:1px solid var(--ln)}.btn.dan{background:var(--r);color:#fff}.btn.sm{padding:6px 11px;min-height:34px;font-size:13px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--g);color:#fff;padding:12px max(4vw,14px) 0;position:sticky;top:0;z-index:20}
+.tr{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:14px}.logo{background:#fff;border-radius:10px;padding:5px 10px;display:flex;flex:none}.logo img{height:46px;width:auto;display:block}@media(max-width:600px){.logo img{height:36px}}.brand h1{font-size:20px}.brand small{opacity:.8;display:block;font-size:12px}
+.nav{display:flex;gap:2px;overflow-x:auto;margin-top:10px}
+.nav a{color:#fff;text-decoration:none;padding:10px 14px;border-radius:8px 8px 0 0;font-weight:500;white-space:nowrap;opacity:.85;flex:none}
+.nav a.on{background:var(--bg);color:var(--ink);opacity:1}
+.bdg{background:var(--y);color:#1a1a1a;border-radius:99px;font-size:11px;font-weight:700;padding:1px 7px;margin-left:5px}
+.wrap{max-width:1240px;margin:0 auto;padding:22px max(4vw,14px) 60px}
+.note{background:light-dark(#fff8dc,#2e2810);border:1px solid light-dark(#f0dc8c,#5a4c17);border-radius:10px;padding:10px 14px;margin-bottom:16px;font-size:14px}
+.card{background:var(--pn);border:1px solid var(--ln);border-radius:12px;padding:18px}
+.muted{color:var(--mu)}.sm{font-size:13px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grid{display:grid;gap:16px}.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+label.f{display:block;font-size:13px;font-weight:600;color:var(--mu)}label.f>*{margin-top:4px}
+.full{grid-column:1/-1}
+.pill{display:inline-block;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:600;white-space:nowrap;background:var(--soft)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.ck{display:inline-block;border-radius:6px;padding:1px 7px;font-size:13px;font-weight:600;white-space:nowrap}
+.ck.ok{background:var(--soft);color:var(--ok)}.ck.no{background:light-dark(#fde8e6,#3a1d1a);color:var(--r)}
+.warn{color:var(--o);font-size:12px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;font-weight:500;opacity:0;pointer-events:none;transition:opacity .2s;z-index:60;max-width:90vw}
+#toast.on{opacity:1}
+</style>
+<header class="top">
+  <div class="tr">
+    <div class="brand">
+      <span class="logo"><img src="logo.png" alt="Grupo AA Alternativa"></span>
+      <div><h1>Controle de Treinamentos</h1><small>Cronograma, listas de presença e desenvolvimento · SESMT</small></div>
+    </div>
+    <div class="row"><span id="who" class="sm" style="opacity:.9"></span><a class="btn" style="background:var(--y);color:#1a1a1a" href="#nova" id="bNova">+ Nova turma</a></div>
+  </div>
+  <nav class="nav" id="nav">
+    <a href="#painel" data-v="painel">Painel</a>
+    <a href="#turmas" data-v="turmas">Turmas</a>
+    <a href="#colaboradores" data-v="colaboradores">Colaboradores<span class="bdg" id="bPend" hidden></span></a>
+    <a href="#programacao" data-v="programacao">Programação</a>
+    <a href="#externos" data-v="externos">Treinamentos externos</a>
+    <a href="#pdi" data-v="pdi">Plano de desenvolvimento<span class="bdg" id="bPd" hidden></span></a>
+    <a href="#config" data-v="config">Como funciona</a>
+  </nav>
+</header>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:16px}
+@media(max-width:860px){.hero{grid-template-columns:1fr}}
+.big{background:var(--g);color:#fff;border-radius:14px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;min-height:260px}
+.big .n{font:700 clamp(64px,11vw,120px)/.95 "Inter Tight",sans-serif;letter-spacing:-2px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+.kpis div{background:rgba(255,255,255,.12);border-radius:10px;padding:10px}.kpis b{display:block;font:700 22px "Inter Tight",sans-serif}.kpis span{font-size:12px;opacity:.85}
+.cov{margin-bottom:16px}.covh{display:flex;justify-content:space-between;gap:8px;font-size:14px;margin-bottom:6px}
+.trk{height:16px;background:var(--soft);border-radius:8px;overflow:hidden}.trk i{display:block;height:100%;border-radius:8px;background:var(--g)}
+.bars{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;align-items:end;height:170px;margin-top:10px}
+.bars .c{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;font-size:11px;color:var(--mu)}
+.bars .b{background:var(--g);border-radius:4px 4px 0 0;min-height:2px}.bars .b.pr{background:var(--y)}
+.bars .v{font-weight:600;color:var(--ink);font-size:11px}
+.hrow{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 3em;gap:8px;align-items:center;margin:7px 0;font-size:13px}
+.hrow .t{height:12px;background:var(--soft);border-radius:6px;overflow:hidden}.hrow .t i{display:block;height:100%;border-radius:6px}
+.hrow b{text-align:right}
+@media(max-width:600px){.hrow{grid-template-columns:minmax(0,8em) minmax(0,1fr) 2.6em}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<main class="wrap" id="main" aria-live="polite"><div class="card muted">Carregando dados…</div></main>
+
+<style>
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:12px;color:var(--mu);font-weight:600;padding:8px;border-bottom:1px solid var(--ln);white-space:nowrap}
+td{padding:10px 8px;border-bottom:1px solid var(--ln);vertical-align:top}
+tr.clk{cursor:pointer}tr.clk:hover td{background:var(--soft)}
+.scroll{overflow-x:auto}
+.pr{display:grid;grid-template-columns:2.2em minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr) auto;gap:8px;align-items:center;margin-bottom:6px}
+.pr .n{font-weight:700;color:var(--mu);text-align:right}
+.ev{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.ev a{display:block;border:1px solid var(--ln);border-radius:10px;overflow:hidden;background:var(--soft);text-decoration:none;color:var(--ink);font-size:12px}
+.ev img{width:100%;height:150px;object-fit:cover;object-position:top;display:block}.ev .pdf{height:150px;display:grid;place-items:center;font:700 22px 'Inter Tight',sans-serif;color:var(--r)}.ev span{display:block;padding:6px 8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.up{position:relative;overflow:hidden}.up input{position:absolute;inset:0;opacity:0;cursor:pointer;min-height:0}
+.fl a{display:inline-block;margin:0 6px 4px 0;font-size:13px}
+@media(max-width:700px){.pr{grid-template-columns:2em minmax(0,1fr) auto}.pr .n{grid-row:span 3}.pr input:nth-of-type(2),.pr input:nth-of-type(3){grid-column:2}.pr button{grid-row:1;grid-column:3}}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:50;display:flex;align-items:flex-start;justify-content:center;padding:4vh 12px;overflow-y:auto}
+.md{background:var(--pn);border-radius:14px;width:min(760px,100%);padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.md h2{font-size:22px;margin-bottom:12px}
+.md.wide{width:min(1000px,100%)}.vw{background:var(--soft);border-radius:10px;padding:10px;min-height:200px}
+.evb{display:block;width:100%;border:1px solid var(--ln);border-radius:10px;overflow:hidden;background:var(--soft);color:var(--ink);font-size:12px;padding:0;cursor:pointer;text-align:left}.evb img{width:100%;height:150px;object-fit:cover;object-position:top;display:block}.evb .pdf{height:150px;display:grid;place-items:center;font:700 22px 'Inter Tight',sans-serif;color:var(--r)}.evb span{display:block;padding:6px 8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+pre.msg{white-space:pre-wrap;background:var(--soft);border-radius:8px;padding:10px;font:13px/1.5 Inter,sans-serif;max-height:50vh;overflow:auto}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mu);font-size:12px}.stack td:empty{display:none}}
+</style>
+<div id="ovl"></div>
+<div id="toast" role="status"></div>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`};
+const pd=s=>{if(!s||!/^\d{4}-\d{2}-\d{2}$/.test(s))return null;const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const fd=s=>{const d=pd(s);return d?`${pad(d.getDate())}/${pad(d.getMonth()+1)}/${d.getFullYear()}`:'—'};
+const fdc=s=>{const d=pd(s);return d?`${pad(d.getDate())}/${pad(d.getMonth()+1)}`:'—'};
+const MESES=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+const ORD=['Código de Conduta e Políticas','7 Regras de Ouro de Segurança','NR-06 — Equipamento de Proteção Individual (EPI)','Pesquisa de Ambiente de Trabalho'];
+const SH={'Código de Conduta e Políticas':'Código de Conduta','7 Regras de Ouro de Segurança':'Regras de Ouro','NR-06 — Equipamento de Proteção Individual (EPI)':'NR-06 EPI','Pesquisa de Ambiente de Trabalho':'Pesquisa Ambiente','NR-11 — Operação Segura de Empilhadeira e Rebocador':'NR-11 Empilhadeira','NR-12 — Segurança na Operação de Máquinas e Equipamentos':'NR-12 Máquinas','NR-05 — Designado da CIPA':'CIPA (NR-05)','Integração de RH e Segurança do Trabalho':'Integração RH/SST'};
+const sh=t=>SH[t]||t;
+const COR=['#416B44','#F2B705','#2f7ea8','#d9640b','#7b5ea7','#2e7d32','#b3261e','#5d6b61'];
+
+const S={ext:[],pdi:[],ldE:false,ldP:false,ef:{q:'',st:'',ano:''},pf:{q:'',st:'abertas'},lf:{q:'',tr:'',st:''},st:{},turmas:[],ld:false,canW:true,admin:false,db:null,user:null,dl:null,stale:false,nodb:false,me:null,
+ view:'painel',sel:null,edit:null,tf:{q:'',tr:'',mes:''},cf:{q:'',falta:'',cargo:''}};
+
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),2800)};
+const opts=(arr,v,ph)=>(ph!==undefined?`<option value="">${esc(ph)}</option>`:'')+arr.map(o=>{const [k,n]=Array.isArray(o)?o:[o,o];return `<option value="${esc(k)}"${String(k)===String(v)?' selected':''}>${esc(n)}</option>`}).join('');
+const isProg=t=>t.status==='Programada';
+const real=()=>S.turmas.filter(t=>!isProg(t));
+const byData=(a,b)=>(a.data||'').localeCompare(b.data||'')||(a.inicio||'').localeCompare(b.inicio||'')||(a.codigo||'').localeCompare(b.codigo||'');
+const trs=()=>{const s=new Set(S.turmas.map(t=>t.treinamento).filter(Boolean));return [...s].sort((a,b)=>{const i=ORD.indexOf(a),j=ORD.indexOf(b);return (i<0?99:i)-(j<0?99:j)||a.localeCompare(b)})};
+const hor=t=>t.inicio?`${t.inicio}${t.fim?' às '+t.fim:''}`:'—';
+const hh=t=>(+t.carga||0)*(t.parts||[]).length;
+const confere=p=>/conferir|ileg|incomplet|não informado|nao informado/i.test(p.obs||'');
+
+/* colaboradores derivados das listas de presença */
+function colabs(){
+  const m=new Map();
+  real().slice().sort(byData).forEach(t=>(t.parts||[]).forEach(p=>{
+    const k=norm(p.nome);if(!k)return;
+    const c=m.get(k)||{k,nome:p.nome,cargo:'',obs:'',recs:[]};
+    c.nome=p.nome;if(p.cargo)c.cargo=p.cargo;if(p.obs)c.obs=p.obs;
+    c.recs.push({tr:t.treinamento,data:t.data,id:t.id,codigo:t.codigo});(t.equivale||[]).forEach(q=>q!==t.treinamento&&c.recs.push({tr:q,data:t.data,id:t.id,codigo:t.codigo,via:t.treinamento}));m.set(k,c)}));
+  const L=[...m.values()];L.forEach(c=>{const x=S.st[sid(c.k)];c.deslig=!!x?.desligado;c.desObs=x?.obs||'';c.semPesq=!!x?.semPesquisa;c.extra=Array.isArray(x?.exige)?x.exige:[];c.temExige=Array.isArray(x?.exige)});
+  return L.sort((a,b)=>a.nome.localeCompare(b.nome,'pt'));
+}
+const INTEG='Integração de RH e Segurança do Trabalho',PESQ='Pesquisa de Ambiente de Trabalho';
+const novo=c=>c.recs.some(r=>r.tr===INTEG&&!r.via);
+const na=(c,t)=>t===PESQ&&(novo(c)||c.semPesq)&&!fez(c,t);
+const sid=k=>String(k).replace(/ /g,'-');
+const OPER=['NR-11 — Operação Segura de Empilhadeira e Rebocador','NR-12 — Segurança na Operação de Máquinas e Equipamentos'];
+const isOp=c=>/\boperador/.test(norm(c.cargo));
+const exige=(c,t)=>ORD.includes(t)||(OPER.includes(t)&&(c.temExige?c.extra.includes(t):isOp(c)));
+const pendente=(c,t)=>!c.deslig&&exige(c,t)&&!na(c,t)&&(!fez(c,t)||vencido(c,t));
+const VAL=12,AVISO=60;
+const addM=(s,n)=>{const d=pd(s);if(!d)return '';const x=new Date(d.getFullYear(),d.getMonth()+n,d.getDate());return `${x.getFullYear()}-${pad(x.getMonth()+1)}-${pad(x.getDate())}`};
+const addD=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`};
+const venc=d=>addM(d,VAL);
+const vst=r=>{if(!r)return '';const v=venc(r.data),t=today();return v<t?'vencido':v<=addD(t,AVISO)?'avencer':'ok'};
+const ddias=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
+const ckCell=r=>{const s=vst(r),v=venc(r.data);return s==='vencido'?`<span class="ck no" title="Feito em ${fd(r.data)}">vencido ${fdc(v)}/${v.slice(2,4)}</span>`:s==='avencer'?`<span class="ck" style="background:#ffe082;color:#1a1a1a" title="Feito em ${fd(r.data)}">vence ${fdc(v)}/${v.slice(2,4)}</span>`:`<span class="ck ok" title="Vence em ${fd(v)}">✓ ${fdc(r.data)}</span>`};
+const fez=(c,tr)=>c.recs.filter(r=>r.tr===tr).sort((a,b)=>(b.data||'').localeCompare(a.data||''))[0];
+const vencido=(c,t)=>vst(fez(c,t))==='vencido';
+const conta=(c,t)=>!OPER.includes(t)||exige(c,t);
+const vencs=C=>C.filter(c=>!c.deslig).flatMap(c=>trs().filter(t=>conta(c,t)).map(t=>{const r=fez(c,t);return r?{c,t,r,v:venc(r.data),s:vst(r)}:null}).filter(x=>x&&x.s!=='ok')).sort((a,b)=>a.v.localeCompare(b.v));
+
+async function guard(fn,ok){
+  if(!S.db){toast('Sem conexão com o banco de dados.');return false}
+  try{await fn();if(ok)toast(ok);return true}
+  catch(e){const c=e?.code;if(c==='invalid_argument'||c==='permission_denied'){S.canW=false;toast('Somente o SESMT pode alterar os dados (acesso de Editor).');render()}else if(c==='quota_exceeded')toast('Limite de armazenamento atingido.');else toast('Não foi possível salvar. Tente novamente.');return false}
+}
+function nextCod(data){const y=(data||today()).slice(0,4),p=`TR-${y}-`;let mx=0;S.turmas.forEach(t=>{if((t.codigo||'').startsWith(p))mx=Math.max(mx,+t.codigo.slice(p.length)||0)});return p+String(mx+1).padStart(3,'0')}
+
+/* ---------- render ---------- */
+function render(){
+  const v=S.view;
+  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v||(v==='turma'&&a.dataset.v==='turmas')));
+  const pend=S.ld?colabs().filter(c=>trs().some(t=>pendente(c,t))).length:0,b=$('#bPend');b.hidden=!pend;b.textContent=pend;
+  $('#bNova').hidden=!S.canW||!S.db;
+  const pl=S.pdi.filter(pdLate).length,bp=$('#bPd');bp.hidden=!pl;bp.textContent=pl;
+  let pre='';
+  if(S.nodb)pre=`<div class="note">O banco de dados não está disponível nesta visualização. Verifique a conexão com o servidor e recarregue a página.</div>`;
+  else if(S.stale)pre=`<div class="note">Ainda não foi possível carregar os dados. Verifique a conexão; a página continua tentando.</div>`;
+  else if(!S.canW)pre=`<div class="note">Você está no modo <b>visualização</b>. As turmas e listas de presença são registradas pelo SESMT.</div>`;
+  const f={painel:vPainel,turmas:vTurmas,turma:vTurma,nova:vForm,colaboradores:vColabs,programacao:vProg,externos:vExt,pdi:vPdi,config:vConfig}[v]||vPainel;
+  $('#main').innerHTML=pre+f();
+}
+const loading=`<div class="card muted">Carregando…</div>`;
+
+function vPainel(){
+  if(!S.ld)return loading;
+  const R=real(),C=colabs(),T=trs(),parts=R.reduce((s,t)=>s+(t.parts||[]).length,0),horas=R.reduce((s,t)=>s+hh(t),0);
+  const prog=S.turmas.filter(isProg).filter(t=>(t.data||'')>=today()).sort(byData);
+  const conf=C.filter(c=>confere(c)).length;
+  if(!S.turmas.length)return `<div class="card"><h2 style="font-size:24px">Nenhuma turma registrada</h2><p class="muted">${S.canW?'Registre a primeira pelo botão “+ Nova turma”.':'Assim que o SESMT registrar as turmas, elas aparecem aqui.'}</p></div>`;
+  const cov=T.map((t,i)=>{const n=C.filter(c=>fez(c,t)).length,p=C.length?Math.round(100*n/C.length):0;return `<div class="cov"><div class="covh"><b>${esc(t)}</b><span class="muted">${n} de ${C.length} · ${p}%</span></div><div class="trk"><i style="width:${p}%;background:${COR[i%COR.length]}"></i></div></div>`}).join('');
+  const yr=(R.map(t=>t.data).filter(Boolean).sort().pop()||today()).slice(0,4);
+  const pm=MESES.map((m,i)=>{const ym=`${yr}-${pad(i+1)}`;const r=R.filter(t=>(t.data||'').startsWith(ym)).reduce((s,t)=>s+(t.parts||[]).length,0);const pr=S.turmas.filter(t=>isProg(t)&&(t.data||'').startsWith(ym)).length;return{m,r,pr}});
+  const mx=Math.max(1,...pm.map(x=>x.r));
+  const bars=pm.map(x=>`<div class="c"><span class="v">${x.r||''}</span><div class="b" style="height:${x.r/mx*100}%"></div>${x.pr?`<span class="v" style="color:var(--o)">+${x.pr}</span>`:''}<span>${x.m}</span></div>`).join('');
+  const byCargo={};C.forEach(c=>{const k=c.cargo||'Sem cargo';byCargo[k]=(byCargo[k]||0)+1});
+  const cg=Object.entries(byCargo).sort((a,b)=>b[1]-a[1]).slice(0,8),mc=Math.max(1,...cg.map(x=>x[1]));
+  const rec=[...R].sort(byData).reverse().slice(0,8);
+  const pend=C.map(c=>({c,f:T.filter(t=>pendente(c,t))})).filter(x=>x.f.length).sort((a,b)=>b.f.length-a.f.length||a.c.nome.localeCompare(b.c.nome)).slice(0,10);
+  return `
+  <div class="row" style="justify-content:space-between;margin-bottom:14px"><h2 style="font-size:28px">Treinamentos aplicados · ${esc(yr)}</h2></div>
+  <section class="hero">
+   <div class="big">
+    <div><div class="sm" style="opacity:.85">Participações em treinamentos</div>
+     <div class="n">${parts}</div>
+     <div class="sm" style="opacity:.85">${R.length} turmas realizadas · ${C.length} colaboradores treinados</div></div>
+    <div class="kpis">
+     <div><b>${horas}</b><span>horas-homem</span></div>
+     <div><b style="color:${vencs(C).length?'#ffd54f':'#fff'}">${vencs(C).length}</b><span>vencidos ou a vencer (${AVISO} dias)</span></div>
+     <div><b>${T.length}</b><span>treinamentos diferentes</span></div>
+     <div><b>${R.length}</b><span>turmas realizadas</span></div>
+     <div><b style="color:${prog.length?'#ffd54f':'#fff'}">${prog.length}</b><span>turmas programadas</span></div>
+     <div><b style="color:${pend.length?'#ffd54f':'#fff'}">${C.filter(c=>T.some(t=>pendente(c,t))).length}</b><span>com treinamento pendente</span></div>
+     <div><b style="color:${conf?'#ffd54f':'#fff'}">${conf}</b><span>nomes a conferir</span></div>
+    </div>
+   </div>
+   <div class="card"><h3 style="font-size:18px">Cobertura por treinamento</h3>
+    <p class="muted sm" style="margin:4px 0 14px">Quantos dos colaboradores que já passaram por algum treinamento fizeram cada um.</p>
+    ${cov}<a href="#colaboradores" class="sm">Ver quem falta</a></div>
+  </section>
+  <div class="grid g2" style="margin-top:16px">
+   <div class="card"><h3 style="font-size:17px">Participações por mês · ${esc(yr)}</h3><p class="sm muted" style="margin:4px 0 0">Em laranja: turmas programadas no mês.</p><div class="bars">${bars}</div></div>
+   <div class="card"><h3 style="font-size:17px">Colaboradores treinados por cargo</h3>${cg.map(([k,n])=>`<div class="hrow"><span>${esc(k)}</span><span class="t"><i style="width:${n/mc*100}%;background:var(--g)"></i></span><b>${n}</b></div>`).join('')}</div>
+   <div class="card"><div class="row" style="justify-content:space-between"><h3 style="font-size:17px">Próximas turmas programadas</h3><a href="#programacao" class="sm">Programação</a></div>
+    ${prog.length?`<table class="stack"><thead><tr><th>Data</th><th>Treinamento</th><th>Horário</th><th>Inscritos</th></tr></thead><tbody>${prog.slice(0,6).map(t=>`<tr class="clk" data-act="abrirT" data-id="${esc(t.id)}"><td style="white-space:nowrap"><b>${fd(t.data)}</b></td><td>${esc(t.treinamento)}</td><td>${esc(hor(t))}</td><td>${(t.parts||[]).length||'—'}</td></tr>`).join('')}</tbody></table>`:`<p class="muted">Nenhuma turma programada.${S.canW?' Use “+ Nova turma” com a situação “Programada”.':''}</p>`}</div>
+   <div class="card"><h3 style="font-size:17px">Vencimentos · validade de 1 ano</h3><p class="sm muted" style="margin:4px 0 10px">Vencidos e os que vencem nos próximos ${AVISO} dias.</p>${(()=>{const V=vencs(C);return V.length?`<table class="stack"><thead><tr><th>Colaborador</th><th>Treinamento</th><th>Feito em</th><th>Vence em</th></tr></thead><tbody>${V.slice(0,10).map(x=>`<tr class="clk" data-act="abrirC" data-k="${esc(x.c.k)}"><td><b>${esc(x.c.nome)}</b></td><td>${esc(sh(x.t))}</td><td>${fd(x.r.data)}</td><td style="white-space:nowrap;font-weight:600;color:${x.s==='vencido'?'var(--r)':'var(--o)'}">${fd(x.v)}${x.s==='vencido'?' · vencido':` · ${ddias(today(),x.v)} dias`}</td></tr>`).join('')}</tbody></table>${V.length>10?`<p class="sm muted">+ ${V.length-10} na aba Colaboradores (filtro “Vencidos ou a vencer”).</p>`:''}`:'<p class="muted">Nenhum treinamento vencido ou vencendo nos próximos dias.</p>'})()}</div>
+   <div class="card"><div class="row" style="justify-content:space-between"><h3 style="font-size:17px">Treinamentos pendentes</h3><a href="#colaboradores" class="sm">Ver todos</a></div>
+    ${pend.length?`<table class="stack"><thead><tr><th>Colaborador</th><th>Cargo</th><th>Falta</th></tr></thead><tbody>${pend.map(({c,f})=>`<tr class="clk" data-act="abrirC" data-k="${esc(c.k)}"><td><b>${esc(c.nome)}</b></td><td>${esc(c.cargo)}</td><td>${f.map(t=>`<span class="ck no">${esc(sh(t))}${vencido(c,t)?' (vencido)':''}</span>`).join(' ')}</td></tr>`).join('')}</tbody></table>`:'<p class="muted">Todos fizeram os treinamentos do programa.</p>'}</div>
+  </div>
+  <div class="card" style="margin-top:16px"><div class="row" style="justify-content:space-between"><h3 style="font-size:17px">Turmas mais recentes</h3><a href="#turmas" class="sm">Ver todas</a></div>
+   ${turmaTable(rec)}</div>`;
+}
+
+function turmaTable(L){return `<table class="stack"><thead><tr><th>Código</th><th>Data</th><th>Horário</th><th>Treinamento</th><th>Instrutor</th><th>Participantes</th><th>Horas-homem</th><th>Validade</th><th>Lista</th></tr></thead><tbody>${L.map(t=>`<tr class="clk" data-act="abrirT" data-id="${esc(t.id)}"><td><b>${esc(t.codigo)}</b>${isProg(t)?' <span class="pill" style="background:var(--y);color:#1a1a1a">programada</span>':''}</td><td style="white-space:nowrap">${fd(t.data)}</td><td style="white-space:nowrap">${esc(hor(t))}</td><td>${esc(t.treinamento)}</td><td>${esc(t.instrutor||'—')}</td><td>${(t.parts||[]).length}</td><td>${hh(t)}</td><td style="white-space:nowrap;${!isProg(t)&&venc(t.data)<today()?'color:var(--r);font-weight:600':''}">${isProg(t)?'—':fd(venc(t.data))}</td><td>${(t.anexos||[]).length?'<span class="ck ok">anexada</span>':isProg(t)?'—':'<span class="muted">falta</span>'}</td></tr>`).join('')}</tbody></table>`}
+
+function filtT(){const f=S.tf,q=norm(f.q);return S.turmas.filter(t=>(!f.tr||t.treinamento===f.tr)&&(!f.mes||(t.data||'').startsWith(f.mes))&&(!q||norm([t.codigo,t.treinamento,t.instrutor,t.local,...(t.parts||[]).map(p=>p.nome)].join(' ')).includes(q))).sort(byData).reverse()}
+function vTurmas(){
+  if(!S.ld)return loading;
+  const L=filtT(),ms=[...new Set(S.turmas.map(t=>(t.data||'').slice(0,7)).filter(Boolean))].sort().reverse();
+  return `<div class="row" style="justify-content:space-between;margin-bottom:12px"><h2 style="font-size:28px">Turmas</h2><div class="row"><button class="btn sec sm" data-act="csvT">Exportar Excel (CSV)</button>${S.canW?'<a class="btn" href="#nova">+ Nova turma</a>':''}</div></div>
+  <div class="card" style="margin-bottom:14px"><div class="fgrid">
+   <label class="f">Buscar<input id="tfq" value="${esc(S.tf.q)}" placeholder="Código, treinamento ou nome do colaborador"></label>
+   <label class="f">Treinamento<select id="tfT">${opts(trs(),S.tf.tr,'Todos')}</select></label>
+   <label class="f">Mês<select id="tfM">${opts(ms.map(m=>[m,MESES[+m.slice(5)-1]+'/'+m.slice(0,4)]),S.tf.mes,'Todos')}</select></label></div></div>
+  ${L.length?`<div class="card" style="padding:6px 10px">${turmaTable(L)}</div><p class="sm muted">${L.length} turma(s) · ${L.reduce((s,t)=>s+(t.parts||[]).length,0)} participações · ${L.reduce((s,t)=>s+hh(t),0)} horas-homem.</p>`:`<div class="card"><p class="muted">Nenhuma turma neste filtro.</p></div>`}`;
+}
+
+function vTurma(){
+  const t=S.turmas.find(x=>x.id===S.sel);
+  if(!t)return S.ld?`<div class="card"><h3>Turma não encontrada</h3><p><a href="#turmas">Voltar</a></p></div>`:loading;
+  const P=t.parts||[];
+  return `<p class="sm"><a href="#turmas">← Turmas</a></p>
+  <div class="card"><div class="row" style="justify-content:space-between;align-items:flex-start">
+   <div><div class="sm muted">${esc(t.codigo)}${isProg(t)?' · <b style="color:var(--o)">Programada</b>':' · Realizada'}</div><h2 style="font-size:30px;margin-top:4px">${esc(t.treinamento)}</h2>
+    <p class="muted" style="margin:6px 0 0">${fd(t.data)} · ${esc(hor(t))} · Carga horária: <b>${esc(t.carga||'—')} h</b> · Validade: <b>1 ano (até ${fd(venc(t.data))})</b> · Instrutor: <b>${esc(t.instrutor||'—')}</b></p>
+    <p class="sm" style="margin:6px 0 0">${esc(t.local||'')}${t.modalidade?' · '+esc(t.modalidade):''}${t.area?' · Área: '+esc(t.area):''}</p>
+    ${t.conteudo?`<p class="sm" style="margin:8px 0 0"><b>Conteúdo:</b> ${esc(t.conteudo)}</p>`:''}${t.fonte?`<p class="sm muted" style="margin:6px 0 0">Registro: ${esc(t.fonte)}</p>`:''}${(t.equivale||[]).length?`<p class="sm" style="margin:6px 0 0"><b>Vale também como:</b> ${(t.equivale||[]).map(esc).join(' · ')}</p>`:''}</div>
+   <div class="row"><button class="btn sec sm" data-act="msgT" data-id="${esc(t.id)}">Resumo para a gestão</button><button class="btn sec sm" data-act="csvUm" data-id="${esc(t.id)}">Exportar (CSV)</button>
+    ${S.canW?`<a class="btn sm" href="#ed-${esc(t.id)}">Editar</a>`:''}${S.admin?`<button class="btn dan sm" data-act="delT" data-id="${esc(t.id)}">Excluir</button>`:''}</div></div>
+   <div class="row" style="margin-top:14px;gap:18px"><span><b style="font-size:22px">${P.length}</b> participantes</span><span><b style="font-size:22px">${hh(t)}</b> horas-homem</span>${P.filter(confere).length?`<span><b style="font-size:22px;color:var(--o)">${P.filter(confere).length}</b> nomes a conferir</span>`:''}</div></div>
+  <div class="card" style="margin-top:14px"><div class="row" style="justify-content:space-between;margin-bottom:10px"><h3 style="font-size:17px">Lista de presença assinada</h3>${upBtn(t,'Anexar lista')}</div>${gal(t)}</div>
+  <div class="card" style="margin-top:14px"><h3 style="font-size:17px;margin-bottom:8px">Participantes</h3>
+   ${P.length?`<table class="stack"><thead><tr><th>Nº</th><th>Nome</th><th>Cargo / função</th><th>Observação</th></tr></thead><tbody>${P.map((p,i)=>`<tr class="clk" data-act="abrirC" data-k="${esc(norm(p.nome))}"><td>${i+1}</td><td><b>${esc(p.nome)}</b></td><td>${esc(p.cargo)}</td><td class="warn">${esc(p.obs)}</td></tr>`).join('')}</tbody></table>`:'<p class="muted">Nenhum participante.</p>'}</div>`;
+}
+
+function vForm(){
+  if(!S.canW)return `<div class="card"><h3>Somente o SESMT registra turmas</h3><p><a href="#painel">Voltar ao painel</a></p></div>`;
+  if(!S.ld)return loading;
+  const t=S.edit?S.turmas.find(x=>x.id===S.edit):null;
+  if(S.edit&&!t)return `<div class="card"><h3>Turma não encontrada</h3></div>`;
+  const C=colabs(),last=[...real()].sort(byData).pop()||{};
+  const P=t?.parts?.length?t.parts:[{},{},{}];
+  return `<p class="sm"><a href="${t?'#turma-'+esc(t.id):'#turmas'}">← ${t?'Voltar à turma':'Turmas'}</a></p>
+  <form id="fT" data-id="${esc(t?.id||'')}">
+  <div class="card"><h2 style="font-size:26px;margin-bottom:4px">${t?'Editar '+esc(t.codigo):'Nova turma'}</h2>
+   <p class="muted sm" style="margin:0 0 14px">Copie os dados da lista de presença assinada. Para uma turma futura, escolha a situação “Programada”.</p>
+   <div class="fgrid">
+    <label class="f full">Treinamento / capacitação *<input name="treinamento" list="dlTr" value="${esc(t?.treinamento||'')}" required></label>
+    <label class="f">Situação<select name="status">${opts(['Realizada','Programada'],t?.status||'Realizada')}</select></label>
+    <label class="f">Data *<input type="date" name="data" value="${esc(t?.data||today())}" required></label>
+    <label class="f">Início<input type="time" name="inicio" value="${esc(t?.inicio||'')}"></label>
+    <label class="f">Término<input type="time" name="fim" value="${esc(t?.fim||'')}"></label>
+    <label class="f">Carga horária (h)<input type="number" min="0" step="0.5" name="carga" value="${esc(t?.carga??1)}"></label>
+    <label class="f">Instrutor / responsável<input name="instrutor" value="${esc(t?.instrutor??last.instrutor??'')}"></label>
+    <label class="f">Local<input name="local" value="${esc(t?.local??last.local??'Sala de Reunião')}"></label>
+    <label class="f">Modalidade<select name="modalidade">${opts(['Interna','Externa','Online'],t?.modalidade||'Interna')}</select></label>
+    <label class="f">Área / departamento<input name="area" value="${esc(t?.area??'SST')}"></label>
+    <label class="f full">Conteúdo abordado<textarea name="conteudo" rows="2">${esc(t?.conteudo||'')}</textarea></label></div></div>
+  <div class="card" style="margin-top:16px"><div class="row" style="justify-content:space-between;margin-bottom:10px"><h3 style="font-size:18px">Participantes</h3><span class="sm muted">Ao digitar um nome já cadastrado, o cargo é preenchido.</span></div>
+   <div id="parts">${P.map(prow).join('')}</div>
+   <div class="row" style="margin-top:8px"><button type="button" class="btn sec sm" data-act="addP">+ Participante</button><button type="button" class="btn sec sm" data-act="colar">Colar lista</button></div></div>
+  <datalist id="dlTr">${[...new Set([...ORD,...trs()])].map(x=>`<option value="${esc(x)}">`).join('')}</datalist>
+  <datalist id="dlNome">${C.map(c=>`<option value="${esc(c.nome)}">`).join('')}</datalist>
+  <datalist id="dlCargo">${[...new Set(C.map(c=>c.cargo).filter(Boolean))].sort().map(x=>`<option value="${esc(x)}">`).join('')}</datalist>
+  <div class="card" style="margin-top:16px"><div class="row" style="justify-content:space-between"><span class="sm muted">Linhas sem nome são ignoradas.</span><button class="btn">${t?'Salvar alterações':'Registrar turma'}</button></div></div>
+  </form>`;
+}
+const prow=(p,i)=>`<div class="pr"><span class="n">${(i??0)+1}</span><input name="pn" list="dlNome" placeholder="Nome completo" value="${esc(p?.nome||'')}" aria-label="Nome"><input name="pc" list="dlCargo" placeholder="Cargo / função" value="${esc(p?.cargo||'')}" aria-label="Cargo"><input name="po" placeholder="Observação" value="${esc(p?.obs||'')}" aria-label="Observação"><button type="button" class="btn sec sm" data-act="rmP" aria-label="Remover">✕</button></div>`;
+const renum=()=>document.querySelectorAll('#parts .pr .n').forEach((n,i)=>n.textContent=i+1);
+
+function filtC(){const f=S.cf,q=norm(f.q);return colabs().filter(c=>(!q||norm(c.nome+' '+c.cargo).includes(q))&&(!f.cargo||c.cargo===f.cargo)&&(!f.falta||(f.falta==='venc'?!c.deslig&&trs().some(t=>{const s=vst(fez(c,t));return s==='vencido'||s==='avencer'}):f.falta==='deslig'?c.deslig:f.falta==='*'?trs().some(t=>pendente(c,t)):(!fez(c,f.falta)||vencido(c,f.falta))&&!na(c,f.falta)&&!c.deslig)))}
+function vColabs(){
+  if(!S.ld)return loading;
+  const T=trs(),L=filtC(),C=colabs();
+  return `<div class="row" style="justify-content:space-between;margin-bottom:12px"><h2 style="font-size:28px">Colaboradores</h2><button class="btn sec sm" data-act="csvC">Exportar Excel (CSV)</button></div>
+  <div class="card" style="margin-bottom:14px"><div class="fgrid">
+   <label class="f">Buscar<input id="cfq" value="${esc(S.cf.q)}" placeholder="Nome ou cargo"></label>
+   <label class="f">Cargo<select id="cfC">${opts([...new Set(C.map(c=>c.cargo).filter(Boolean))].sort(),S.cf.cargo,'Todos')}</select></label>
+   <label class="f">Mostrar<select id="cfF">${opts([['*','Com algum treinamento pendente'],['venc','Com treinamento vencido ou a vencer'],['deslig','Desligados'],...T.map(t=>[t,'Sem: '+t])],S.cf.falta,'Todos')}</select></label></div></div>
+  ${L.length?`<div class="card scroll" style="padding:6px 10px"><table><thead><tr><th>Colaborador</th><th>Cargo / função</th>${T.map(t=>`<th title="${esc(t)}">${esc(sh(t))}</th>`).join('')}<th>Total</th></tr></thead><tbody>
+  ${L.map(c=>`<tr class="clk" data-act="abrirC" data-k="${esc(c.k)}"><td><b>${esc(c.nome)}</b>${c.deslig?' <span class="pill">desligado</span>':''}${confere(c)?'<br><span class="warn">conferir nome</span>':''}</td><td>${esc(c.cargo)}</td>${T.map(t=>{const r=fez(c,t);return `<td>${r&&!conta(c,t)?`<span class="ck ok" title="Feito em ${fd(r.data)} (não exigido para este colaborador)">✓ ${fdc(r.data)}</span>`:r?ckCell(r):na(c,t)?'<span class="muted" title="Colaborador novo: não participou da pesquisa">não se aplica</span>':pendente(c,t)?'<span class="ck no">pendente</span>':`<span class="muted" title="${OPER.includes(t)?'Somente para operadores':'Não obrigatório para este cargo'}">—</span>`}</td>`}).join('')}<td><b>${c.recs.filter(r=>!r.via).length}</b></td></tr>`).join('')}</tbody></table></div>
+  <p class="sm muted">${L.length} de ${C.length} colaborador(es). A lista vem das listas de presença: quem nunca fez nenhum treinamento não aparece aqui.</p>`
+  :`<div class="card"><p class="muted">Nenhum colaborador neste filtro.</p></div>`}`;
+}
+
+function vProg(){
+  if(!S.ld)return loading;
+  const P=S.turmas.filter(isProg).sort(byData),t0=today();
+  const T=trs().filter(t=>ORD.includes(t)||OPER.includes(t)),C=colabs();
+  const falt=T.map(t=>({t,n:C.filter(c=>pendente(c,t)).length})).filter(x=>x.n);
+  return `<div class="row" style="justify-content:space-between;margin-bottom:12px"><h2 style="font-size:28px">Programação</h2>${S.canW?'<a class="btn" href="#nova">+ Programar turma</a>':''}</div>
+  <div class="grid g2">
+   <div class="card"><h3 style="font-size:17px;margin-bottom:8px">Turmas programadas</h3>
+    ${P.length?`<table class="stack"><thead><tr><th>Data</th><th>Treinamento</th><th>Horário</th><th>Inscritos</th></tr></thead><tbody>${P.map(t=>`<tr class="clk" data-act="abrirT" data-id="${esc(t.id)}"><td style="white-space:nowrap;${(t.data||'')<t0?'color:var(--r);font-weight:600':''}"><b>${fd(t.data)}</b>${(t.data||'')<t0?'<br><span class="sm">data passou: marque como realizada</span>':''}</td><td>${esc(t.treinamento)}</td><td>${esc(hor(t))}</td><td>${(t.parts||[]).length||'—'}</td></tr>`).join('')}</tbody></table>`:'<p class="muted">Nenhuma turma programada.</p>'}</div>
+   <div class="card"><h3 style="font-size:17px;margin-bottom:8px">Quem ainda precisa fazer</h3><p class="sm muted" style="margin:0 0 10px">Use para montar as próximas turmas.</p>
+    ${falt.length?falt.map(x=>`<div class="hrow"><span>${esc(x.t)}</span><span class="t"><i style="width:${x.n/Math.max(1,C.length)*100}%;background:var(--o)"></i></span><b>${x.n}</b></div><div class="sm" style="margin:-2px 0 10px"><a href="#colaboradores" data-act="verFalta" data-t="${esc(x.t)}">Ver os ${x.n} colaboradores</a></div>`).join(''):'<p class="muted">Ninguém com pendência.</p>'}</div>
+   <div class="card full" style="grid-column:1/-1"><h3 style="font-size:17px">Reciclagens previstas · próximos 12 meses</h3><p class="sm muted" style="margin:4px 0 0">Treinamentos que vencem em cada mês (validade de 1 ano). Use para programar as reciclagens.</p>${(()=>{const t=today(),M=Array.from({length:12},(_,i)=>addM(t.slice(0,8)+'01',i).slice(0,7));const A=C.filter(c=>!c.deslig).flatMap(c=>trs().filter(tr=>conta(c,tr)).map(tr=>{const r=fez(c,tr);return r?{tr,v:venc(r.data)}:null}).filter(Boolean));const cnt=M.map(m=>({m,L:A.filter(x=>x.v.startsWith(m))}));const ven=A.filter(x=>x.v<t).length;const mx=Math.max(1,...cnt.map(x=>x.L.length));return `${ven?`<p style="margin:8px 0 0;color:var(--r);font-weight:600">${ven} treinamento(s) já vencido(s).</p>`:''}<div class="bars">${cnt.map(x=>`<div class="c" title="${esc(Object.entries(x.L.reduce((o,y)=>(o[sh(y.tr)]=(o[sh(y.tr)]||0)+1,o),{})).map(([k,n])=>k+': '+n).join(' · '))}"><span class="v">${x.L.length||''}</span><div class="b" style="height:${x.L.length/mx*100}%;background:var(--o)"></div><span>${MESES[+x.m.slice(5)-1]}/${x.m.slice(2,4)}</span></div>`).join('')}</div>`})()}</div></div>`;
+}
+
+const upBtn=(t,txt)=>S.canW&&S.assets?`<label class="btn sm up">${esc(txt)}<input type="file" data-up="${esc(t.id)}" accept="image/*,application/pdf" multiple aria-label="${esc(txt)} ${esc(t.codigo)}"></label>`:'';
+const fUrl=f=>'/_blob/'+encodeURIComponent(f.id);
+function gal(t){const F=t.anexos||[];if(!F.length)return `<p class="muted sm" style="margin:0">Nenhuma lista anexada.${S.canW&&S.assets?' Anexe a foto ou o PDF da lista assinada.':''}</p>`;
+  return `<div class="ev">${F.map((f,i)=>`<div><button type="button" class="evb" data-act="ver" data-id="${esc(t.id)}" data-i="${i}" aria-label="Abrir ${esc(f.nome)}">${(f.tipo||'').startsWith('image/')?`<img src="${fUrl(f)}" alt="" loading="lazy">`:'<div class="pdf">PDF</div>'}<span>${esc(f.nome)}</span></button>${S.canW?`<button type="button" class="btn sec sm" style="margin-top:4px;width:100%" data-act="rmAnexo" data-id="${esc(t.id)}" data-i="${i}">Remover</button>`:''}</div>`).join('')}</div>`}
+const ldS={};const loadJs=src=>ldS[src]||(ldS[src]=new Promise((ok,no)=>{const e=document.createElement('script');e.src=src;e.onload=ok;e.onerror=()=>{delete ldS[src];no(new Error('falha'))};document.head.appendChild(e)}));
+const PDFJS='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+async function ver(f){
+  modal(`<div class="row" style="justify-content:space-between;align-items:center;margin-bottom:10px"><h2 style="margin:0;font-size:18px;overflow-wrap:anywhere">${esc(f.nome)}</h2><div class="row"><button class="btn sm" data-act="baixar">Baixar</button><button class="btn sec sm" data-act="close">Fechar</button></div></div><div id="vw" class="vw"><p class="muted">Carregando o arquivo…</p></div>`,true);
+  S.verF=f;const vw=$('#vw');
+  try{
+    const res=await fetch(fUrl(f));if(!res.ok)throw new Error('http');const blob=await res.blob();S.verB=blob;
+    if((f.tipo||blob.type||'').startsWith('image/')){const u=URL.createObjectURL(blob);vw.innerHTML=`<img src="${u}" alt="${esc(f.nome)}" style="width:100%;height:auto;display:block;border-radius:8px">`;return}
+    await loadJs(PDFJS+'pdf.min.js');await loadJs(PDFJS+'pdf.worker.min.js');
+    const pdf=await window.pdfjsLib.getDocument({data:new Uint8Array(await blob.arrayBuffer())}).promise;
+    if(!$('#vw'))return;vw.innerHTML='';const w=Math.max(300,vw.clientWidth||700);
+    for(let n=1;n<=pdf.numPages;n++){const pg=await pdf.getPage(n),v0=pg.getViewport({scale:1}),sc=w/v0.width*(window.devicePixelRatio||1),vp=pg.getViewport({scale:sc});const c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;c.style.width='100%';c.style.display='block';c.style.marginBottom='10px';c.style.boxShadow='0 1px 4px rgba(0,0,0,.2)';c.setAttribute('aria-label','Página '+n);if(!$('#vw'))return;vw.appendChild(c);await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise}
+  }catch(e){if($('#vw'))vw.innerHTML='<p class="muted">Não foi possível mostrar o arquivo aqui. Use “Baixar” para abrir no computador.</p>'}
+}
+function vListas(){
+  if(!S.ld)return loading;
+  const f=S.lf,q=norm(f.q),R=real();
+  const L=R.filter(t=>(f.st===''||(f.st==='sem')===!(t.anexos||[]).length)&&(!f.tr||t.treinamento===f.tr)&&(!q||norm([t.codigo,t.treinamento,...(t.parts||[]).map(p=>p.nome)].join(' ')).includes(q))).sort(byData).reverse();
+  const com=R.filter(t=>(t.anexos||[]).length).length;
+  return `<div class="row" style="justify-content:space-between;margin-bottom:12px"><h2 style="font-size:28px">Listas de presença</h2><span class="muted">${com} de ${R.length} turmas com lista anexada</span></div>
+  ${S.canW&&!S.assets&&S.db?'<div class="note">O envio de arquivos não está disponível nesta visualização. Entre com a senha do SESMT.</div>':''}
+  <div class="card" style="margin-bottom:14px"><div class="fgrid">
+   <label class="f">Buscar<input id="lfq" value="${esc(f.q)}" placeholder="Código, treinamento ou colaborador"></label>
+   <label class="f">Treinamento<select id="lfT">${opts(trs(),f.tr,'Todos')}</select></label>
+   <label class="f">Situação<select id="lfS">${opts([['sem','Sem lista anexada'],['com','Com lista anexada']],f.st,'Todas')}</select></label></div></div>
+  ${L.length?`<div class="card" style="padding:6px 10px"><table class="stack"><thead><tr><th>Código</th><th>Data</th><th>Treinamento</th><th>Participantes</th><th>Lista anexada</th><th></th></tr></thead><tbody>
+  ${L.map(t=>{const F=t.anexos||[];return `<tr><td><a href="#turma-${esc(t.id)}"><b>${esc(t.codigo)}</b></a></td><td style="white-space:nowrap">${fd(t.data)}</td><td>${esc(t.treinamento)}</td><td>${(t.parts||[]).length}</td><td class="fl">${F.length?F.map(x=>`<a href="${fUrl(x)}" target="_blank" rel="noopener">${esc(x.nome)}</a>`).join(''):'<span class="ck no">falta anexar</span>'}</td><td>${upBtn(t,F.length?'Anexar mais':'Anexar')}</td></tr>`}).join('')}</tbody></table></div>`:'<div class="card"><p class="muted">Nenhuma turma neste filtro.</p></div>'}
+  <p class="sm muted">Aceita foto (JPG, PNG) ou PDF da lista assinada, até 32 MB por arquivo. Para ver ou baixar, clique no nome do arquivo.</p>`;
+}
+/* ---------- treinamentos externos ---------- */
+const ST_EX=['Concluído','Em andamento','Programado','Cancelado'];
+const ST_PD=['Planejado','Em andamento','Concluído','Cancelado'];
+const TIPO_PD=['Treinamento interno','Treinamento externo','Curso / certificação','Mentoria / acompanhamento','Prática no posto','Outro'];
+const PRIO=['Alta','Média','Baixa'];
+const COR_ST={'Concluído':'#2e7d32','Em andamento':'#2f7ea8','Programado':'#d9640b','Planejado':'#d9640b','Cancelado':'#888'};
+const stPill=s=>`<span class="pill"><span class="dot" style="background:${COR_ST[s]||'#888'}"></span>${esc(s||'—')}</span>`;
+const money=v=>v||v===0?Number(v).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}):'—';
+const vencEx=x=>x.validade&&x.dataFim?addM(x.dataFim,+x.validade):'';
+function filtEx(){const f=S.ef,q=norm(f.q);return S.ext.filter(x=>(!f.st||x.status===f.st)&&(!f.ano||(x.dataFim||x.dataInicio||'').startsWith(f.ano))&&(!q||norm([x.colaborador,x.cargo,x.curso,x.instituicao].join(' ')).includes(q))).sort((a,b)=>(b.dataFim||b.dataInicio||'').localeCompare(a.dataFim||a.dataInicio||''))}
+function vExt(){
+  if(!S.ldE)return loading;
+  const L=filtEx(),anos=[...new Set(S.ext.map(x=>(x.dataFim||x.dataInicio||'').slice(0,4)).filter(Boolean))].sort().reverse();
+  const done=L.filter(x=>x.status==='Concluído'),h=done.reduce((s,x)=>s+(+x.carga||0),0),c=L.reduce((s,x)=>s+(x.status!=='Cancelado'?+x.custo||0:0),0);
+  const sem=done.filter(x=>!(x.anexos||[]).length).length,t0=today();
+  return `<div class="row" style="justify-content:space-between;margin-bottom:12px"><h2 style="font-size:28px">Treinamentos externos</h2><div class="row"><button class="btn sec sm" data-act="csvEx">Exportar Excel (CSV)</button>${S.canW?'<button class="btn" data-act="novoEx">+ Treinamento externo</button>':''}</div></div>
+  <p class="muted" style="margin:-4px 0 14px">Cursos feitos fora da empresa ou com instituição contratada: SENAI, empresa de treinamento, EAD, faculdade, certificações.</p>
+  <div class="row" style="gap:18px;margin-bottom:14px"><span><b style="font-size:22px">${L.length}</b> registros</span><span><b style="font-size:22px">${done.length}</b> concluídos</span><span><b style="font-size:22px">${h}</b> horas concluídas</span><span><b style="font-size:22px">${money(c)}</b> investidos</span>${sem?`<span><b style="font-size:22px;color:var(--o)">${sem}</b> sem certificado anexado</span>`:''}</div>
+  <div class="card" style="margin-bottom:14px"><div class="fgrid">
+   <label class="f">Buscar<input id="efq" value="${esc(S.ef.q)}" placeholder="Colaborador, curso ou instituição"></label>
+   <label class="f">Situação<select id="efS">${opts(ST_EX,S.ef.st,'Todas')}</select></label>
+   <label class="f">Ano<select id="efA">${opts(anos,S.ef.ano,'Todos')}</select></label></div></div>
+  ${L.length?`<div class="card" style="padding:6px 10px"><table class="stack"><thead><tr><th>Conclusão</th><th>Colaborador</th><th>Curso</th><th>Instituição</th><th>Carga</th><th>Custo</th><th>Validade</th><th>Situação</th><th>Certificado</th></tr></thead><tbody>
+  ${L.map(x=>{const v=vencEx(x);return `<tr class="clk" data-act="abrirEx" data-id="${esc(x.id)}"><td style="white-space:nowrap">${fd(x.dataFim||x.dataInicio)}</td><td><b>${esc(x.colaborador)}</b><br><span class="sm muted">${esc(x.cargo)}</span></td><td>${esc(x.curso)}</td><td>${esc(x.instituicao)}</td><td>${x.carga?esc(x.carga)+' h':'—'}</td><td>${money(x.custo)}</td><td style="white-space:nowrap;${v&&v<t0?'color:var(--r);font-weight:600':''}">${v?fd(v):'—'}</td><td>${stPill(x.status)}</td><td>${(x.anexos||[]).length?'<span class="ck ok">anexado</span>':'<span class="muted">—</span>'}</td></tr>`}).join('')}</tbody></table></div>`
+  :`<div class="card"><h3>Nenhum treinamento externo registrado</h3><p class="muted">${S.canW?'Use “+ Treinamento externo” para registrar o primeiro.':'Os registros aparecem aqui assim que o SESMT lançar.'}</p></div>`}`;
+}
+function mEx(id){
+  const x=id?S.ext.find(z=>z.id===id):{status:'Concluído',modalidade:'Presencial'};if(!x)return;const d=S.canW?'':' disabled',C=colabs();
+  modal(`<h2>${id?esc(x.curso):'Novo treinamento externo'}</h2>
+   <form id="fEx" data-id="${esc(id||'')}" class="fgrid">
+    <label class="f">Colaborador *<input name="colaborador" list="dlNomeX" value="${esc(x.colaborador)}" required${d}></label>
+    <label class="f">Cargo / função<input name="cargo" value="${esc(x.cargo)}"${d}></label>
+    <label class="f full">Curso / treinamento *<input name="curso" value="${esc(x.curso)}" required placeholder="Ex.: NR-35 Trabalho em Altura, NR-10 Básico"${d}></label>
+    <label class="f">Instituição / fornecedor<input name="instituicao" value="${esc(x.instituicao)}"${d}></label>
+    <label class="f">Modalidade<select name="modalidade"${d}>${opts(['Presencial','Online / EAD','Híbrido'],x.modalidade)}</select></label>
+    <label class="f">Início<input type="date" name="dataInicio" value="${esc(x.dataInicio)}"${d}></label>
+    <label class="f">Conclusão<input type="date" name="dataFim" value="${esc(x.dataFim)}"${d}></label>
+    <label class="f">Carga horária (h)<input type="number" min="0" step="0.5" name="carga" value="${esc(x.carga??'')}"${d}></label>
+    <label class="f">Custo (R$)<input type="number" min="0" step="0.01" name="custo" value="${esc(x.custo??'')}"${d}></label>
+    <label class="f">Validade (meses)<input type="number" min="0" name="validade" value="${esc(x.validade??'')}" placeholder="Vazio = sem validade"${d}></label>
+    <label class="f">Situação<select name="status"${d}>${opts(ST_EX,x.status)}</select></label>
+    <label class="f full">Observações<input name="obs" value="${esc(x.obs)}"${d}></label>
+    <datalist id="dlNomeX">${C.map(c=>`<option value="${esc(c.nome)}">`).join('')}</datalist>
+    ${S.canW?`<div class="full row" style="justify-content:space-between"><button class="btn">Salvar</button>${S.admin&&id?`<button type="button" class="btn dan sm" data-act="delEx" data-id="${esc(id)}">Excluir</button>`:''}</div>`:''}</form>
+   ${id?`<div class="card" style="margin-top:14px;background:var(--soft)"><div class="row" style="justify-content:space-between;margin-bottom:8px"><h3 style="font-size:16px">Certificado</h3>${S.canW&&S.assets?`<label class="btn sm up">Anexar certificado<input type="file" data-upx="${esc(id)}" accept="image/*,application/pdf" multiple></label>`:''}</div>${(x.anexos||[]).length?`<div class="ev">${x.anexos.map((f,i)=>`<div><button type="button" class="evb" data-act="verEx" data-id="${esc(id)}" data-i="${i}">${(f.tipo||'').startsWith('image/')?`<img src="${fUrl(f)}" alt="" loading="lazy">`:'<div class="pdf">PDF</div>'}<span>${esc(f.nome)}</span></button>${S.canW?`<button type="button" class="btn sec sm" style="margin-top:4px;width:100%" data-act="rmEx" data-id="${esc(id)}" data-i="${i}">Remover</button>`:''}</div>`).join('')}</div>`:'<p class="muted sm" style="margin:0">Nenhum certificado anexado.</p>'}</div>`:`<p class="sm muted">Depois de salvar, abra o registro de novo para anexar o certificado.</p>`}
+   <div class="row" style="margin-top:14px;justify-content:flex-end"><button class="btn sec" data-act="close">Fechar</button></div>`);
+}
+
+/* ---------- plano de desenvolvimento (PDI) ---------- */
+const pdLate=x=>(x.status==='Planejado'||x.status==='Em andamento')&&x.prazo&&x.prazo<today();
+function filtPd(){const f=S.pf,q=norm(f.q);return S.pdi.filter(x=>(f.st==='abertas'?(x.status==='Planejado'||x.status==='Em andamento'):f.st==='atrasadas'?pdLate(x):!f.st||x.status===f.st)&&(!q||norm([x.colaborador,x.cargo,x.objetivo,x.acao,x.responsavel].join(' ')).includes(q))).sort((a,b)=>(a.colaborador||'').localeCompare(b.colaborador||'','pt')||(a.prazo||'9').localeCompare(b.prazo||'9'))}
+function vPdi(){
+  if(!S.ldP)return loading;
+  const A=S.pdi,L=filtPd(),c=k=>A.filter(k).length,t0=today();
+  const chips=[['abertas','Em aberto',c(x=>x.status==='Planejado'||x.status==='Em andamento')],['atrasadas','Atrasadas',c(pdLate)],['Concluído','Concluídas',c(x=>x.status==='Concluído')],['','Todas',A.length]];
+  const pessoas=new Set(A.map(x=>norm(x.colaborador))).size;
+  const groups={};L.forEach(x=>{(groups[x.colaborador]=groups[x.colaborador]||[]).push(x)});
+  return `<div class="row" style="justify-content:space-between;margin-bottom:12px"><h2 style="font-size:28px">Plano de desenvolvimento</h2><div class="row"><button class="btn sec sm" data-act="csvPd">Exportar Excel (CSV)</button>${S.canW?'<button class="btn" data-act="novoPd">+ Ação de desenvolvimento</button>':''}</div></div>
+  <p class="muted" style="margin:-4px 0 14px">PDI: o que cada colaborador precisa desenvolver, a ação combinada, o responsável e o prazo. ${pessoas} colaborador(es) com plano.</p>
+  <div class="row" style="margin-bottom:12px">${chips.map(([k,n,v])=>`<button class="btn sm ${S.pf.st===k?'':'sec'}" data-act="pfSt" data-k="${esc(k)}">${esc(n)} · ${v}</button>`).join('')}</div>
+  <div class="card" style="margin-bottom:14px"><label class="f">Buscar<input id="pfq" value="${esc(S.pf.q)}" placeholder="Colaborador, competência, ação ou responsável"></label></div>
+  ${L.length?Object.entries(groups).map(([n,G])=>`<div class="card" style="margin-bottom:12px;padding:12px 14px"><div class="row" style="justify-content:space-between;margin-bottom:6px"><h3 style="font-size:17px">${esc(n)} <span class="sm muted" style="font-weight:400">${esc(G[0].cargo||'')}</span></h3>${S.canW?`<button class="btn sec sm" data-act="novoPd" data-n="${esc(n)}">+ Ação</button>`:''}</div>
+   <table class="stack"><thead><tr><th>Competência / objetivo</th><th>Ação</th><th>Tipo</th><th>Responsável</th><th>Prazo</th><th>Prioridade</th><th>Situação</th></tr></thead><tbody>${G.map(x=>`<tr class="clk" data-act="abrirPd" data-id="${esc(x.id)}"><td><b>${esc(x.objetivo)}</b></td><td>${esc(x.acao)}</td><td>${esc(x.tipo)}</td><td>${esc(x.responsavel||'—')}</td><td style="white-space:nowrap;${pdLate(x)?'color:var(--r);font-weight:600':''}">${fd(x.prazo)}${pdLate(x)?`<br><span class="sm">${ddias(x.prazo,t0)} dias de atraso</span>`:''}</td><td>${esc(x.prioridade||'—')}</td><td>${stPill(x.status)}</td></tr>`).join('')}</tbody></table></div>`).join('')
+  :`<div class="card"><h3>${A.length?'Nenhuma ação neste filtro':'Nenhum plano de desenvolvimento registrado'}</h3><p class="muted">${S.canW&&!A.length?'Use “+ Ação de desenvolvimento” para começar. Dica: abra um colaborador na aba Colaboradores e use “Criar PDI das pendências”.':''}</p></div>`}`;
+}
+function mPd(id,pre){
+  const x=id?S.pdi.find(z=>z.id===id):{status:'Planejado',prioridade:'Média',tipo:'Treinamento interno',...(pre||{})};if(!x)return;const d=S.canW?'':' disabled',C=colabs();
+  modal(`<h2>${id?'Ação de desenvolvimento':'Nova ação de desenvolvimento'}</h2>
+   <form id="fPd" data-id="${esc(id||'')}" class="fgrid">
+    <label class="f">Colaborador *<input name="colaborador" list="dlNomeP" value="${esc(x.colaborador)}" required${d}></label>
+    <label class="f">Cargo / função<input name="cargo" value="${esc(x.cargo)}"${d}></label>
+    <label class="f full">Competência / objetivo *<input name="objetivo" value="${esc(x.objetivo)}" required placeholder="Ex.: Operar empilhadeira com segurança"${d}></label>
+    <label class="f full">Ação<input name="acao" value="${esc(x.acao)}" placeholder="Ex.: Fazer o treinamento NR-11 e 20 h de prática acompanhada"${d}></label>
+    <label class="f">Tipo<select name="tipo"${d}>${opts(TIPO_PD,x.tipo)}</select></label>
+    <label class="f">Responsável<input name="responsavel" value="${esc(x.responsavel)}" placeholder="Gestor ou SESMT"${d}></label>
+    <label class="f">Prazo<input type="date" name="prazo" value="${esc(x.prazo)}"${d}></label>
+    <label class="f">Prioridade<select name="prioridade"${d}>${opts(PRIO,x.prioridade)}</select></label>
+    <label class="f">Situação<select name="status"${d}>${opts(ST_PD,x.status)}</select></label>
+    <label class="f full">Resultado / observações<textarea name="obs" rows="2"${d}>${esc(x.obs)}</textarea></label>
+    <datalist id="dlNomeP">${C.map(c=>`<option value="${esc(c.nome)}">`).join('')}</datalist>
+    ${S.canW?`<div class="full row" style="justify-content:space-between"><button class="btn">Salvar</button>${S.admin&&id?`<button type="button" class="btn dan sm" data-act="delPd" data-id="${esc(id)}">Excluir</button>`:''}</div>`:''}</form>
+   <div class="row" style="margin-top:14px;justify-content:flex-end"><button class="btn sec" data-act="close">Fechar</button></div>`);
+}
+const csvEx=()=>csv(`treinamentos_externos_${today()}.csv`,[['Colaborador','Cargo','Curso','Instituição','Modalidade','Início','Conclusão','Carga (h)','Custo (R$)','Validade (meses)','Vence em','Situação','Certificado','Observações'],...filtEx().map(x=>[x.colaborador,x.cargo,x.curso,x.instituicao,x.modalidade,fd(x.dataInicio),fd(x.dataFim),x.carga,x.custo,x.validade,vencEx(x)?fd(vencEx(x)):'',x.status,(x.anexos||[]).length?'Sim':'Não',x.obs])]);
+const csvPd=()=>csv(`plano_desenvolvimento_${today()}.csv`,[['Colaborador','Cargo','Competência / objetivo','Ação','Tipo','Responsável','Prazo','Prioridade','Situação','Atrasada','Observações'],...filtPd().map(x=>[x.colaborador,x.cargo,x.objetivo,x.acao,x.tipo,x.responsavel,fd(x.prazo),x.prioridade,x.status,pdLate(x)?'Sim':'Não',x.obs])]);
+
+function vConfig(){
+  return `<h2 style="font-size:28px;margin-bottom:14px">Como funciona</h2>
+  <div class="grid g2">
+   <div class="card"><h3 style="font-size:17px;margin-bottom:8px">Rotina</h3><ol class="sm" style="padding-left:18px;margin:0">
+    <li>Aplique o treinamento com a lista de presença RH-FOR-LP-030 assinada.</li>
+    <li>Em <b>+ Nova turma</b>, preencha o cabeçalho da lista e os participantes. O nome já cadastrado traz o cargo.</li>
+    <li>Para planejar, registre a turma como <b>Programada</b>; depois de aplicada, edite, confira os participantes e mude para <b>Realizada</b>.</li>
+    <li>Na aba <b>Colaboradores</b>, filtre “Com algum treinamento pendente” para ver quem falta.</li>
+    <li>Use “Resumo para a gestão” na turma para enviar o resultado por WhatsApp ou e-mail.</li>
+    <li>Para anexar a lista assinada (foto ou PDF), abra a turma e use “Anexar lista”. A coluna “Lista” da aba Turmas mostra quais ainda estão sem anexo.</li>
+    <li><b>Treinamentos externos:</b> registre cursos feitos fora (SENAI, EAD, empresa contratada) com instituição, carga, custo, validade e certificado. Eles aparecem também no histórico do colaborador.</li>
+    <li><b>Plano de desenvolvimento (PDI):</b> registre para cada colaborador a competência a desenvolver, a ação, o responsável e o prazo. Na ficha do colaborador, “Criar PDI das pendências” gera as ações a partir dos treinamentos pendentes ou vencidos.</li>
+    <li>Todos os treinamentos valem por 1 ano. Vencido conta como pendente; em amarelo, os que vencem nos próximos 60 dias. A aba Programação mostra as reciclagens previstas por mês.</li>
+    <li>Colaborador desligado: abra o nome na aba Colaboradores e use “Marcar como desligado”. Os treinamentos que faltavam deixam de contar como pendência, e o histórico continua guardado.</li>
+    <li>Na aba Colaboradores, “pendente” vale para os treinamentos do programa geral (Código de Conduta, Regras de Ouro, NR-06 e Pesquisa). NR-11 e NR-12 são obrigatórios só para operadores (cargo com “Operador”), salvo quando o SESMT define para a pessoa qual dos dois se aplica; para os demais aparecem com “—”. CIPA depende da designação.</li>
+    <li>Nomes com observação “conferir” vieram de listas manuscritas pouco legíveis: corrija com a relação do RH.</li></ol></div>
+   <div class="card"><h3 style="font-size:17px;margin-bottom:8px">Acesso</h3><ol class="sm" style="padding-left:18px;margin:0">
+    <li>Envie o link do sistema. No celular, abra o link e use “Adicionar à tela inicial” para instalar como app.</li>
+    <li><b>SESMT:</b> toque em “Entrar (SESMT)” e digite a senha. Só com ela é possível registrar e alterar.</li>
+    <li><b>Demais áreas:</b> gestão, RH e líderes acompanham o painel, as turmas e a matriz sem senha (ou com a senha de visualização, se configurada).</li>
+    <li>O servidor recusa qualquer alteração feita sem a senha do SESMT.</li></ol></div>
+  </div>`;
+}
+
+/* ---------- modais ---------- */
+const close=()=>{$('#ovl').innerHTML=''};
+function modal(html,wide){$('#ovl').innerHTML=`<div class="ov" data-act="ovBg"><div class="md${wide?' wide':''}" role="dialog" aria-modal="true">${html}</div></div>`;const f=$('#ovl textarea,#ovl button');f&&f.focus()}
+function mC(k){
+  const c=colabs().find(x=>x.k===k);if(!c)return;const T=trs();
+  modal(`<div class="sm muted">${esc(c.cargo||'—')}</div><h2>${esc(c.nome)}${c.deslig?' <span class="pill">desligado</span>':''}</h2>${c.deslig?`<p class="sm muted" style="margin-top:-6px">Colaborador desligado: os treinamentos que faltavam não contam como pendência.${c.desObs?' '+esc(c.desObs):''}</p>`:''}${c.obs?`<p class="warn" style="margin-top:-6px">${esc(c.obs)}</p>`:''}
+   <div class="row" style="margin-bottom:14px">${T.filter(t=>pendente(c,t)||fez(c,t)).map(t=>{const r=fez(c,t);return `<span class="ck ${r?'ok':'no'}">${r?'✓':'✕'} ${esc(sh(t))}</span>`}).join('')}${T.filter(t=>na(c,t)).map(t=>`<span class="pill">${esc(sh(t))}: não se aplica (colaborador novo)</span>`).join('')}</div>
+   <table class="stack"><thead><tr><th>Data</th><th>Treinamento</th><th>Turma</th><th>Validade</th></tr></thead><tbody>${[...c.recs].sort((a,b)=>(b.data||'').localeCompare(a.data||'')).map(r=>`<tr class="clk" data-act="abrirT" data-id="${esc(r.id)}"><td>${fd(r.data)}</td><td>${esc(r.tr)}${r.via?' <span class="sm muted">(na integração)</span>':''}</td><td>${esc(r.codigo)}</td><td>${ckCell(r)}</td></tr>`).join('')}</tbody></table>
+   ${(()=>{const E=S.ext.filter(x=>norm(x.colaborador)===c.k);return E.length?`<h3 style="font-size:16px;margin:16px 0 6px">Treinamentos externos</h3>${E.map(x=>`<div class="cm clk" data-act="abrirEx" data-id="${esc(x.id)}" style="cursor:pointer;background:var(--soft);border-radius:8px;padding:8px 10px;margin-bottom:6px"><b>${esc(x.curso)}</b> · ${esc(x.instituicao||'')} · ${fd(x.dataFim||x.dataInicio)} ${stPill(x.status)}</div>`).join('')}`:''})()}
+   ${(()=>{const P=S.pdi.filter(x=>norm(x.colaborador)===c.k);return P.length?`<h3 style="font-size:16px;margin:16px 0 6px">Plano de desenvolvimento</h3>${P.map(x=>`<div class="cm clk" data-act="abrirPd" data-id="${esc(x.id)}" style="cursor:pointer;background:var(--soft);border-radius:8px;padding:8px 10px;margin-bottom:6px"><b>${esc(x.objetivo)}</b> · prazo ${fd(x.prazo)} ${stPill(x.status)}</div>`).join('')}`:''})()}
+   <div class="row" style="margin-top:16px;justify-content:space-between">${S.canW?`<div class="row"><button class="btn sec sm" data-act="pdiPend" data-k="${esc(c.k)}">Criar PDI das pendências</button><button class="btn sec sm" data-act="deslig" data-k="${esc(c.k)}">${c.deslig?'Reativar colaborador':'Marcar como desligado'}</button>${novo(c)||fez(c,PESQ)?'':`<button class="btn sec sm" data-act="semPesq" data-k="${esc(c.k)}">${c.semPesq?'Pesquisa volta a contar':'Pesquisa não se aplica (colaborador novo)'}</button>`}</div>`:'<span></span>'}<button class="btn sec" data-act="close">Fechar</button></div>`);
+}
+function msgT(t){const P=t.parts||[];return `*${t.treinamento}*\n${t.codigo} · ${fd(t.data)} · ${hor(t)} · ${t.carga||'—'} h\nInstrutor: ${t.instrutor||'—'} · ${t.local||''}\n${isProg(t)?'Situação: programada':''}\n\n*Participantes (${P.length}):*\n${P.map((p,i)=>`${i+1}. ${p.nome}${p.cargo?' — '+p.cargo:''}`).join('\n')}\n\nTotal: ${hh(t)} horas-homem.`}
+function mMsg(title,txt){modal(`<h2>${esc(title)}</h2><pre class="msg" id="msgT">${esc(txt)}</pre>
+   <div class="row" style="margin-top:12px"><button class="btn" data-act="copy">Copiar texto</button><a class="btn sec" href="https://wa.me/?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">Abrir no WhatsApp</a><button class="btn sec" data-act="close">Fechar</button></div>
+   <p class="sm muted">O sistema não envia mensagens sozinho: copie o texto ou abra o WhatsApp.</p>`)}
+function mColar(){modal(`<h2>Colar lista de participantes</h2><p class="sm muted">Uma pessoa por linha: <b>Nome ; Cargo</b> (o cargo é opcional). Serve para colar do Excel.</p><textarea id="colT" rows="10" placeholder="Maria da Silva;Auxiliar de Pátio"></textarea>
+   <div class="row" style="margin-top:12px"><button class="btn" data-act="colarOk">Incluir</button><button class="btn sec" data-act="close">Cancelar</button></div>`)}
+
+/* ---------- CSV ---------- */
+async function csv(name,rows){
+  const s='﻿'+rows.map(r=>r.map(c=>{const v=String(c??'').replace(/"/g,'""');return /[;"\n\r]/.test(v)?`"${v}"`:v}).join(';')).join('\r\n');
+  if(!S.dl){try{await navigator.clipboard.writeText(s.slice(1));toast('Download indisponível: tabela copiada para colar no Excel.')}catch(e){toast('Exportação indisponível nesta visualização.')}return}
+  try{await S.dl.save({filename:name,data:s})}catch(e){toast('Download cancelado.')}
+}
+const HD=['Código','Situação','Data','Horário','Treinamento','Carga (h)','Instrutor','Local','Nome','Cargo / Função','Observação'];
+const linhas=L=>L.flatMap(t=>(t.parts||[]).map(p=>[t.codigo,t.status||'Realizada',fd(t.data),hor(t),t.treinamento,t.carga,t.instrutor,t.local,p.nome,p.cargo,p.obs]));
+const csvT=()=>csv(`cronograma_treinamentos_${today()}.csv`,[HD,...linhas(filtT().reverse())]);
+const csvC=()=>{const T=trs();return csv(`matriz_colaboradores_${today()}.csv`,[['Colaborador','Cargo / Função','Situação',...T,'Total','Observação'],...filtC().map(c=>[c.nome,c.cargo,c.deslig?'Desligado':'Ativo',...T.map(t=>{const r=fez(c,t);return r?fd(r.data)+(r.via?' (integração)':'')+' · vence '+fd(venc(r.data))+(vst(r)==='vencido'?' (VENCIDO)':''):na(c,t)?'Não se aplica':pendente(c,t)?'Pendente':''}),c.recs.filter(r=>!r.via).length,c.obs])])};
+
+/* ---------- eventos ---------- */
+document.addEventListener('click',async e=>{
+  const el=e.target.closest('[data-act]');if(!el)return;const a=el.dataset.act,id=el.dataset.id;
+  if(a==='ovBg'){if(e.target===el)close();return}
+  if(a==='close'){close();return}
+  if(a==='abrirT'){close();location.hash='turma-'+id;return}
+  if(a==='abrirC')return mC(el.dataset.k);
+  if(a==='verFalta'){S.cf.falta=el.dataset.t;return}
+  if(a==='csvT')return csvT();if(a==='csvC')return csvC();
+  if(a==='csvUm'){const t=S.turmas.find(x=>x.id===id);t&&csv(`${t.codigo}.csv`,[HD,...linhas([t])]);return}
+  if(a==='msgT'){const t=S.turmas.find(x=>x.id===id);t&&mMsg('Resumo para a gestão',msgT(t));return}
+  if(a==='copy'){try{await navigator.clipboard.writeText($('#msgT').textContent);toast('Texto copiado.')}catch(err){toast('Selecione o texto e copie manualmente.')}return}
+  if(a==='addP'){const b=$('#parts');b.insertAdjacentHTML('beforeend',prow({},b.children.length));b.lastElementChild.querySelector('input').focus();return}
+  if(a==='rmP'){el.closest('.pr').remove();renum();return}
+  if(a==='colar')return mColar();
+  if(a==='novoEx')return mEx(null);
+  if(a==='abrirEx')return mEx(id);
+  if(a==='novoPd')return mPd(null,el.dataset.n?{colaborador:el.dataset.n,cargo:(colabs().find(c=>c.nome===el.dataset.n)||{}).cargo||''}:null);
+  if(a==='abrirPd')return mPd(id);
+  if(a==='pfSt'){S.pf.st=el.dataset.k;render();return}
+  if(a==='csvEx')return csvEx();if(a==='csvPd')return csvPd();
+  if(a==='verEx'){const x=S.ext.find(z=>z.id===id),f=x&&(x.anexos||[])[+el.dataset.i];f&&ver(f);return}
+  if(a==='rmEx'){const x=S.ext.find(z=>z.id===id);if(!x)return;if(el.dataset.ok!=='1'){el.dataset.ok='1';el.textContent='Confirmar remoção';return}const F=[...(x.anexos||[])];const [r]=F.splice(+el.dataset.i,1);if(await guard(()=>S.db.collection('externos').doc(id).update({anexos:F,atualizadoEm:Date.now()}),'Certificado removido.')){try{r&&S.assets&&await S.assets.delete(r.id)}catch(e){}mEx(id)}return}
+  if(a==='delEx'){if(el.dataset.ok!=='1'){el.dataset.ok='1';el.textContent='Confirmar exclusão';return}if(await guard(()=>S.db.collection('externos').doc(id).delete(),'Registro excluído.'))close();return}
+  if(a==='delPd'){if(el.dataset.ok!=='1'){el.dataset.ok='1';el.textContent='Confirmar exclusão';return}if(await guard(()=>S.db.collection('pdi').doc(id).delete(),'Ação excluída.'))close();return}
+  if(a==='pdiPend'){const c=colabs().find(x=>x.k===el.dataset.k);if(!c)return;const P=trs().filter(t=>pendente(c,t)).filter(t=>!S.pdi.some(x=>norm(x.colaborador)===c.k&&x.objetivo===t&&x.status!=='Cancelado'));if(!P.length){toast('Nenhuma pendência nova para incluir no PDI.');return}
+    if(await guard(async()=>{for(const t of P)await S.db.collection('pdi').doc().set({colaborador:c.nome,cargo:c.cargo,objetivo:t,acao:(vencido(c,t)?'Reciclagem: ':'Realizar o treinamento: ')+t,tipo:'Treinamento interno',responsavel:'SESMT',prazo:addD(today(),30),prioridade:'Alta',status:'Planejado',obs:'',criadoEm:Date.now(),atualizadoEm:Date.now(),por:S.me||''})},P.length+' ação(ões) incluída(s) no PDI.')){close();location.hash='pdi'}return}
+  if(a==='ver'){const T=S.turmas.find(x=>x.id===id),f=T&&(T.anexos||[])[+el.dataset.i];f&&ver(f);return}
+  if(a==='baixar'){const f=S.verF;if(!f)return;try{const b=S.verB||await (await fetch(fUrl(f))).blob();if(!S.dl)throw 0;await S.dl.save({filename:f.nome,data:b})}catch(e){toast('Download indisponível nesta visualização.')}return}
+  if(a==='rmAnexo'){const T=S.turmas.find(x=>x.id===id);if(!T)return;if(el.dataset.ok!=='1'){el.dataset.ok='1';el.textContent='Confirmar remoção';return}const F=[...(T.anexos||[])];const [r]=F.splice(+el.dataset.i,1);if(await guard(()=>S.db.collection('turmas').doc(id).update({anexos:F,atualizadoEm:Date.now()}),'Arquivo removido.')){try{r&&S.assets&&await S.assets.delete(r.id)}catch(e){}}return}
+  if(a==='semPesq'){const c=colabs().find(x=>x.k===el.dataset.k);if(!c)return;const v=!c.semPesq;if(await guard(()=>S.db.collection('colaboradores').doc(sid(c.k)).set({...(S.st[sid(c.k)]||{}),nome:c.nome,semPesquisa:v,atualizadoEm:Date.now(),por:S.me||''}),v?'Pesquisa marcada como não se aplica.':'Pesquisa volta a contar para este colaborador.')){render();mC(c.k)}return}
+  if(a==='deslig'){const c=colabs().find(x=>x.k===el.dataset.k);if(!c)return;const v=!c.deslig;if(await guard(()=>S.db.collection('colaboradores').doc(sid(c.k)).set({...(S.st[sid(c.k)]||{}),nome:c.nome,desligado:v,obs:v?c.desObs:'',atualizadoEm:Date.now(),por:S.me||''}),v?'Colaborador marcado como desligado.':'Colaborador reativado.')){render();mC(c.k)}return}
+  if(a==='colarOk'){const b=$('#parts'),C=colabs();const L=$('#colT').value.split(/\r?\n/).map(l=>l.split(/[;\t]/).map(x=>x.trim())).filter(x=>x[0]);
+    b.querySelectorAll('.pr').forEach(r=>{if(!r.querySelector('[name=pn]').value.trim())r.remove()});
+    L.forEach(([n,c])=>{const k=C.find(x=>x.k===norm(n));b.insertAdjacentHTML('beforeend',prow({nome:n,cargo:c||k?.cargo||''},b.children.length))});renum();close();toast(L.length+' participante(s) incluído(s).');return}
+  if(a==='delT'){if(el.dataset.ok!=='1'){el.dataset.ok='1';el.textContent='Clique de novo para excluir a turma';return}
+    if(await guard(()=>S.db.collection('turmas').doc(id).delete(),'Turma excluída.'))location.hash='turmas';return}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#ovl').innerHTML)close()});
+function rerenderKeep(t){const id=t.id,p=t.selectionStart;render();const n=document.getElementById(id);if(n){n.focus();try{n.setSelectionRange(p,p)}catch(e){}}}
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='efq'){S.ef.q=t.value;rerenderKeep(t)}if(t.id==='pfq'){S.pf.q=t.value;rerenderKeep(t)}if(t.id==='lfq'){S.lf.q=t.value;rerenderKeep(t)}if(t.id==='tfq'){S.tf.q=t.value;rerenderKeep(t)}if(t.id==='cfq'){S.cf.q=t.value;rerenderKeep(t)}});
+document.addEventListener('change',async e=>{
+  const t=e.target;
+  if(t.id==='tfT'){S.tf.tr=t.value;render();return}if(t.id==='tfM'){S.tf.mes=t.value;render();return}
+  if(t.id==='cfC'){S.cf.cargo=t.value;render();return}if(t.id==='cfF'){S.cf.falta=t.value;render();return}
+  if(t.id==='efS'){S.ef.st=t.value;render();return}if(t.id==='efA'){S.ef.ano=t.value;render();return}
+  if((t.name==='colaborador')&&t.closest('#fEx,#fPd')){const c=colabs().find(x=>x.k===norm(t.value)),cg=t.form.querySelector('[name=cargo]');if(c&&!cg.value)cg.value=c.cargo;return}
+  if(t.dataset&&t.dataset.upx&&t.files.length){const id=t.dataset.upx,X=S.ext.find(x=>x.id===id);if(!X||!S.assets)return;toast('Enviando…');const out=[];for(const f of [...t.files]){if(f.size>32*1048576){toast(f.name+' passa de 32 MB.');continue}try{const r=await S.assets.upload(f);out.push({id:r.id,nome:f.name.slice(0,120),tipo:r.contentType||f.type,em:Date.now()})}catch(e){toast(e?.code==='unsupported_type'?(e.message||'Tipo de arquivo não aceito.'):'Falha ao enviar '+f.name)}}
+    if(out.length&&await guard(()=>S.db.collection('externos').doc(id).update({anexos:[...(X.anexos||[]),...out],atualizadoEm:Date.now()}),'Certificado anexado.'))setTimeout(()=>mEx(id),300);return}
+  if(t.id==='lfT'){S.lf.tr=t.value;render();return}if(t.id==='lfS'){S.lf.st=t.value;render();return}
+  if(t.dataset&&t.dataset.up&&t.files.length){const id=t.dataset.up,T=S.turmas.find(x=>x.id===id);if(!T||!S.assets)return;toast('Enviando…');const out=[];for(const f of [...t.files]){if(f.size>32*1048576){toast(f.name+' passa de 32 MB.');continue}try{const r=await S.assets.upload(f);out.push({id:r.id,nome:f.name.slice(0,120),tipo:r.contentType||f.type,em:Date.now()})}catch(e){toast(e?.code==='unsupported_type'?(e.message||'Tipo de arquivo não aceito.'):'Falha ao enviar '+f.name)}}
+    if(out.length)await guard(()=>S.db.collection('turmas').doc(id).update({anexos:[...(T.anexos||[]),...out],atualizadoEm:Date.now()}),out.length+' arquivo(s) anexado(s) à '+T.codigo+'.');return}
+  if(t.name==='pn'){const c=colabs().find(x=>x.k===norm(t.value)),cg=t.closest('.pr').querySelector('[name=pc]');if(c&&!cg.value)cg.value=c.cargo;return}
+});
+document.addEventListener('submit',async e=>{
+  e.preventDefault();const f=e.target,id=f.dataset.id;
+  if(f.id==='fEx'||f.id==='fPd'){const d=Object.fromEntries(new FormData(f));const n=x=>x===''||x==null?null:+x;
+    const doc=f.id==='fEx'?{colaborador:d.colaborador.trim(),cargo:(d.cargo||'').trim(),curso:d.curso.trim(),instituicao:(d.instituicao||'').trim(),modalidade:d.modalidade,dataInicio:d.dataInicio||'',dataFim:d.dataFim||'',carga:n(d.carga),custo:n(d.custo),validade:n(d.validade),status:d.status,obs:(d.obs||'').trim(),atualizadoEm:Date.now()}
+      :{colaborador:d.colaborador.trim(),cargo:(d.cargo||'').trim(),objetivo:d.objetivo.trim(),acao:(d.acao||'').trim(),tipo:d.tipo,responsavel:(d.responsavel||'').trim(),prazo:d.prazo||'',prioridade:d.prioridade,status:d.status,obs:(d.obs||'').trim(),atualizadoEm:Date.now()};
+    const col=f.id==='fEx'?'externos':'pdi';let ref;
+    if(await guard(async()=>{if(id){ref=S.db.collection(col).doc(id);await ref.update(doc)}else{ref=S.db.collection(col).doc();await ref.set({...doc,criadoEm:Date.now(),por:S.me||''})}},'Salvo.')){if(col==='externos'&&!id)setTimeout(()=>mEx(ref.id),400);else close()}
+    return}
+  if(f.id!=='fT')return;
+  const d=Object.fromEntries(new FormData(f));
+  const parts=[...f.querySelectorAll('#parts .pr')].map(r=>({nome:r.querySelector('[name=pn]').value.trim().replace(/\s+/g,' '),cargo:r.querySelector('[name=pc]').value.trim(),obs:r.querySelector('[name=po]').value.trim()})).filter(p=>p.nome);
+  if(!d.treinamento.trim()){toast('Informe o treinamento.');return}
+  if(d.status==='Realizada'&&!parts.length){toast('Inclua ao menos um participante.');return}
+  const dup=parts.map(p=>norm(p.nome)).find((k,i,a)=>a.indexOf(k)!==i);if(dup){toast('Há um nome repetido na lista.');return}
+  const doc={treinamento:d.treinamento.trim(),status:d.status,data:d.data,inicio:d.inicio||'',fim:d.fim||'',carga:d.carga===''?null:+d.carga,instrutor:(d.instrutor||'').trim(),local:(d.local||'').trim(),modalidade:d.modalidade,area:(d.area||'').trim(),conteudo:(d.conteudo||'').trim(),parts,atualizadoEm:Date.now()};
+  const sb=f.querySelector('button:not([type=button])');if(sb)sb.disabled=true;
+  let ref;
+  const ok=await guard(async()=>{
+    if(id){ref=S.db.collection('turmas').doc(id);await ref.update(doc)}
+    else{ref=S.db.collection('turmas').doc();await ref.set({...doc,codigo:nextCod(d.data),criadoPor:S.me,criadoEm:Date.now()})}
+  },id?'Turma atualizada.':'Turma registrada.');
+  if(ok)location.hash='turma-'+ref.id;else if(sb)sb.disabled=false;
+});
+
+function live(){const a=document.activeElement;if(S.view==='nova'&&$('#fT')){S.pend=true;return}if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.closest('#main form')){S.pend=true;return}render()}
+document.addEventListener('focusout',()=>setTimeout(()=>{const x=document.activeElement;if(S.pend&&S.view!=='nova'&&!(x&&/^(INPUT|TEXTAREA|SELECT)$/.test(x.tagName)&&x.closest('#main form'))){S.pend=false;render()}},0));
+function route(){
+  const h=location.hash.slice(1);S.pend=false;
+  if(h.startsWith('turma-')){S.sel=h.slice(6);S.view='turma'}
+  else if(h.startsWith('ed-')){S.edit=h.slice(3);S.view='nova'}
+  else if(h==='nova'){S.edit=null;S.view='nova'}
+  else S.view=['painel','turmas','colaboradores','programacao','externos','pdi','config'].includes(h)?h:'painel';
+  close();render();window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+route();
+
+(async()=>{
+  const timer=setTimeout(()=>{if(!S.ld){S.stale=true;render()}},10000);
+  const [db,user,dlc,ast]=await Promise.all([claude.use('db'),claude.use('user'),claude.use('downloads'),claude.use('assets')].map(p=>p.catch(()=>null)));
+  S.db=db;S.user=user;S.dl=dlc;S.assets=ast;
+  if(!db){clearTimeout(timer);S.nodb=true;S.ld=true;render();return}
+  if(user){try{S.me=await user.id()}catch(e){}try{S.admin=!!(await user.canEdit())}catch(e){}S.canW=S.admin;
+    try{const me=await user.me();if(me?.name)$('#who').textContent=me.name}catch(e){}}
+  else S.canW=false;
+  S.u3=db.collection('externos').onSnapshot(s=>{S.ext=s.docs.map(d=>({...d.data(),id:d.id}));if(!s.metadata.fromCache)S.ldE=true;live()},()=>{S.ldE=true;render()});
+  S.u4=db.collection('pdi').onSnapshot(s=>{S.pdi=s.docs.map(d=>({...d.data(),id:d.id}));if(!s.metadata.fromCache)S.ldP=true;live()},()=>{S.ldP=true;render()});
+  S.u2=db.collection('colaboradores').onSnapshot(s=>{const m={};s.docs.forEach(d=>m[d.id]=d.data());S.st=m;live()},()=>{});
+  S.u1=db.collection('turmas').onSnapshot(s=>{S.turmas=s.docs.map(d=>({...d.data(),id:d.id}));if(!s.metadata.fromCache){S.ld=true;S.stale=false;clearTimeout(timer)}live()},()=>{S.ld=true;clearTimeout(timer);toast('Erro ao carregar as turmas.');render()});
+})();
+}
+</script>
+</body>
+</html>

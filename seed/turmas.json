@@ -1,0 +1,3171 @@
+{
+ "t001": {
+  "anexos": [
+   {
+    "em": 1797424174464,
+    "id": "a001b0675c40aadc4a1383b03869154a",
+    "nome": "Lista de Presença Código de Conduta  07-10-2026.pdf",
+    "tipo": "application/pdf"
+   }
+  ],
+  "area": "SST",
+  "atualizadoEm": 1797424302031,
+  "carga": 1,
+  "codigo": "TR-2026-001",
+  "conteudo": "Ética, Integridade e Respeito no Ambiente de Trabalho.",
+  "criadoEm": 1797346900000,
+  "data": "2026-10-07",
+  "fim": "16:00",
+  "inicio": "15:00",
+  "instrutor": "Karolinne Dias",
+  "local": "Sala de Reunião",
+  "modalidade": "Interna",
+  "parts": [
+   {
+    "cargo": "Motorista B",
+    "nome": "Ariovaldo Tadeu dos Santos",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Coleta",
+    "nome": "Victor Kauan Santos da Luz",
+    "obs": ""
+   },
+   {
+    "cargo": "Motorista C",
+    "nome": "Wellington Garcia Fernandes Lima",
+    "obs": ""
+   },
+   {
+    "cargo": "Motorista Julieteiro C",
+    "nome": "Alexandre Rodrigues",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Coleta",
+    "nome": "Claudio Gomes Pereira",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Coleta",
+    "nome": "Luiz Araújo dos Santos",
+    "obs": ""
+   }
+  ],
+  "status": "Realizada",
+  "treinamento": "Código de Conduta e Políticas"
+ },
+ "t002": {
+  "anexos": [
+   {
+    "em": 1797424223985,
+    "id": "36145276ed62b45054badda6b5816ffa",
+    "nome": "Lista de presença Regras de Ouro 07-10-2026.pdf",
+    "tipo": "application/pdf"
+   }
+  ],
+  "area": "SST",
+  "atualizadoEm": 1797424313403,
+  "carga": 1,
+  "codigo": "TR-2026-002",
+  "conteudo": "Apresentar as 7 Regras de Ouro de Segurança do Grupo AA Alternativa — normas inegociáveis criadas para proteger a vida de todos os colaboradores, terceiros e visitantes em nossas operações.",
+  "criadoEm": 1797346900000,
+  "data": "2026-10-07",
+  "fim": "16:00",
+  "inicio": "15:00",
+  "instrutor": "Karolinne Dias",
+  "local": "Sala de Reunião",
+  "modalidade": "Interna",
+  "parts": [
+   {
+    "cargo": "Motorista B",
+    "nome": "Ariovaldo Tadeu dos Santos",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Coleta",
+    "nome": "Victor Kauan Santos da Luz",
+    "obs": ""
+   },
+   {
+    "cargo": "Motorista C",
+    "nome": "Wellington Garcia Fernandes Lima",
+    "obs": ""
+   },
+   {
+    "cargo": "Motorista Julieteiro C",
+    "nome": "Alexandre Rodrigues",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Coleta",
+    "nome": "Claudio Gomes Pereira",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Coleta",
+    "nome": "Luiz Araújo dos Santos",
+    "obs": ""
+   }
+  ],
+  "status": "Realizada",
+  "treinamento": "7 Regras de Ouro de Segurança"
+ },
+ "t003": {
+  "anexos": [
+   {
+    "em": 1797424278648,
+    "id": "1c6961487115b30889ace4b06d5bfb02",
+    "nome": "Lista de Presença NR06 07-10-2026.pdf",
+    "tipo": "application/pdf"
+   }
+  ],
+  "area": "SST",
+  "atualizadoEm": 1797424292637,
+  "carga": 1,
+  "codigo": "TR-2026-003",
+  "conteudo": "Estabelecer os requisitos para aprovação, comercialização, fornecimento e utilização de Equipamentos de Proteção Individual – EPI.",
+  "criadoEm": 1797346900000,
+  "data": "2026-10-07",
+  "fim": "16:00",
+  "inicio": "15:00",
+  "instrutor": "Karolinne Dias",
+  "local": "Sala de Reunião",
+  "modalidade": "Interna",
+  "parts": [
+   {
+    "cargo": "Motorista B",
+    "nome": "Ariovaldo Tadeu dos Santos",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Coleta",
+    "nome": "Victor Kauan Santos da Luz",
+    "obs": ""
+   },
+   {
+    "cargo": "Motorista C",
+    "nome": "Wellington Garcia Fernandes Lima",
+    "obs": ""
+   },
+   {
+    "cargo": "Motorista Julieteiro C",
+    "nome": "Alexandre Rodrigues",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Coleta",
+    "nome": "Claudio Gomes Pereira",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Coleta",
+    "nome": "Luiz Araújo dos Santos",
+    "obs": ""
+   }
+  ],
+  "status": "Realizada",
+  "treinamento": "NR-06 — Equipamento de Proteção Individual (EPI)"
+ },
+ "t004": {
+  "anexos": [
+   {
+    "em": 1797424852160,
+    "id": "03d5c7ab3e68ea937a96b952a1d8aa4f",
+    "nome": "Lista de Presença - Pesquisa ambiente de trabalho 07-10-2026.pdf",
+    "tipo": "application/pdf"
+   }
+  ],
+  "area": "SST",
+  "atualizadoEm": 1797424852160,
+  "carga": 1,
+  "codigo": "TR-2026-004",
+  "conteudo": "Conhecer a percepção dos colaboradores sobre o ambiente de trabalho e identificar oportunidades de melhoria.",
+  "criadoEm": 1797346900000,
+  "data": "2026-10-07",
+  "fim": "16:00",
+  "inicio": "15:00",
+  "instrutor": "Karolinne Dias",
+  "local": "Sala de Reunião",
+  "modalidade": "Interna",
+  "parts": [
+   {
+    "cargo": "Motorista B",
+    "nome": "Ariovaldo Tadeu dos Santos",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Coleta",
+    "nome": "Victor Kauan Santos da Luz",
+    "obs": ""
+   },
+   {
+    "cargo": "Motorista C",
+    "nome": "Wellington Garcia Fernandes Lima",
+    "obs": ""
+   },
+   {
+    "cargo": "Motorista Julieteiro C",
+    "nome": "Alexandre Rodrigues",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Coleta",
+    "nome": "Claudio Gomes Pereira",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Coleta",
+    "nome": "Luiz Araújo dos Santos",
+    "obs": ""
+   }
+  ],
+  "status": "Realizada",
+  "treinamento": "Pesquisa de Ambiente de Trabalho"
+ },
+ "t005": {
+  "anexos": [
+   {
+    "em": 1797424122387,
+    "id": "ce2ceb0c5b1e79f5ea0287d55e6869eb",
+    "nome": "Lista de Presença Código de conduta 08-10-2026.pdf",
+    "tipo": "application/pdf"
+   }
+  ],
+  "area": "SST",
+  "atualizadoEm": 1797424122387,
+  "carga": 1,
+  "codigo": "TR-2026-005",
+  "conteudo": "Ética, Integridade e Respeito no Ambiente de Trabalho.",
+  "criadoEm": 1797346900000,
+  "data": "2026-10-08",
+  "fim": "16:00",
+  "inicio": "15:00",
+  "instrutor": "Karolinne Dias",
+  "local": "Sala de Reunião",
+  "modalidade": "Interna",
+  "parts": [
+   {
+    "cargo": "Motorista Julieteiro C",
+    "nome": "Matheus Santos da Rocha",
+    "obs": ""
+   },
+   {
+    "cargo": "Motorista C",
+    "nome": "Arnaldo de Jesus Silva",
+    "obs": ""
+   },
+   {
+    "cargo": "Motorista C",
+    "nome": "Vanderlei de Jesus Silva",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Coleta",
+    "nome": "Jose Luiz Neto",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Coleta",
+    "nome": "Claudeci Alexandre da Silva",
+    "obs": ""
+   },
+   {
+    "cargo": "Motorista C",
+    "nome": "Edjar de Lima",
+    "obs": ""
+   },
+   {
+    "cargo": "Motorista A",
+    "nome": "Jackson Rener Rodrigues Oliveira",
+    "obs": ""
+   },
+   {
+    "cargo": "Motorista Carreteiro",
+    "nome": "Wilson Cabral Rocha",
+    "obs": ""
+   },
+   {
+    "cargo": "Motorista C",
+    "nome": "Gustavo Nogueira Silva",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Pátio",
+    "nome": "Juari de Jesus Silva",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Transbordo",
+    "nome": "Jose Santana do Nascimento",
+    "obs": ""
+   }
+  ],
+  "status": "Realizada",
+  "treinamento": "Código de Conduta e Políticas"
+ },
+ "t006": {
+  "anexos": [
+   {
+    "em": 1797424097096,
+    "id": "0aedc95743fa6cd2c5a81d7eeb0f7b38",
+    "nome": "Lista de Presença Regras de Ouro 08-10-2026.pdf",
+    "tipo": "application/pdf"
+   }
+  ],
+  "area": "SST",
+  "atualizadoEm": 1797424097096,
+  "carga": 1,
+  "codigo": "TR-2026-006",
+  "conteudo": "Apresentar as 7 Regras de Ouro de Segurança do Grupo AA Alternativa — normas inegociáveis criadas para proteger a vida de todos os colaboradores, terceiros e visitantes em nossas operações.",
+  "criadoEm": 1797346900000,
+  "data": "2026-10-08",
+  "fim": "16:00",
+  "inicio": "15:00",
+  "instrutor": "Karolinne Dias",
+  "local": "Sala de Reunião",
+  "modalidade": "Interna",
+  "parts": [
+   {
+    "cargo": "Motorista Julieteiro C",
+    "nome": "Matheus Santos da Rocha",
+    "obs": ""
+   },
+   {
+    "cargo": "Motorista C",
+    "nome": "Arnaldo de Jesus Silva",
+    "obs": ""
+   },
+   {
+    "cargo": "Motorista C",
+    "nome": "Vanderlei de Jesus Silva",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Coleta",
+    "nome": "Jose Luiz Neto",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Coleta",
+    "nome": "Claudeci Alexandre da Silva",
+    "obs": ""
+   },
+   {
+    "cargo": "Motorista C",
+    "nome": "Edjar de Lima",
+    "obs": ""
+   },
+   {
+    "cargo": "Motorista A",
+    "nome": "Jackson Rener Rodrigues Oliveira",
+    "obs": ""
+   },
+   {
+    "cargo": "Motorista Carreteiro",
+    "nome": "Wilson Cabral Rocha",
+    "obs": ""
+   },
+   {
+    "cargo": "Motorista C",
+    "nome": "Gustavo Nogueira Silva",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Pátio",
+    "nome": "Juari de Jesus Silva",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Transbordo",
+    "nome": "Jose Santana do Nascimento",
+    "obs": ""
+   }
+  ],
+  "status": "Realizada",
+  "treinamento": "7 Regras de Ouro de Segurança"
+ },
+ "t007": {
+  "anexos": [
+   {
+    "em": 1797424068437,
+    "id": "22306444b2abd6b16e3f040b81fa537b",
+    "nome": "Lista de Presença NR06 08-10-2026.pdf",
+    "tipo": "application/pdf"
+   }
+  ],
+  "area": "SST",
+  "atualizadoEm": 1797424068437,
+  "carga": 1,
+  "codigo": "TR-2026-007",
+  "conteudo": "Estabelecer os requisitos para aprovação, comercialização, fornecimento e utilização de Equipamentos de Proteção Individual – EPI.",
+  "criadoEm": 1797346900000,
+  "data": "2026-10-08",
+  "fim": "16:00",
+  "inicio": "15:00",
+  "instrutor": "Karolinne Dias",
+  "local": "Sala de Reunião",
+  "modalidade": "Interna",
+  "parts": [
+   {
+    "cargo": "Motorista Julieteiro C",
+    "nome": "Matheus Santos da Rocha",
+    "obs": ""
+   },
+   {
+    "cargo": "Motorista C",
+    "nome": "Arnaldo de Jesus Silva",
+    "obs": ""
+   },
+   {
+    "cargo": "Motorista C",
+    "nome": "Vanderlei de Jesus Silva",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Coleta",
+    "nome": "Jose Luiz Neto",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Coleta",
+    "nome": "Claudeci Alexandre da Silva",
+    "obs": ""
+   },
+   {
+    "cargo": "Motorista C",
+    "nome": "Edjar de Lima",
+    "obs": ""
+   },
+   {
+    "cargo": "Motorista A",
+    "nome": "Jackson Rener Rodrigues Oliveira",
+    "obs": ""
+   },
+   {
+    "cargo": "Motorista Carreteiro",
+    "nome": "Wilson Cabral Rocha",
+    "obs": ""
+   },
+   {
+    "cargo": "Motorista C",
+    "nome": "Gustavo Nogueira Silva",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Pátio",
+    "nome": "Juari de Jesus Silva",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Transbordo",
+    "nome": "Jose Santana do Nascimento",
+    "obs": ""
+   }
+  ],
+  "status": "Realizada",
+  "treinamento": "NR-06 — Equipamento de Proteção Individual (EPI)"
+ },
+ "t008": {
+  "anexos": [
+   {
+    "em": 1797424021173,
+    "id": "181f6639de1bec891e7366c6f3799d85",
+    "nome": "Lista de Presença - Pesquisa ambiente de trabalho 08-10-2026.pdf",
+    "tipo": "application/pdf"
+   }
+  ],
+  "area": "SST",
+  "atualizadoEm": 1797424021173,
+  "carga": 1,
+  "codigo": "TR-2026-008",
+  "conteudo": "Conhecer a percepção dos colaboradores sobre o ambiente de trabalho e identificar oportunidades de melhoria.",
+  "criadoEm": 1797346900000,
+  "data": "2026-10-08",
+  "fim": "16:00",
+  "inicio": "15:00",
+  "instrutor": "Karolinne Dias",
+  "local": "Sala de Reunião",
+  "modalidade": "Interna",
+  "parts": [
+   {
+    "cargo": "Motorista Julieteiro C",
+    "nome": "Matheus Santos da Rocha",
+    "obs": ""
+   },
+   {
+    "cargo": "Motorista C",
+    "nome": "Arnaldo de Jesus Silva",
+    "obs": ""
+   },
+   {
+    "cargo": "Motorista C",
+    "nome": "Vanderlei de Jesus Silva",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Coleta",
+    "nome": "Jose Luiz Neto",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Coleta",
+    "nome": "Claudeci Alexandre da Silva",
+    "obs": ""
+   },
+   {
+    "cargo": "Motorista C",
+    "nome": "Edjar de Lima",
+    "obs": ""
+   },
+   {
+    "cargo": "Motorista A",
+    "nome": "Jackson Rener Rodrigues Oliveira",
+    "obs": ""
+   },
+   {
+    "cargo": "Motorista Carreteiro",
+    "nome": "Wilson Cabral Rocha",
+    "obs": ""
+   },
+   {
+    "cargo": "Motorista C",
+    "nome": "Gustavo Nogueira Silva",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Pátio",
+    "nome": "Juari de Jesus Silva",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Transbordo",
+    "nome": "Jose Santana do Nascimento",
+    "obs": ""
+   }
+  ],
+  "status": "Realizada",
+  "treinamento": "Pesquisa de Ambiente de Trabalho"
+ },
+ "t009": {
+  "anexos": [
+   {
+    "em": 1797423971232,
+    "id": "eeda1f8cdf93c3f0f4b758bd7ebd2571",
+    "nome": "Lista de Presença Código de Conduta 13-10-2026.pdf",
+    "tipo": "application/pdf"
+   }
+  ],
+  "area": "SST",
+  "atualizadoEm": 1797423971232,
+  "carga": 1,
+  "codigo": "TR-2026-009",
+  "conteudo": "Ética, Integridade e Respeito no Ambiente de Trabalho.",
+  "criadoEm": 1797346900000,
+  "data": "2026-10-13",
+  "fim": "11:00",
+  "inicio": "10:00",
+  "instrutor": "Karolinne Dias",
+  "local": "Sala de Reunião",
+  "modalidade": "Interna",
+  "parts": [
+   {
+    "cargo": "Motorista B",
+    "nome": "Glaucio Gama",
+    "obs": ""
+   },
+   {
+    "cargo": "Porteiro",
+    "nome": "Joanderson Oliveira Santos",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Coleta",
+    "nome": "Francisco Tiago Nascimento de Souza",
+    "obs": ""
+   }
+  ],
+  "status": "Realizada",
+  "treinamento": "Código de Conduta e Políticas"
+ },
+ "t010": {
+  "anexos": [
+   {
+    "em": 1797423939833,
+    "id": "15a2d485bab0ff252209e05f8a6e66ab",
+    "nome": "Lista de Presença Regras de Ouro 13-10-2026.pdf",
+    "tipo": "application/pdf"
+   }
+  ],
+  "area": "SST",
+  "atualizadoEm": 1797423939834,
+  "carga": 1,
+  "codigo": "TR-2026-010",
+  "conteudo": "Apresentar as 7 Regras de Ouro de Segurança do Grupo AA Alternativa — normas inegociáveis criadas para proteger a vida de todos os colaboradores, terceiros e visitantes em nossas operações.",
+  "criadoEm": 1797346900000,
+  "data": "2026-10-13",
+  "fim": "11:00",
+  "inicio": "10:00",
+  "instrutor": "Karolinne Dias",
+  "local": "Sala de Reunião",
+  "modalidade": "Interna",
+  "parts": [
+   {
+    "cargo": "Motorista B",
+    "nome": "Glaucio Gama",
+    "obs": ""
+   },
+   {
+    "cargo": "Porteiro",
+    "nome": "Joanderson Oliveira Santos",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Coleta",
+    "nome": "Francisco Tiago Nascimento de Souza",
+    "obs": ""
+   }
+  ],
+  "status": "Realizada",
+  "treinamento": "7 Regras de Ouro de Segurança"
+ },
+ "t011": {
+  "anexos": [
+   {
+    "em": 1797423908578,
+    "id": "371819e83ba454a5e2c35e323dd742ac",
+    "nome": "Lista de Presença NR06 13-10-2026.pdf",
+    "tipo": "application/pdf"
+   }
+  ],
+  "area": "SST",
+  "atualizadoEm": 1797423908578,
+  "carga": 1,
+  "codigo": "TR-2026-011",
+  "conteudo": "Estabelecer os requisitos para aprovação, comercialização, fornecimento e utilização de Equipamentos de Proteção Individual – EPI.",
+  "criadoEm": 1797346900000,
+  "data": "2026-10-13",
+  "fim": "11:00",
+  "inicio": "10:00",
+  "instrutor": "Karolinne Dias",
+  "local": "Sala de Reunião",
+  "modalidade": "Interna",
+  "parts": [
+   {
+    "cargo": "Motorista B",
+    "nome": "Glaucio Gama",
+    "obs": ""
+   },
+   {
+    "cargo": "Porteiro",
+    "nome": "Joanderson Oliveira Santos",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Coleta",
+    "nome": "Francisco Tiago Nascimento de Souza",
+    "obs": ""
+   }
+  ],
+  "status": "Realizada",
+  "treinamento": "NR-06 — Equipamento de Proteção Individual (EPI)"
+ },
+ "t012": {
+  "anexos": [
+   {
+    "em": 1797423854282,
+    "id": "dfd6b4fff8b702dfd4a6079b5dd35f4d",
+    "nome": "Lista de Presença Código de Conduta - 13-10-2026.pdf",
+    "tipo": "application/pdf"
+   }
+  ],
+  "area": "SST",
+  "atualizadoEm": 1797423854282,
+  "carga": 1,
+  "codigo": "TR-2026-012",
+  "conteudo": "Ética, Integridade e Respeito no Ambiente de Trabalho.",
+  "criadoEm": 1797346900000,
+  "data": "2026-10-13",
+  "fim": "16:30",
+  "inicio": "15:30",
+  "instrutor": "Karolinne Dias",
+  "local": "Sala de Reunião",
+  "modalidade": "Interna",
+  "parts": [
+   {
+    "cargo": "Motorista A",
+    "nome": "José Dionízio Ferreira",
+    "obs": ""
+   },
+   {
+    "cargo": "Motorista C",
+    "nome": "Moisés Máximo Silva",
+    "obs": ""
+   },
+   {
+    "cargo": "Motorista C",
+    "nome": "Julio Cesar Souza Santos",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Coleta",
+    "nome": "Andre Devesa da Silva",
+    "obs": ""
+   },
+   {
+    "cargo": "Mecânico",
+    "nome": "José Adriano Santos Salazar",
+    "obs": ""
+   },
+   {
+    "cargo": "Mecânico",
+    "nome": "Edilson dos Santos Ramos",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Coleta",
+    "nome": "Alexsandro Teixeira da Silva",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Pátio",
+    "nome": "Geovana Aparecida de Oliveira",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Pátio",
+    "nome": "Sheila Maria Oliveira de Souza",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Pátio",
+    "nome": "Joelma Aparecida Gomes Pereira",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Pátio",
+    "nome": "Raimunda Maria da Conceição",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Pátio",
+    "nome": "Lea Cristina de Castro Prado",
+    "obs": ""
+   }
+  ],
+  "status": "Realizada",
+  "treinamento": "Código de Conduta e Políticas"
+ },
+ "t013": {
+  "anexos": [
+   {
+    "em": 1797423725112,
+    "id": "e4b2d6f2cbdf65faa6e4fb1092635724",
+    "nome": "Lista de Presença Regras de Ouro - 13-10-2026.pdf",
+    "tipo": "application/pdf"
+   }
+  ],
+  "area": "SST",
+  "atualizadoEm": 1797423725112,
+  "carga": 1,
+  "codigo": "TR-2026-013",
+  "conteudo": "Apresentar as 7 Regras de Ouro de Segurança do Grupo AA Alternativa — normas inegociáveis criadas para proteger a vida de todos os colaboradores, terceiros e visitantes em nossas operações.",
+  "criadoEm": 1797346900000,
+  "data": "2026-10-13",
+  "fim": "16:30",
+  "inicio": "15:30",
+  "instrutor": "Karolinne Dias",
+  "local": "Sala de Reunião",
+  "modalidade": "Interna",
+  "parts": [
+   {
+    "cargo": "Motorista A",
+    "nome": "José Dionízio Ferreira",
+    "obs": ""
+   },
+   {
+    "cargo": "Motorista C",
+    "nome": "Moisés Máximo Silva",
+    "obs": ""
+   },
+   {
+    "cargo": "Motorista C",
+    "nome": "Julio Cesar Souza Santos",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Coleta",
+    "nome": "Andre Devesa da Silva",
+    "obs": ""
+   },
+   {
+    "cargo": "Mecânico",
+    "nome": "José Adriano Santos Salazar",
+    "obs": ""
+   },
+   {
+    "cargo": "Mecânico",
+    "nome": "Edilson dos Santos Ramos",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Coleta",
+    "nome": "Alexsandro Teixeira da Silva",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Pátio",
+    "nome": "Geovana Aparecida de Oliveira",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Pátio",
+    "nome": "Sheila Maria Oliveira de Souza",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Pátio",
+    "nome": "Joelma Aparecida Gomes Pereira",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Pátio",
+    "nome": "Raimunda Maria da Conceição",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Pátio",
+    "nome": "Lea Cristina de Castro Prado",
+    "obs": ""
+   }
+  ],
+  "status": "Realizada",
+  "treinamento": "7 Regras de Ouro de Segurança"
+ },
+ "t014": {
+  "anexos": [
+   {
+    "em": 1797423664946,
+    "id": "ab60d42a7844776f6ae9e9d85512ece8",
+    "nome": "Lista de Presença NR06 - 13-10-2026.pdf",
+    "tipo": "application/pdf"
+   }
+  ],
+  "area": "SST",
+  "atualizadoEm": 1797423664947,
+  "carga": 1,
+  "codigo": "TR-2026-014",
+  "conteudo": "Estabelecer os requisitos para aprovação, comercialização, fornecimento e utilização de Equipamentos de Proteção Individual – EPI.",
+  "criadoEm": 1797346900000,
+  "data": "2026-10-13",
+  "fim": "16:30",
+  "inicio": "15:30",
+  "instrutor": "Karolinne Dias",
+  "local": "Sala de Reunião",
+  "modalidade": "Interna",
+  "parts": [
+   {
+    "cargo": "Motorista A",
+    "nome": "José Dionízio Ferreira",
+    "obs": ""
+   },
+   {
+    "cargo": "Motorista C",
+    "nome": "Moisés Máximo Silva",
+    "obs": ""
+   },
+   {
+    "cargo": "Motorista C",
+    "nome": "Julio Cesar Souza Santos",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Coleta",
+    "nome": "Andre Devesa da Silva",
+    "obs": ""
+   },
+   {
+    "cargo": "Mecânico",
+    "nome": "José Adriano Santos Salazar",
+    "obs": ""
+   },
+   {
+    "cargo": "Mecânico",
+    "nome": "Edilson dos Santos Ramos",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Coleta",
+    "nome": "Alexsandro Teixeira da Silva",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Pátio",
+    "nome": "Geovana Aparecida de Oliveira",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Pátio",
+    "nome": "Sheila Maria Oliveira de Souza",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Pátio",
+    "nome": "Joelma Aparecida Gomes Pereira",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Pátio",
+    "nome": "Raimunda Maria da Conceição",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Pátio",
+    "nome": "Lea Cristina de Castro Prado",
+    "obs": ""
+   }
+  ],
+  "status": "Realizada",
+  "treinamento": "NR-06 — Equipamento de Proteção Individual (EPI)"
+ },
+ "t015": {
+  "anexos": [
+   {
+    "em": 1797423641740,
+    "id": "900114c78473067a3571fd949a7f98cd",
+    "nome": "Lista de Presença - Pesquisa ambiente de trabalho  13-10-2026.pdf",
+    "tipo": "application/pdf"
+   }
+  ],
+  "area": "SST",
+  "atualizadoEm": 1797423641741,
+  "carga": 1,
+  "codigo": "TR-2026-015",
+  "conteudo": "Conhecer a percepção dos colaboradores sobre o ambiente de trabalho e identificar oportunidades de melhoria.",
+  "criadoEm": 1797346900000,
+  "data": "2026-10-13",
+  "fim": "16:30",
+  "inicio": "15:30",
+  "instrutor": "Karolinne Dias",
+  "local": "Sala de Reunião",
+  "modalidade": "Interna",
+  "parts": [
+   {
+    "cargo": "Motorista A",
+    "nome": "José Dionízio Ferreira",
+    "obs": ""
+   },
+   {
+    "cargo": "Motorista C",
+    "nome": "Moisés Máximo Silva",
+    "obs": ""
+   },
+   {
+    "cargo": "Motorista C",
+    "nome": "Julio Cesar Souza Santos",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Coleta",
+    "nome": "Andre Devesa da Silva",
+    "obs": ""
+   },
+   {
+    "cargo": "Mecânico",
+    "nome": "José Adriano Santos Salazar",
+    "obs": ""
+   },
+   {
+    "cargo": "Mecânico",
+    "nome": "Edilson dos Santos Ramos",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Coleta",
+    "nome": "Alexsandro Teixeira da Silva",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Pátio",
+    "nome": "Geovana Aparecida de Oliveira",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Pátio",
+    "nome": "Sheila Maria Oliveira de Souza",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Pátio",
+    "nome": "Joelma Aparecida Gomes Pereira",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Pátio",
+    "nome": "Raimunda Maria da Conceição",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Pátio",
+    "nome": "Lea Cristina de Castro Prado",
+    "obs": ""
+   }
+  ],
+  "status": "Realizada",
+  "treinamento": "Pesquisa de Ambiente de Trabalho"
+ },
+ "t016": {
+  "anexos": [
+   {
+    "em": 1797423544686,
+    "id": "40ae6c06bc80f62b29e7b59abf5051a3",
+    "nome": "Lista de Presença Código de Conduta 14-10-2026.pdf",
+    "tipo": "application/pdf"
+   }
+  ],
+  "area": "SST",
+  "atualizadoEm": 1797423544686,
+  "carga": 1,
+  "codigo": "TR-2026-016",
+  "conteudo": "Ética, Integridade e Respeito no Ambiente de Trabalho.",
+  "criadoEm": 1797346900000,
+  "data": "2026-10-14",
+  "fim": "16:00",
+  "inicio": "15:00",
+  "instrutor": "Karolinne Dias",
+  "local": "Sala de Reunião",
+  "modalidade": "Interna",
+  "parts": [
+   {
+    "cargo": "Motorista A",
+    "nome": "Elmir Calanca",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Coleta",
+    "nome": "Luiz Sabino de Araujo Filho",
+    "obs": ""
+   },
+   {
+    "cargo": "Borracheiro",
+    "nome": "Alcides Francisco dos Santos Filho",
+    "obs": ""
+   },
+   {
+    "cargo": "Mecânico",
+    "nome": "Nivalci Antônio de Freitas",
+    "obs": ""
+   },
+   {
+    "cargo": "Motorista C",
+    "nome": "Wellington Garcia Fernandes Lima",
+    "obs": ""
+   },
+   {
+    "cargo": "Motorista A",
+    "nome": "Tiago Martins",
+    "obs": ""
+   },
+   {
+    "cargo": "Motorista A",
+    "nome": "Izac Ramalho do Nascimento",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Coleta",
+    "nome": "José Roberto da Silva",
+    "obs": ""
+   },
+   {
+    "cargo": "Lavador",
+    "nome": "Josemar Otavio da Silva",
+    "obs": ""
+   },
+   {
+    "cargo": "Funileiro",
+    "nome": "Helio Bastos de Jesus",
+    "obs": ""
+   },
+   {
+    "cargo": "Soldador A",
+    "nome": "Edivaldo da Silva",
+    "obs": ""
+   },
+   {
+    "cargo": "Soldador A",
+    "nome": "Paulo Lopes dos Santos",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Soldador",
+    "nome": "João Batista de Oliveira",
+    "obs": ""
+   },
+   {
+    "cargo": "Motorista C",
+    "nome": "Daniel Bernardo dos Santos",
+    "obs": ""
+   }
+  ],
+  "status": "Realizada",
+  "treinamento": "Código de Conduta e Políticas"
+ },
+ "t017": {
+  "anexos": [
+   {
+    "em": 1797423529431,
+    "id": "a55f91f044ec88d95440036768d34c4c",
+    "nome": "Lista de Presença Regras de Ouro 14-10-2026.pdf",
+    "tipo": "application/pdf"
+   }
+  ],
+  "area": "SST",
+  "atualizadoEm": 1797423529431,
+  "carga": 1,
+  "codigo": "TR-2026-017",
+  "conteudo": "Apresentar as 7 Regras de Ouro de Segurança do Grupo AA Alternativa — normas inegociáveis criadas para proteger a vida de todos os colaboradores, terceiros e visitantes em nossas operações.",
+  "criadoEm": 1797346900000,
+  "data": "2026-10-14",
+  "fim": "16:00",
+  "inicio": "15:00",
+  "instrutor": "Karolinne Dias",
+  "local": "Sala de Reunião",
+  "modalidade": "Interna",
+  "parts": [
+   {
+    "cargo": "Motorista A",
+    "nome": "Elmir Calanca",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Coleta",
+    "nome": "Luiz Sabino de Araujo Filho",
+    "obs": ""
+   },
+   {
+    "cargo": "Borracheiro",
+    "nome": "Alcides Francisco dos Santos Filho",
+    "obs": ""
+   },
+   {
+    "cargo": "Mecânico",
+    "nome": "Nivalci Antônio de Freitas",
+    "obs": ""
+   },
+   {
+    "cargo": "Motorista C",
+    "nome": "Wellington Garcia Fernandes Lima",
+    "obs": ""
+   },
+   {
+    "cargo": "Motorista A",
+    "nome": "Tiago Martins",
+    "obs": ""
+   },
+   {
+    "cargo": "Motorista A",
+    "nome": "Izac Ramalho do Nascimento",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Coleta",
+    "nome": "José Roberto da Silva",
+    "obs": ""
+   },
+   {
+    "cargo": "Lavador",
+    "nome": "Josemar Otavio da Silva",
+    "obs": ""
+   },
+   {
+    "cargo": "Funileiro",
+    "nome": "Helio Bastos de Jesus",
+    "obs": ""
+   },
+   {
+    "cargo": "Soldador A",
+    "nome": "Edivaldo da Silva",
+    "obs": ""
+   },
+   {
+    "cargo": "Soldador A",
+    "nome": "Paulo Lopes dos Santos",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Soldador",
+    "nome": "João Batista de Oliveira",
+    "obs": ""
+   },
+   {
+    "cargo": "Motorista C",
+    "nome": "Daniel Bernardo dos Santos",
+    "obs": ""
+   }
+  ],
+  "status": "Realizada",
+  "treinamento": "7 Regras de Ouro de Segurança"
+ },
+ "t018": {
+  "anexos": [
+   {
+    "em": 1797423490570,
+    "id": "3428ade22be16c561d05ea3f670fb0af",
+    "nome": "Lista de Prsença NR06 14-10-2026.pdf",
+    "tipo": "application/pdf"
+   }
+  ],
+  "area": "SST",
+  "atualizadoEm": 1797423490570,
+  "carga": 1,
+  "codigo": "TR-2026-018",
+  "conteudo": "Estabelecer os requisitos para aprovação, comercialização, fornecimento e utilização de Equipamentos de Proteção Individual – EPI.",
+  "criadoEm": 1797346900000,
+  "data": "2026-10-14",
+  "fim": "16:00",
+  "inicio": "15:00",
+  "instrutor": "Karolinne Dias",
+  "local": "Sala de Reunião",
+  "modalidade": "Interna",
+  "parts": [
+   {
+    "cargo": "Motorista A",
+    "nome": "Elmir Calanca",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Coleta",
+    "nome": "Luiz Sabino de Araujo Filho",
+    "obs": ""
+   },
+   {
+    "cargo": "Borracheiro",
+    "nome": "Alcides Francisco dos Santos Filho",
+    "obs": ""
+   },
+   {
+    "cargo": "Mecânico",
+    "nome": "Nivalci Antônio de Freitas",
+    "obs": ""
+   },
+   {
+    "cargo": "Motorista C",
+    "nome": "Wellington Garcia Fernandes Lima",
+    "obs": ""
+   },
+   {
+    "cargo": "Motorista A",
+    "nome": "Tiago Martins",
+    "obs": ""
+   },
+   {
+    "cargo": "Motorista A",
+    "nome": "Izac Ramalho do Nascimento",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Coleta",
+    "nome": "José Roberto da Silva",
+    "obs": ""
+   },
+   {
+    "cargo": "Lavador",
+    "nome": "Josemar Otavio da Silva",
+    "obs": ""
+   },
+   {
+    "cargo": "Funileiro",
+    "nome": "Helio Bastos de Jesus",
+    "obs": ""
+   },
+   {
+    "cargo": "Soldador A",
+    "nome": "Edivaldo da Silva",
+    "obs": ""
+   },
+   {
+    "cargo": "Soldador A",
+    "nome": "Paulo Lopes dos Santos",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Soldador",
+    "nome": "João Batista de Oliveira",
+    "obs": ""
+   },
+   {
+    "cargo": "Motorista C",
+    "nome": "Daniel Bernardo dos Santos",
+    "obs": ""
+   }
+  ],
+  "status": "Realizada",
+  "treinamento": "NR-06 — Equipamento de Proteção Individual (EPI)"
+ },
+ "t019": {
+  "anexos": [
+   {
+    "em": 1797423455680,
+    "id": "caacda708ef70d90ea153c8486a6454b",
+    "nome": "Lista de Presença - Pesquisa ambiente de trabalho 14-10-2026.pdf",
+    "tipo": "application/pdf"
+   }
+  ],
+  "area": "SST",
+  "atualizadoEm": 1797423455680,
+  "carga": 1,
+  "codigo": "TR-2026-019",
+  "conteudo": "Conhecer a percepção dos colaboradores sobre o ambiente de trabalho e identificar oportunidades de melhoria.",
+  "criadoEm": 1797346900000,
+  "data": "2026-10-14",
+  "fim": "16:00",
+  "inicio": "15:00",
+  "instrutor": "Karolinne Dias",
+  "local": "Sala de Reunião",
+  "modalidade": "Interna",
+  "parts": [
+   {
+    "cargo": "Motorista A",
+    "nome": "Elmir Calanca",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Coleta",
+    "nome": "Luiz Sabino de Araujo Filho",
+    "obs": ""
+   },
+   {
+    "cargo": "Borracheiro",
+    "nome": "Alcides Francisco dos Santos Filho",
+    "obs": ""
+   },
+   {
+    "cargo": "Mecânico",
+    "nome": "Nivalci Antônio de Freitas",
+    "obs": ""
+   },
+   {
+    "cargo": "Motorista C",
+    "nome": "Wellington Garcia Fernandes Lima",
+    "obs": ""
+   },
+   {
+    "cargo": "Motorista A",
+    "nome": "Tiago Martins",
+    "obs": ""
+   },
+   {
+    "cargo": "Motorista A",
+    "nome": "Izac Ramalho do Nascimento",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Coleta",
+    "nome": "José Roberto da Silva",
+    "obs": ""
+   },
+   {
+    "cargo": "Lavador",
+    "nome": "Josemar Otavio da Silva",
+    "obs": ""
+   },
+   {
+    "cargo": "Funileiro",
+    "nome": "Helio Bastos de Jesus",
+    "obs": ""
+   },
+   {
+    "cargo": "Soldador A",
+    "nome": "Edivaldo da Silva",
+    "obs": ""
+   },
+   {
+    "cargo": "Soldador A",
+    "nome": "Paulo Lopes dos Santos",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Soldador",
+    "nome": "João Batista de Oliveira",
+    "obs": ""
+   },
+   {
+    "cargo": "Motorista C",
+    "nome": "Daniel Bernardo dos Santos",
+    "obs": ""
+   }
+  ],
+  "status": "Realizada",
+  "treinamento": "Pesquisa de Ambiente de Trabalho"
+ },
+ "t020": {
+  "anexos": [
+   {
+    "em": 1797423430636,
+    "id": "5c3d163ab8dfc9195bff8e5bacee3fd9",
+    "nome": "Lista de Preença Código de Conduta 15-10-2026.pdf",
+    "tipo": "application/pdf"
+   }
+  ],
+  "area": "SST",
+  "atualizadoEm": 1797423430636,
+  "carga": 1,
+  "codigo": "TR-2026-020",
+  "conteudo": "Ética, Integridade e Respeito no Ambiente de Trabalho.",
+  "criadoEm": 1797346900000,
+  "data": "2026-10-15",
+  "fim": "16:00",
+  "inicio": "15:00",
+  "instrutor": "Karolinne Dias",
+  "local": "Sala de Reunião",
+  "modalidade": "Interna",
+  "parts": [
+   {
+    "cargo": "Motorista A",
+    "nome": "Enis Bezerra da Silva",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Transbordo",
+    "nome": "Jose Alexandre da Silva",
+    "obs": ""
+   },
+   {
+    "cargo": "Operador de Máquina A",
+    "nome": "Raimundo Manoel Nascimento Carvalho",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Pátio",
+    "nome": "Eunicio Alves de Oliveira Neto",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Coleta",
+    "nome": "Everton Oliveira dos Santos",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Pátio",
+    "nome": "Dorgival da Silva",
+    "obs": ""
+   },
+   {
+    "cargo": "Analista Administrativo Junior",
+    "nome": "Natália Conrado",
+    "obs": ""
+   },
+   {
+    "cargo": "Mecânico Sênior",
+    "nome": "Ivanildo Bernardo da Silva",
+    "obs": ""
+   },
+   {
+    "cargo": "Motorista Julieteiro C",
+    "nome": "Jefferson Aristides Leal",
+    "obs": ""
+   },
+   {
+    "cargo": "Líder de Pátio",
+    "nome": "Elisson da Silva Padilha",
+    "obs": ""
+   }
+  ],
+  "status": "Realizada",
+  "treinamento": "Código de Conduta e Políticas"
+ },
+ "t021": {
+  "anexos": [
+   {
+    "em": 1797423387492,
+    "id": "bf893a6c14f6a35f5800c3f7ac44422e",
+    "nome": "Lista de Presença Regras de Ouro 15-10-2026.pdf",
+    "tipo": "application/pdf"
+   }
+  ],
+  "area": "SST",
+  "atualizadoEm": 1797423387493,
+  "carga": 1,
+  "codigo": "TR-2026-021",
+  "conteudo": "Apresentar as 7 Regras de Ouro de Segurança do Grupo AA Alternativa — normas inegociáveis criadas para proteger a vida de todos os colaboradores, terceiros e visitantes em nossas operações.",
+  "criadoEm": 1797346900000,
+  "data": "2026-10-15",
+  "fim": "16:00",
+  "inicio": "15:00",
+  "instrutor": "Karolinne Dias",
+  "local": "Sala de Reunião",
+  "modalidade": "Interna",
+  "parts": [
+   {
+    "cargo": "Motorista A",
+    "nome": "Enis Bezerra da Silva",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Transbordo",
+    "nome": "Jose Alexandre da Silva",
+    "obs": ""
+   },
+   {
+    "cargo": "Operador de Máquina A",
+    "nome": "Raimundo Manoel Nascimento Carvalho",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Pátio",
+    "nome": "Eunicio Alves de Oliveira Neto",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Coleta",
+    "nome": "Everton Oliveira dos Santos",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Pátio",
+    "nome": "Dorgival da Silva",
+    "obs": ""
+   },
+   {
+    "cargo": "Analista Administrativo Junior",
+    "nome": "Natália Conrado",
+    "obs": ""
+   },
+   {
+    "cargo": "Mecânico Sênior",
+    "nome": "Ivanildo Bernardo da Silva",
+    "obs": ""
+   },
+   {
+    "cargo": "Motorista Julieteiro C",
+    "nome": "Jefferson Aristides Leal",
+    "obs": ""
+   },
+   {
+    "cargo": "Líder de Pátio",
+    "nome": "Elisson da Silva Padilha",
+    "obs": ""
+   }
+  ],
+  "status": "Realizada",
+  "treinamento": "7 Regras de Ouro de Segurança"
+ },
+ "t022": {
+  "anexos": [
+   {
+    "em": 1797423359015,
+    "id": "92a168e7b085163282500443793872b8",
+    "nome": "Lista de Presença NR06 15-10-2026.pdf",
+    "tipo": "application/pdf"
+   }
+  ],
+  "area": "SST",
+  "atualizadoEm": 1797423359015,
+  "carga": 1,
+  "codigo": "TR-2026-022",
+  "conteudo": "Estabelecer os requisitos para aprovação, comercialização, fornecimento e utilização de Equipamentos de Proteção Individual – EPI.",
+  "criadoEm": 1797346900000,
+  "data": "2026-10-15",
+  "fim": "16:00",
+  "inicio": "15:00",
+  "instrutor": "Karolinne Dias",
+  "local": "Sala de Reunião",
+  "modalidade": "Interna",
+  "parts": [
+   {
+    "cargo": "Motorista A",
+    "nome": "Enis Bezerra da Silva",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Transbordo",
+    "nome": "Jose Alexandre da Silva",
+    "obs": ""
+   },
+   {
+    "cargo": "Operador de Máquina A",
+    "nome": "Raimundo Manoel Nascimento Carvalho",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Pátio",
+    "nome": "Eunicio Alves de Oliveira Neto",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Coleta",
+    "nome": "Everton Oliveira dos Santos",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Pátio",
+    "nome": "Dorgival da Silva",
+    "obs": ""
+   },
+   {
+    "cargo": "Analista Administrativo Junior",
+    "nome": "Natália Conrado",
+    "obs": ""
+   },
+   {
+    "cargo": "Mecânico Sênior",
+    "nome": "Ivanildo Bernardo da Silva",
+    "obs": ""
+   },
+   {
+    "cargo": "Motorista Julieteiro C",
+    "nome": "Jefferson Aristides Leal",
+    "obs": ""
+   },
+   {
+    "cargo": "Líder de Pátio",
+    "nome": "Elisson da Silva Padilha",
+    "obs": ""
+   }
+  ],
+  "status": "Realizada",
+  "treinamento": "NR-06 — Equipamento de Proteção Individual (EPI)"
+ },
+ "t023": {
+  "anexos": [
+   {
+    "em": 1797423330389,
+    "id": "baaddad51d30d9adeb9a53523ad5e0ed",
+    "nome": "Lista de Presença - Pesquisa ambiente de trabalho 15-10-2026.pdf",
+    "tipo": "application/pdf"
+   }
+  ],
+  "area": "SST",
+  "atualizadoEm": 1797423330389,
+  "carga": 1,
+  "codigo": "TR-2026-023",
+  "conteudo": "Conhecer a percepção dos colaboradores sobre o ambiente de trabalho e identificar oportunidades de melhoria.",
+  "criadoEm": 1797346900000,
+  "data": "2026-10-15",
+  "fim": "16:00",
+  "inicio": "15:00",
+  "instrutor": "Karolinne Dias",
+  "local": "Sala de Reunião",
+  "modalidade": "Interna",
+  "parts": [
+   {
+    "cargo": "Motorista A",
+    "nome": "Enis Bezerra da Silva",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Transbordo",
+    "nome": "Jose Alexandre da Silva",
+    "obs": ""
+   },
+   {
+    "cargo": "Operador de Máquina A",
+    "nome": "Raimundo Manoel Nascimento Carvalho",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Pátio",
+    "nome": "Eunicio Alves de Oliveira Neto",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Coleta",
+    "nome": "Everton Oliveira dos Santos",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Pátio",
+    "nome": "Dorgival da Silva",
+    "obs": ""
+   },
+   {
+    "cargo": "Analista Administrativo Junior",
+    "nome": "Natália Conrado",
+    "obs": ""
+   },
+   {
+    "cargo": "Mecânico Sênior",
+    "nome": "Ivanildo Bernardo da Silva",
+    "obs": ""
+   },
+   {
+    "cargo": "Motorista Julieteiro C",
+    "nome": "Jefferson Aristides Leal",
+    "obs": ""
+   },
+   {
+    "cargo": "Líder de Pátio",
+    "nome": "Elisson da Silva Padilha",
+    "obs": ""
+   }
+  ],
+  "status": "Realizada",
+  "treinamento": "Pesquisa de Ambiente de Trabalho"
+ },
+ "t024": {
+  "anexos": [
+   {
+    "em": 1797423291793,
+    "id": "2d7a98741d8172cda97217a2558ccfe7",
+    "nome": "Lista de Presença Código de Conduta 19-10-2026.pdf",
+    "tipo": "application/pdf"
+   }
+  ],
+  "area": "SST",
+  "atualizadoEm": 1797423291793,
+  "carga": 1,
+  "codigo": "TR-2026-024",
+  "conteudo": "Ética, Integridade e Respeito no Ambiente de Trabalho.",
+  "criadoEm": 1797346900000,
+  "data": "2026-10-19",
+  "fim": "16:00",
+  "inicio": "15:00",
+  "instrutor": "Karolinne Dias",
+  "local": "Sala de Reunião",
+  "modalidade": "Interna",
+  "parts": [
+   {
+    "cargo": "Motorista C",
+    "nome": "João Romanato Junior",
+    "obs": ""
+   },
+   {
+    "cargo": "Motorista A",
+    "nome": "Evandro Francisco da Silva",
+    "obs": ""
+   },
+   {
+    "cargo": "Assistente Operacional Junior",
+    "nome": "Luana Pires Cornelio",
+    "obs": ""
+   },
+   {
+    "cargo": "Analista de Monitoramento",
+    "nome": "Paulo Ricardo Terra Vargas",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Pátio",
+    "nome": "Katia Cilene Victor",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Pátio",
+    "nome": "Clayton da Silva Rodrigues",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Lavador",
+    "nome": "Deivid Henrique Quintiliano de Almeida",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Pátio",
+    "nome": "Marcos Soares da Silva",
+    "obs": ""
+   },
+   {
+    "cargo": "Analista de Logística Sênior",
+    "nome": "Filipe Cruz Rodrigues",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Transbordo",
+    "nome": "Carlindo Pereira",
+    "obs": ""
+   },
+   {
+    "cargo": "Assistente Administrativo",
+    "nome": "Felipe Sousa Chaves",
+    "obs": ""
+   }
+  ],
+  "status": "Realizada",
+  "treinamento": "Código de Conduta e Políticas"
+ },
+ "t025": {
+  "anexos": [
+   {
+    "em": 1797423238291,
+    "id": "cf6af88f9c0791a8a5df15d8b216987d",
+    "nome": "Lista de Presença Regras de Ouro 19-10-2026.pdf",
+    "tipo": "application/pdf"
+   }
+  ],
+  "area": "SST",
+  "atualizadoEm": 1797423238291,
+  "carga": 1,
+  "codigo": "TR-2026-025",
+  "conteudo": "Apresentar as 7 Regras de Ouro de Segurança do Grupo AA Alternativa — normas inegociáveis criadas para proteger a vida de todos os colaboradores, terceiros e visitantes em nossas operações.",
+  "criadoEm": 1797346900000,
+  "data": "2026-10-19",
+  "fim": "16:00",
+  "inicio": "15:00",
+  "instrutor": "Karolinne Dias",
+  "local": "Sala de Reunião",
+  "modalidade": "Interna",
+  "parts": [
+   {
+    "cargo": "Motorista C",
+    "nome": "João Romanato Junior",
+    "obs": ""
+   },
+   {
+    "cargo": "Motorista A",
+    "nome": "Evandro Francisco da Silva",
+    "obs": ""
+   },
+   {
+    "cargo": "Assistente Operacional Junior",
+    "nome": "Luana Pires Cornelio",
+    "obs": ""
+   },
+   {
+    "cargo": "Analista de Monitoramento",
+    "nome": "Paulo Ricardo Terra Vargas",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Pátio",
+    "nome": "Katia Cilene Victor",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Pátio",
+    "nome": "Clayton da Silva Rodrigues",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Lavador",
+    "nome": "Deivid Henrique Quintiliano de Almeida",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Pátio",
+    "nome": "Marcos Soares da Silva",
+    "obs": ""
+   },
+   {
+    "cargo": "Analista de Logística Sênior",
+    "nome": "Filipe Cruz Rodrigues",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Transbordo",
+    "nome": "Carlindo Pereira",
+    "obs": ""
+   },
+   {
+    "cargo": "Assistente Administrativo",
+    "nome": "Felipe Sousa Chaves",
+    "obs": ""
+   }
+  ],
+  "status": "Realizada",
+  "treinamento": "7 Regras de Ouro de Segurança"
+ },
+ "t026": {
+  "anexos": [
+   {
+    "em": 1797423214198,
+    "id": "d59144c8975d1d5e3880e4f888601dc4",
+    "nome": "Lista de Presença NR06 19-10-2026.pdf",
+    "tipo": "application/pdf"
+   }
+  ],
+  "area": "SST",
+  "atualizadoEm": 1797423214198,
+  "carga": 1,
+  "codigo": "TR-2026-026",
+  "conteudo": "Estabelecer os requisitos para aprovação, comercialização, fornecimento e utilização de Equipamentos de Proteção Individual – EPI.",
+  "criadoEm": 1797346900000,
+  "data": "2026-10-19",
+  "fim": "16:00",
+  "inicio": "15:00",
+  "instrutor": "Karolinne Dias",
+  "local": "Sala de Reunião",
+  "modalidade": "Interna",
+  "parts": [
+   {
+    "cargo": "Motorista C",
+    "nome": "João Romanato Junior",
+    "obs": ""
+   },
+   {
+    "cargo": "Motorista A",
+    "nome": "Evandro Francisco da Silva",
+    "obs": ""
+   },
+   {
+    "cargo": "Assistente Operacional Junior",
+    "nome": "Luana Pires Cornelio",
+    "obs": ""
+   },
+   {
+    "cargo": "Analista de Monitoramento",
+    "nome": "Paulo Ricardo Terra Vargas",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Pátio",
+    "nome": "Katia Cilene Victor",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Pátio",
+    "nome": "Clayton da Silva Rodrigues",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Lavador",
+    "nome": "Deivid Henrique Quintiliano de Almeida",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Pátio",
+    "nome": "Marcos Soares da Silva",
+    "obs": ""
+   },
+   {
+    "cargo": "Analista de Logística Sênior",
+    "nome": "Filipe Cruz Rodrigues",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Transbordo",
+    "nome": "Carlindo Pereira",
+    "obs": ""
+   },
+   {
+    "cargo": "Assistente Administrativo",
+    "nome": "Felipe Sousa Chaves",
+    "obs": ""
+   }
+  ],
+  "status": "Realizada",
+  "treinamento": "NR-06 — Equipamento de Proteção Individual (EPI)"
+ },
+ "t027": {
+  "anexos": [
+   {
+    "em": 1797423180092,
+    "id": "97e21e711ba5eefa1660d438c3b0c6e9",
+    "nome": "Lista de Presença - Pesquisa ambiente de Trabalho 19-10-2026.pdf",
+    "tipo": "application/pdf"
+   }
+  ],
+  "area": "SST",
+  "atualizadoEm": 1797423180092,
+  "carga": 1,
+  "codigo": "TR-2026-027",
+  "conteudo": "Conhecer a percepção dos colaboradores sobre o ambiente de trabalho e identificar oportunidades de melhoria.",
+  "criadoEm": 1797346900000,
+  "data": "2026-10-19",
+  "fim": "16:00",
+  "inicio": "15:00",
+  "instrutor": "Karolinne Dias",
+  "local": "Sala de Reunião",
+  "modalidade": "Interna",
+  "parts": [
+   {
+    "cargo": "Motorista C",
+    "nome": "João Romanato Junior",
+    "obs": ""
+   },
+   {
+    "cargo": "Motorista A",
+    "nome": "Evandro Francisco da Silva",
+    "obs": ""
+   },
+   {
+    "cargo": "Assistente Operacional Junior",
+    "nome": "Luana Pires Cornelio",
+    "obs": ""
+   },
+   {
+    "cargo": "Analista de Monitoramento",
+    "nome": "Paulo Ricardo Terra Vargas",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Pátio",
+    "nome": "Katia Cilene Victor",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Pátio",
+    "nome": "Clayton da Silva Rodrigues",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Lavador",
+    "nome": "Deivid Henrique Quintiliano de Almeida",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Pátio",
+    "nome": "Marcos Soares da Silva",
+    "obs": ""
+   },
+   {
+    "cargo": "Analista de Logística Sênior",
+    "nome": "Filipe Cruz Rodrigues",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Transbordo",
+    "nome": "Carlindo Pereira",
+    "obs": ""
+   },
+   {
+    "cargo": "Assistente Administrativo",
+    "nome": "Felipe Sousa Chaves",
+    "obs": ""
+   }
+  ],
+  "status": "Realizada",
+  "treinamento": "Pesquisa de Ambiente de Trabalho"
+ },
+ "t028": {
+  "anexos": [
+   {
+    "em": 1797422948962,
+    "id": "40b1d148e92680f9c4b530b517f1195d",
+    "nome": "Lista de Presença Código de Conduta 23-10-2026.pdf",
+    "tipo": "application/pdf"
+   }
+  ],
+  "area": "SST",
+  "atualizadoEm": 1797423065561,
+  "carga": 1,
+  "codigo": "TR-2026-028",
+  "conteudo": "Ética, Integridade e Respeito no Ambiente de Trabalho.",
+  "criadoEm": 1797346900000,
+  "data": "2026-10-23",
+  "fim": "07:50",
+  "inicio": "06:50",
+  "instrutor": "Karolinne Dias",
+  "local": "Sala de Reunião",
+  "modalidade": "Interna",
+  "parts": [
+   {
+    "cargo": "Motorista Julieteiro A",
+    "nome": "Cleber Pereira da Silva",
+    "obs": ""
+   },
+   {
+    "cargo": "Motorista C",
+    "nome": "Abner Ferreira Batista",
+    "obs": ""
+   },
+   {
+    "cargo": "Motorista A",
+    "nome": "Sandro Enedino Avelino",
+    "obs": ""
+   },
+   {
+    "cargo": "Motorista C",
+    "nome": "Leonardo Henrique de Souza dos Santos",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Coleta",
+    "nome": "Josh Saron Alves Silva",
+    "obs": ""
+   },
+   {
+    "cargo": "Motorista C",
+    "nome": "Jederson Aparecido dos Santos",
+    "obs": ""
+   },
+   {
+    "cargo": "Motorista B",
+    "nome": "Jonas Eudes Rufino de Sousa",
+    "obs": ""
+   },
+   {
+    "cargo": "Motorista A",
+    "nome": "Wellington Ferreira da Silva",
+    "obs": ""
+   },
+   {
+    "cargo": "Operador de Máquina A",
+    "nome": "Claudinei Alexandre da Silva",
+    "obs": ""
+   },
+   {
+    "cargo": "Motorista C",
+    "nome": "Pedro Alves Pereira",
+    "obs": ""
+   }
+  ],
+  "status": "Realizada",
+  "treinamento": "Código de Conduta e Políticas"
+ },
+ "t029": {
+  "anexos": [
+   {
+    "em": 1797422917516,
+    "id": "7c323349268d2ffc10b7212a3d5d2b74",
+    "nome": "Lista de Presença Regras de Ouro 23-10-2026.pdf",
+    "tipo": "application/pdf"
+   }
+  ],
+  "area": "SST",
+  "atualizadoEm": 1797423145486,
+  "carga": 1,
+  "codigo": "TR-2026-029",
+  "conteudo": "Apresentar as 7 Regras de Ouro de Segurança do Grupo AA Alternativa — normas inegociáveis criadas para proteger a vida de todos os colaboradores, terceiros e visitantes em nossas operações.",
+  "criadoEm": 1797346900000,
+  "data": "2026-10-23",
+  "fim": "07:50",
+  "inicio": "06:50",
+  "instrutor": "Karolinne Dias",
+  "local": "Sala de Reunião",
+  "modalidade": "Interna",
+  "parts": [
+   {
+    "cargo": "Motorista Julieteiro A",
+    "nome": "Cleber Pereira da Silva",
+    "obs": ""
+   },
+   {
+    "cargo": "Motorista C",
+    "nome": "Abner Ferreira Batista",
+    "obs": ""
+   },
+   {
+    "cargo": "Motorista A",
+    "nome": "Sandro Enedino Avelino",
+    "obs": ""
+   },
+   {
+    "cargo": "Motorista C",
+    "nome": "Leonardo Henrique de Souza dos Santos",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Coleta",
+    "nome": "Josh Saron Alves Silva",
+    "obs": ""
+   },
+   {
+    "cargo": "Motorista C",
+    "nome": "Jederson Aparecido dos Santos",
+    "obs": ""
+   },
+   {
+    "cargo": "Motorista B",
+    "nome": "Jonas Eudes Rufino de Sousa",
+    "obs": ""
+   },
+   {
+    "cargo": "Motorista A",
+    "nome": "Wellington Ferreira da Silva",
+    "obs": ""
+   },
+   {
+    "cargo": "Operador de Máquina A",
+    "nome": "Claudinei Alexandre da Silva",
+    "obs": ""
+   },
+   {
+    "cargo": "Motorista C",
+    "nome": "Pedro Alves Pereira",
+    "obs": ""
+   }
+  ],
+  "status": "Realizada",
+  "treinamento": "7 Regras de Ouro de Segurança"
+ },
+ "t030": {
+  "anexos": [
+   {
+    "em": 1797422890256,
+    "id": "7d8aca7c5cd760876fb8d10b2fc1d24e",
+    "nome": "Lista de Presença NR06 23-10-2026.pdf",
+    "tipo": "application/pdf"
+   }
+  ],
+  "area": "SST",
+  "atualizadoEm": 1797423110666,
+  "carga": 1,
+  "codigo": "TR-2026-030",
+  "conteudo": "Estabelecer os requisitos para aprovação, comercialização, fornecimento e utilização de Equipamentos de Proteção Individual – EPI.",
+  "criadoEm": 1797346900000,
+  "data": "2026-10-23",
+  "fim": "07:50",
+  "inicio": "06:50",
+  "instrutor": "Karolinne Dias",
+  "local": "Sala de Reunião",
+  "modalidade": "Interna",
+  "parts": [
+   {
+    "cargo": "Motorista Julieteiro A",
+    "nome": "Cleber Pereira da Silva",
+    "obs": ""
+   },
+   {
+    "cargo": "Motorista C",
+    "nome": "Abner Ferreira Batista",
+    "obs": ""
+   },
+   {
+    "cargo": "Motorista A",
+    "nome": "Sandro Enedino Avelino",
+    "obs": ""
+   },
+   {
+    "cargo": "Motorista C",
+    "nome": "Leonardo Henrique de Souza dos Santos",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Coleta",
+    "nome": "Josh Saron Alves Silva",
+    "obs": ""
+   },
+   {
+    "cargo": "Motorista C",
+    "nome": "Jederson Aparecido dos Santos",
+    "obs": ""
+   },
+   {
+    "cargo": "Motorista B",
+    "nome": "Jonas Eudes Rufino de Sousa",
+    "obs": ""
+   },
+   {
+    "cargo": "Motorista A",
+    "nome": "Wellington Ferreira da Silva",
+    "obs": ""
+   },
+   {
+    "cargo": "Operador de Máquina A",
+    "nome": "Claudinei Alexandre da Silva",
+    "obs": ""
+   },
+   {
+    "cargo": "Motorista C",
+    "nome": "Pedro Alves Pereira",
+    "obs": ""
+   }
+  ],
+  "status": "Realizada",
+  "treinamento": "NR-06 — Equipamento de Proteção Individual (EPI)"
+ },
+ "t031": {
+  "anexos": [
+   {
+    "em": 1797422835519,
+    "id": "d1846ad5b0ef5a6b97fa540448e4db92",
+    "nome": "Lista de Presença - Pesquisa ambiente de trabalho 23-10-2026.pdf",
+    "tipo": "application/pdf"
+   }
+  ],
+  "area": "SST",
+  "atualizadoEm": 1797423091834,
+  "carga": 1,
+  "codigo": "TR-2026-031",
+  "conteudo": "Conhecer a percepção dos colaboradores sobre o ambiente de trabalho e identificar oportunidades de melhoria.",
+  "criadoEm": 1797346900000,
+  "data": "2026-10-23",
+  "fim": "07:50",
+  "inicio": "06:50",
+  "instrutor": "Karolinne Dias",
+  "local": "Sala de Reunião",
+  "modalidade": "Interna",
+  "parts": [
+   {
+    "cargo": "Motorista Julieteiro A",
+    "nome": "Cleber Pereira da Silva",
+    "obs": ""
+   },
+   {
+    "cargo": "Motorista C",
+    "nome": "Abner Ferreira Batista",
+    "obs": ""
+   },
+   {
+    "cargo": "Motorista A",
+    "nome": "Sandro Enedino Avelino",
+    "obs": ""
+   },
+   {
+    "cargo": "Motorista C",
+    "nome": "Leonardo Henrique de Souza dos Santos",
+    "obs": ""
+   },
+   {
+    "cargo": "Auxiliar de Coleta",
+    "nome": "Josh Saron Alves Silva",
+    "obs": ""
+   },
+   {
+    "cargo": "Motorista C",
+    "nome": "Jederson Aparecido dos Santos",
+    "obs": ""
+   },
+   {
+    "cargo": "Motorista B",
+    "nome": "Jonas Eudes Rufino de Sousa",
+    "obs": ""
+   },
+   {
+    "cargo": "Motorista A",
+    "nome": "Wellington Ferreira da Silva",
+    "obs": ""
+   },
+   {
+    "cargo": "Operador de Máquina A",
+    "nome": "Claudinei Alexandre da Silva",
+    "obs": ""
+   },
+   {
+    "cargo": "Motorista C",
+    "nome": "Pedro Alves Pereira",
+    "obs": ""
+   }
+  ],
+  "status": "Realizada",
+  "treinamento": "Pesquisa de Ambiente de Trabalho"
+ },
+ "t032": {
+  "anexos": [
+   {
+    "em": 1797365214061,
+    "id": "9805289653ec941aee37f2fe529fe08a",
+    "nome": "Lista de Prsença - Pesquisa ambiente de trabalho 04-11-2026.pdf",
+    "tipo": "application/pdf"
+   }
+  ],
+  "area": "SST",
+  "atualizadoEm": 1797424441091,
+  "carga": 1,
+  "codigo": "TR-2026-032",
+  "conteudo": "Conhecer a percepção dos colaboradores sobre o ambiente de trabalho e identificar oportunidades de melhoria.",
+  "criadoEm": 1797346900000,
+  "data": "2026-11-04",
+  "fim": "11:00",
+  "inicio": "10:00",
+  "instrutor": "Karolinne Dias",
+  "local": "Sala de Reunião",
+  "modalidade": "Interna",
+  "parts": [
+   {
+    "cargo": "Ajudante de Pátio",
+    "nome": "Débora Domingues da Silva Fogaça",
+    "obs": ""
+   },
+   {
+    "cargo": "Ajudante de Pátio",
+    "nome": "Ryan Henrique da Silva",
+    "obs": ""
+   },
+   {
+    "cargo": "Ajudante de Pátio",
+    "nome": "Josenilton Santos dos Reis",
+    "obs": ""
+   },
+   {
+    "cargo": "Ajudante de Pátio",
+    "nome": "Cristiane Santos dos Reis",
+    "obs": ""
+   },
+   {
+    "cargo": "Operadora de Coleta de Resíduos",
+    "nome": "Joana Darc da Silva Pereira",
+    "obs": ""
+   },
+   {
+    "cargo": "Ajudante de Pátio",
+    "nome": "Valdira Santos Reis da Silva",
+    "obs": ""
+   },
+   {
+    "cargo": "Operador de Empilhadeira",
+    "nome": "Michael Basílio de Oliveira",
+    "obs": ""
+   },
+   {
+    "cargo": "Assistente Administrativo Pleno",
+    "nome": "Magda Neves da Silva Sanches",
+    "obs": ""
+   },
+   {
+    "cargo": "Ajudante de Pátio",
+    "nome": "Ana Paula dos Santos Fernandes",
+    "obs": ""
+   },
+   {
+    "cargo": "Operadora de Máquina",
+    "nome": "Cristiana de Souza Neves do Nascimento",
+    "obs": ""
+   }
+  ],
+  "status": "Realizada",
+  "treinamento": "Pesquisa de Ambiente de Trabalho"
+ },
+ "t033": {
+  "anexos": [
+   {
+    "em": 1797365034091,
+    "id": "9be241427ad25ed1c3c07b5d7ff1323f",
+    "nome": "Lista de Presença Código de Conduta 04-11-2026.pdf",
+    "tipo": "application/pdf"
+   }
+  ],
+  "area": "SST",
+  "atualizadoEm": 1797365034091,
+  "carga": 1,
+  "codigo": "TR-2026-033",
+  "conteudo": "Ética, Integridade e Respeito no Ambiente de Trabalho.",
+  "criadoEm": 1797346900000,
+  "data": "2026-11-04",
+  "fim": "12:00",
+  "inicio": "11:00",
+  "instrutor": "Karolinne Dias",
+  "local": "Sala de Reunião",
+  "modalidade": "Interna",
+  "parts": [
+   {
+    "cargo": "Ajudante de Pátio",
+    "nome": "Débora Domingues da Silva Fogaça",
+    "obs": ""
+   },
+   {
+    "cargo": "Ajudante de Pátio",
+    "nome": "Ryan Henrique da Silva",
+    "obs": ""
+   },
+   {
+    "cargo": "Ajudante de Pátio",
+    "nome": "Josenilton Santos dos Reis",
+    "obs": ""
+   },
+   {
+    "cargo": "Ajudante de Pátio",
+    "nome": "Cristiane Santos dos Reis",
+    "obs": ""
+   },
+   {
+    "cargo": "Operadora de Coleta de Resíduos",
+    "nome": "Joana Darc da Silva Pereira",
+    "obs": ""
+   },
+   {
+    "cargo": "Ajudante de Pátio",
+    "nome": "Valdira Santos Reis da Silva",
+    "obs": ""
+   },
+   {
+    "cargo": "Operador de Empilhadeira",
+    "nome": "Michael Basílio de Oliveira",
+    "obs": ""
+   },
+   {
+    "cargo": "Assistente Administrativo Pleno",
+    "nome": "Magda Neves da Silva Sanches",
+    "obs": ""
+   },
+   {
+    "cargo": "Ajudante de Pátio",
+    "nome": "Ana Paula dos Santos Fernandes",
+    "obs": ""
+   },
+   {
+    "cargo": "Operadora de Máquina (Prensa)",
+    "nome": "Cristiana de Souza Neves do Nascimento",
+    "obs": ""
+   }
+  ],
+  "status": "Realizada",
+  "treinamento": "Código de Conduta e Políticas"
+ },
+ "t034": {
+  "anexos": [
+   {
+    "em": 1797364966682,
+    "id": "3ba7618c0af780c8437c485e0a66a820",
+    "nome": "Lista de Presença Regras de Ouro  04-11-2026.pdf",
+    "tipo": "application/pdf"
+   }
+  ],
+  "area": "SST",
+  "atualizadoEm": 1797364966682,
+  "carga": 1,
+  "codigo": "TR-2026-034",
+  "conteudo": "Apresentar as 7 Regras de Ouro de Segurança do Grupo AA Alternativa — normas inegociáveis criadas para proteger a vida de todos os colaboradores, terceiros e visitantes em nossas operações.",
+  "criadoEm": 1797346900000,
+  "data": "2026-11-04",
+  "fim": "13:00",
+  "inicio": "12:00",
+  "instrutor": "Karolinne Dias",
+  "local": "Sala de Reunião",
+  "modalidade": "Interna",
+  "parts": [
+   {
+    "cargo": "Ajudante de Pátio",
+    "nome": "Débora Domingues da Silva Fogaça",
+    "obs": ""
+   },
+   {
+    "cargo": "Ajudante de Pátio",
+    "nome": "Ryan Henrique da Silva",
+    "obs": ""
+   },
+   {
+    "cargo": "Ajudante de Pátio",
+    "nome": "Josenilton Santos dos Reis",
+    "obs": ""
+   },
+   {
+    "cargo": "Ajudante de Pátio",
+    "nome": "Cristiane Santos dos Reis",
+    "obs": ""
+   },
+   {
+    "cargo": "Operadora de Coleta de Resíduos",
+    "nome": "Joana Darc da Silva Pereira",
+    "obs": ""
+   },
+   {
+    "cargo": "Ajudante de Pátio",
+    "nome": "Valdira Santos Reis da Silva",
+    "obs": ""
+   },
+   {
+    "cargo": "Operador de Empilhadeira",
+    "nome": "Michael Basílio de Oliveira",
+    "obs": ""
+   },
+   {
+    "cargo": "Assistente Administrativo Pleno",
+    "nome": "Magda Neves da Silva Sanches",
+    "obs": ""
+   },
+   {
+    "cargo": "Ajudante de Pátio",
+    "nome": "Ana Paula dos Santos Fernandes",
+    "obs": ""
+   },
+   {
+    "cargo": "Operadora de Máquina (Prensa)",
+    "nome": "Cristiana de Souza Neves do Nascimento",
+    "obs": ""
+   }
+  ],
+  "status": "Realizada",
+  "treinamento": "7 Regras de Ouro de Segurança"
+ },
+ "t035": {
+  "anexos": [
+   {
+    "em": 1797364937054,
+    "id": "b35fa6185c84db5218dbe8c430d6b2a9",
+    "nome": "Lista de Presença Regas de Ouro 17-11-2026.pdf",
+    "tipo": "application/pdf"
+   }
+  ],
+  "area": "SST",
+  "atualizadoEm": 1797364937054,
+  "carga": 1,
+  "codigo": "TR-2026-035",
+  "conteudo": "Apresentar as 7 Regras de Ouro de Segurança do Grupo AA Alternativa — normas inegociáveis criadas para proteger a vida de todos os colaboradores, terceiros e visitantes em nossas operações.",
+  "criadoEm": 1797346900000,
+  "data": "2026-11-17",
+  "fim": "10:00",
+  "inicio": "09:00",
+  "instrutor": "Karolinne Dias",
+  "local": "Sala de Reunião",
+  "modalidade": "Interna",
+  "parts": [
+   {
+    "cargo": "Analista Operacional",
+    "nome": "Bruno Alves da Silva",
+    "obs": ""
+   }
+  ],
+  "status": "Realizada",
+  "treinamento": "7 Regras de Ouro de Segurança"
+ },
+ "t036": {
+  "anexos": [
+   {
+    "em": 1797425028218,
+    "id": "08955dfc430c85182a22b9676297baeb",
+    "nome": "Certificado - Joana Darc.pdf",
+    "tipo": "application/pdf"
+   }
+  ],
+  "area": "SST",
+  "atualizadoEm": 1797425028218,
+  "carga": 8,
+  "codigo": "TR-2025-001",
+  "conteudo": "Segurança na operação de máquinas e equipamentos, teórico e prático, conforme a NR-12.",
+  "criadoEm": 1797347500000,
+  "data": "2025-10-01",
+  "fim": "",
+  "fonte": "Certificados individuais · Certificado de 2025, emitido por outro instrutor",
+  "inicio": "",
+  "instrutor": "Reinaldo de Lima Silva",
+  "local": "Sorocaba",
+  "modalidade": "Interna",
+  "parts": [
+   {
+    "cargo": "Operadora de Coleta de Resíduos",
+    "nome": "Joana Darc da Silva Pereira",
+    "obs": ""
+   }
+  ],
+  "status": "Realizada",
+  "treinamento": "NR-12 — Segurança na Operação de Máquinas e Equipamentos"
+ },
+ "t037": {
+  "anexos": [
+   {
+    "em": 1797425399568,
+    "id": "bf9caf87fdc6ab4c39871352c64783b9",
+    "nome": "Certificado_Michael_NR06.pdf",
+    "tipo": "application/pdf"
+   },
+   {
+    "em": 1797425400192,
+    "id": "455c9d6caff683e8e6466061e412e4eb",
+    "nome": "Certificado_Magda_NR06.pdf",
+    "tipo": "application/pdf"
+   },
+   {
+    "em": 1797425401000,
+    "id": "3e03230b5b0fda76dd8bb984636b4ab1",
+    "nome": "Certificado_Josenilton_NR06.pdf",
+    "tipo": "application/pdf"
+   },
+   {
+    "em": 1797425401695,
+    "id": "e83805672b54c64d8cd7c6064ff1c80c",
+    "nome": "Certificado_Joana Darc_NR06.pdf",
+    "tipo": "application/pdf"
+   },
+   {
+    "em": 1797425402387,
+    "id": "86bd1349ddff5fc5476f79904edc676d",
+    "nome": "Certificado_Cristiana_NR06.pdf",
+    "tipo": "application/pdf"
+   },
+   {
+    "em": 1797425402940,
+    "id": "2cd39c20220cce4d21f0c19ed8ac897d",
+    "nome": "Certificado_Ana Paula_NR06.pdf",
+    "tipo": "application/pdf"
+   }
+  ],
+  "area": "SST",
+  "atualizadoEm": 1797425417300,
+  "carga": 1,
+  "codigo": "TR-2026-036",
+  "conteudo": "Estabelecer os requisitos para aprovação, comercialização, fornecimento e utilização de Equipamentos de Proteção Individual – EPI.",
+  "criadoEm": 1797347500000,
+  "data": "2026-07-27",
+  "fim": "",
+  "fonte": "Certificados individuais",
+  "inicio": "",
+  "instrutor": "Karolinne Dias",
+  "local": "Sorocaba",
+  "modalidade": "Interna",
+  "parts": [
+   {
+    "cargo": "Ajudante de Pátio",
+    "nome": "Ana Paula dos Santos Fernandes",
+    "obs": ""
+   },
+   {
+    "cargo": "Operadora de Máquina",
+    "nome": "Cristiana de Souza Neves do Nascimento",
+    "obs": ""
+   },
+   {
+    "cargo": "Operadora de Coleta de Resíduos",
+    "nome": "Joana Darc da Silva Pereira",
+    "obs": ""
+   },
+   {
+    "cargo": "Ajudante de Pátio",
+    "nome": "Josenilton Santos dos Reis",
+    "obs": ""
+   },
+   {
+    "cargo": "Assistente Administrativo Pleno",
+    "nome": "Magda Neves da Silva Sanches",
+    "obs": ""
+   },
+   {
+    "cargo": "Operador de Empilhadeira",
+    "nome": "Michael Basílio de Oliveira",
+    "obs": ""
+   }
+  ],
+  "status": "Realizada",
+  "treinamento": "NR-06 — Equipamento de Proteção Individual (EPI)"
+ },
+ "t038": {
+  "anexos": [
+   {
+    "em": 1797425353358,
+    "id": "783923dd7a61f5d4f5e2913db9b22124",
+    "nome": "Certificado_Diogo_NR06.pdf",
+    "tipo": "application/pdf"
+   }
+  ],
+  "area": "SST",
+  "atualizadoEm": 1797425353358,
+  "carga": 1,
+  "codigo": "TR-2026-037",
+  "conteudo": "Estabelecer os requisitos para aprovação, comercialização, fornecimento e utilização de Equipamentos de Proteção Individual – EPI.",
+  "criadoEm": 1797347500000,
+  "data": "2026-07-28",
+  "fim": "",
+  "fonte": "Certificados individuais",
+  "inicio": "",
+  "instrutor": "Karolinne Dias",
+  "local": "Sorocaba",
+  "modalidade": "Interna",
+  "parts": [
+   {
+    "cargo": "Ajudante de Pátio",
+    "nome": "Diogo Lenon Silva Feliz",
+    "obs": ""
+   }
+  ],
+  "status": "Realizada",
+  "treinamento": "NR-06 — Equipamento de Proteção Individual (EPI)"
+ },
+ "t039": {
+  "anexos": [
+   {
+    "em": 1797425004937,
+    "id": "038392c2fcd5754e03b7e302d47a010a",
+    "nome": "Certificado_Diogo_NR12.pdf",
+    "tipo": "application/pdf"
+   },
+   {
+    "em": 1797425005553,
+    "id": "f0c6d23ca3c93f1a76ffe319ac2b7f41",
+    "nome": "Certificado_Cristiana_NR12.pdf",
+    "tipo": "application/pdf"
+   }
+  ],
+  "area": "SST",
+  "atualizadoEm": 1797425005553,
+  "carga": 8,
+  "codigo": "TR-2026-038",
+  "conteudo": "Segurança na operação de máquinas e equipamentos, teórico e prático, conforme a NR-12.",
+  "criadoEm": 1797347500000,
+  "data": "2026-07-28",
+  "fim": "",
+  "fonte": "Certificados individuais",
+  "inicio": "",
+  "instrutor": "Karolinne Dias",
+  "local": "Sorocaba",
+  "modalidade": "Interna",
+  "parts": [
+   {
+    "cargo": "Operadora de Máquina",
+    "nome": "Cristiana de Souza Neves do Nascimento",
+    "obs": ""
+   },
+   {
+    "cargo": "Ajudante de Pátio",
+    "nome": "Diogo Lenon Silva Feliz",
+    "obs": ""
+   }
+  ],
+  "status": "Realizada",
+  "treinamento": "NR-12 — Segurança na Operação de Máquinas e Equipamentos"
+ },
+ "t040": {
+  "anexos": [
+   {
+    "em": 1797424973146,
+    "id": "c5b6c670c90a3b52fb4622388b1fbc04",
+    "nome": "Certificado_Josenilton_NR11.pdf",
+    "tipo": "application/pdf"
+   },
+   {
+    "em": 1797424973778,
+    "id": "2b73fc4919d9aa7204d92dbf8a0507ff",
+    "nome": "Certificado_Joana Darc_NR11.pdf",
+    "tipo": "application/pdf"
+   }
+  ],
+  "area": "SST",
+  "atualizadoEm": 1797424973778,
+  "carga": 8,
+  "codigo": "TR-2026-039",
+  "conteudo": "Operação segura de empilhadeira e rebocador, teórico e prático, conforme a NR-11.",
+  "criadoEm": 1797347500000,
+  "data": "2026-08-04",
+  "fim": "",
+  "fonte": "Certificados individuais",
+  "inicio": "",
+  "instrutor": "Karolinne Dias",
+  "local": "Sorocaba",
+  "modalidade": "Interna",
+  "parts": [
+   {
+    "cargo": "Operadora de Coleta de Resíduos",
+    "nome": "Joana Darc da Silva Pereira",
+    "obs": ""
+   },
+   {
+    "cargo": "Ajudante de Pátio",
+    "nome": "Josenilton Santos dos Reis",
+    "obs": ""
+   }
+  ],
+  "status": "Realizada",
+  "treinamento": "NR-11 — Operação Segura de Empilhadeira e Rebocador"
+ },
+ "t041": {
+  "anexos": [
+   {
+    "em": 1797425304387,
+    "id": "595d35946b8d210fab68a30a528cea33",
+    "nome": "Certificado_Luiz Felipe_NR06.pdf",
+    "tipo": "application/pdf"
+   },
+   {
+    "em": 1797425305614,
+    "id": "55128babc9ef1eb3b19bb75c4e817218",
+    "nome": "Valdira_Certificado NR06.pdf",
+    "tipo": "application/pdf"
+   }
+  ],
+  "area": "SST",
+  "atualizadoEm": 1797425305614,
+  "carga": 1,
+  "codigo": "TR-2026-040",
+  "conteudo": "Estabelecer os requisitos para aprovação, comercialização, fornecimento e utilização de Equipamentos de Proteção Individual – EPI.",
+  "criadoEm": 1797347500000,
+  "data": "2026-09-02",
+  "fim": "",
+  "fonte": "Certificados individuais",
+  "inicio": "",
+  "instrutor": "Karolinne Dias",
+  "local": "Sorocaba",
+  "modalidade": "Interna",
+  "parts": [
+   {
+    "cargo": "Ajudante de Pátio",
+    "nome": "Luiz Felipe Oliveira Linares",
+    "obs": ""
+   },
+   {
+    "cargo": "Ajudante de Pátio",
+    "nome": "Valdira Santos Reis da Silva",
+    "obs": ""
+   }
+  ],
+  "status": "Realizada",
+  "treinamento": "NR-06 — Equipamento de Proteção Individual (EPI)"
+ },
+ "t042": {
+  "anexos": [
+   {
+    "em": 1797425273643,
+    "id": "b7ee4498776695719ffa4813d9f71b2e",
+    "nome": "Jovenilton_Certificado NR06.pdf",
+    "tipo": "application/pdf"
+   },
+   {
+    "em": 1797425274718,
+    "id": "fe0abf68e39faaaa1bbd259b288775c3",
+    "nome": "Débora_Certificado NR06.pdf",
+    "tipo": "application/pdf"
+   },
+   {
+    "em": 1797425275467,
+    "id": "311fd7c58486fca7b7ea89c0b51921e1",
+    "nome": "Bruno Luiz_Certificado NR06.pdf",
+    "tipo": "application/pdf"
+   }
+  ],
+  "area": "SST",
+  "atualizadoEm": 1797425275467,
+  "carga": 1,
+  "codigo": "TR-2026-041",
+  "conteudo": "Estabelecer os requisitos para aprovação, comercialização, fornecimento e utilização de Equipamentos de Proteção Individual – EPI.",
+  "criadoEm": 1797347500000,
+  "data": "2026-09-22",
+  "fim": "",
+  "fonte": "Certificados individuais",
+  "inicio": "",
+  "instrutor": "Karolinne Dias",
+  "local": "Sorocaba",
+  "modalidade": "Interna",
+  "parts": [
+   {
+    "cargo": "Ajudante de Pátio",
+    "nome": "Bruno Luiz Batista da Silva",
+    "obs": ""
+   },
+   {
+    "cargo": "Ajudante de Pátio",
+    "nome": "Débora Domingues da Silva Fogaça",
+    "obs": ""
+   },
+   {
+    "cargo": "Ajudante de Pátio",
+    "nome": "Jovenilton Santos dos Reis",
+    "obs": ""
+   }
+  ],
+  "status": "Realizada",
+  "treinamento": "NR-06 — Equipamento de Proteção Individual (EPI)"
+ },
+ "t043": {
+  "anexos": [
+   {
+    "em": 1797424948110,
+    "id": "21a38e915c37812f95b23504f6b34597",
+    "nome": "Diogo_Certificado Empilhadeira .pdf",
+    "tipo": "application/pdf"
+   },
+   {
+    "em": 1797424949159,
+    "id": "4eb3401eb2deeb4a90b291792643d31a",
+    "nome": "Ícaro_Certificado Empilhadeira.pdf",
+    "tipo": "application/pdf"
+   }
+  ],
+  "area": "SST",
+  "atualizadoEm": 1797424949159,
+  "carga": 8,
+  "codigo": "TR-2026-042",
+  "conteudo": "Operação segura de empilhadeira e rebocador, teórico e prático, conforme a NR-11.",
+  "criadoEm": 1797347500000,
+  "data": "2026-09-24",
+  "fim": "",
+  "fonte": "Certificados individuais",
+  "inicio": "",
+  "instrutor": "Karolinne Dias",
+  "local": "Sorocaba",
+  "modalidade": "Interna",
+  "parts": [
+   {
+    "cargo": "Ajudante de Pátio",
+    "nome": "Diogo Lenon Silva Feliz",
+    "obs": ""
+   },
+   {
+    "cargo": "Ajudante de Pátio",
+    "nome": "Icaro Henrique Gregório",
+    "obs": ""
+   }
+  ],
+  "status": "Realizada",
+  "treinamento": "NR-11 — Operação Segura de Empilhadeira e Rebocador"
+ },
+ "t044": {
+  "anexos": [
+   {
+    "em": 1797425150141,
+    "id": "14de7ae83d105a69790faaf356accf6d",
+    "nome": "Robson_Certificado NR06.pdf",
+    "tipo": "application/pdf"
+   },
+   {
+    "em": 1797425223736,
+    "id": "228ca157621ab935f4502ae670940d11",
+    "nome": "Certificado_Cristiane Santos NR06.pdf",
+    "tipo": "application/pdf"
+   }
+  ],
+  "area": "SST",
+  "atualizadoEm": 1797425223736,
+  "carga": 1,
+  "codigo": "TR-2026-043",
+  "conteudo": "Estabelecer os requisitos para aprovação, comercialização, fornecimento e utilização de Equipamentos de Proteção Individual – EPI.",
+  "criadoEm": 1797347500000,
+  "data": "2026-09-29",
+  "fim": "",
+  "fonte": "Certificados individuais",
+  "inicio": "",
+  "instrutor": "Karolinne Dias",
+  "local": "Sorocaba",
+  "modalidade": "Interna",
+  "parts": [
+   {
+    "cargo": "Ajudante de Pátio",
+    "nome": "Cristiane Santos dos Reis",
+    "obs": ""
+   },
+   {
+    "cargo": "Ajudante de Pátio",
+    "nome": "Robson Alves Gomes Quirino",
+    "obs": ""
+   }
+  ],
+  "status": "Realizada",
+  "treinamento": "NR-06 — Equipamento de Proteção Individual (EPI)"
+ },
+ "t045": {
+  "anexos": [
+   {
+    "em": 1797365675995,
+    "id": "50c9cc8075eb856c89bbcb8565a1b9ed",
+    "nome": "2 Lista de Presença_CIPA.pdf",
+    "tipo": "application/pdf"
+   },
+   {
+    "em": 1797365677070,
+    "id": "a48814a9ede5688066bbe6c959df14a5",
+    "nome": "Certificado_Magda_CIPA.pdf",
+    "tipo": "application/pdf"
+   },
+   {
+    "em": 1797365677831,
+    "id": "dfb4ee568f9673adea90e11f5d303d6a",
+    "nome": "Lista de Presença_CIPA.pdf",
+    "tipo": "application/pdf"
+   }
+  ],
+  "area": "SST",
+  "atualizadoEm": 1797365677832,
+  "carga": 16,
+  "codigo": "TR-2026-044",
+  "conteudo": "1. Estudo do ambiente, das condições de trabalho e dos riscos originados do processo produtivo; 2. Noções sobre acidentes e doenças relacionadas ao trabalho; 3. Metodologia de investigação e análise de acidentes; 4. Princípios gerais de higiene do trabalho; 5. Legislações trabalhista e previdenciária relativas à SST; 6. Inclusão de pessoas com deficiência e reabilitados; 7. Organização da CIPA e atribuições do designado; 8. Prevenção e combate ao assédio sexual e a outras formas de violência no trabalho.",
+  "criadoEm": 1797347500000,
+  "data": "2026-10-21",
+  "fim": "17:00",
+  "fonte": "Lista de presença · Realizado em 21 e 22/10/2026 (8 h por dia)",
+  "inicio": "08:00",
+  "instrutor": "Karolinne Dias",
+  "local": "Sala de Reunião - JCB",
+  "modalidade": "Interna",
+  "parts": [
+   {
+    "cargo": "Assistente Administrativo Pleno",
+    "nome": "Magda Neves da Silva Sanches",
+    "obs": ""
+   }
+  ],
+  "status": "Realizada",
+  "treinamento": "NR-05 — Designado da CIPA"
+ },
+ "t046": {
+  "anexos": [
+   {
+    "em": 1797364872844,
+    "id": "a568d932ebbe9209b1d886e8f70763a1",
+    "nome": "17-11 LP - Integração de Segurança.pdf",
+    "tipo": "application/pdf"
+   }
+  ],
+  "area": "SST / RH",
+  "atualizadoEm": 1797364872845,
+  "carga": 1,
+  "codigo": "TR-2026-045",
+  "conteudo": "Integração de Segurança / NR-06 / Código de Conduta / Integração de RH / Normas da Empresa.",
+  "criadoEm": 1797352700000,
+  "data": "2026-11-17",
+  "equivale": [
+   "NR-06 — Equipamento de Proteção Individual (EPI)",
+   "Código de Conduta e Políticas"
+  ],
+  "fim": "11:00",
+  "fonte": "Lista de presença · título na lista: Integração RH/SST",
+  "inicio": "10:00",
+  "instrutor": "Karolinne Dias / Jonas Rodrigues",
+  "local": "Sala de Reunião",
+  "modalidade": "Interna",
+  "parts": [
+   {
+    "cargo": "Analista Operacional",
+    "nome": "Bruno Alves da Silva",
+    "obs": ""
+   }
+  ],
+  "status": "Realizada",
+  "treinamento": "Integração de RH e Segurança do Trabalho"
+ },
+ "t047": {
+  "anexos": [
+   {
+    "em": 1797364782275,
+    "id": "cfc4ed04e4824e7f55cc162af7be3345",
+    "nome": "02-12 LP - Integração de Segurança.pdf",
+    "tipo": "application/pdf"
+   }
+  ],
+  "area": "SST",
+  "atualizadoEm": 1797364782275,
+  "carga": 2,
+  "codigo": "TR-2026-046",
+  "conteudo": "Requisitos para aprovação, comercialização, fornecimento e utilização de EPI (NR-06) / Código de Conduta / 7 Regras de Ouro de Segurança / Integração.",
+  "criadoEm": 1797352700000,
+  "data": "2026-12-02",
+  "equivale": [
+   "NR-06 — Equipamento de Proteção Individual (EPI)",
+   "Código de Conduta e Políticas",
+   "7 Regras de Ouro de Segurança"
+  ],
+  "fim": "11:00",
+  "fonte": "Lista de presença · título na lista: Integração de Segurança",
+  "inicio": "09:00",
+  "instrutor": "Karolinne Dias",
+  "local": "Sala de Reunião",
+  "modalidade": "Interna",
+  "parts": [
+   {
+    "cargo": "Analista Operacional Sênior",
+    "nome": "Samuel de Jesus Paula",
+    "obs": ""
+   }
+  ],
+  "status": "Realizada",
+  "treinamento": "Integração de RH e Segurança do Trabalho"
+ },
+ "t048": {
+  "anexos": [
+   {
+    "em": 1797364732091,
+    "id": "01ed6d47d5ebe588c9151b0b35241afc",
+    "nome": "09-12 LP Integração de Segurança.pdf",
+    "tipo": "application/pdf"
+   }
+  ],
+  "area": "SST / RH",
+  "atualizadoEm": 1797364732092,
+  "carga": 1,
+  "codigo": "TR-2026-047",
+  "conteudo": "NR-06 Equipamentos de Proteção Individual – EPI / Código de Conduta / Integração RH / Normas da Empresa / 7 Regras de Ouro de Segurança.",
+  "criadoEm": 1797352700000,
+  "data": "2026-12-09",
+  "equivale": [
+   "NR-06 — Equipamento de Proteção Individual (EPI)",
+   "Código de Conduta e Políticas",
+   "7 Regras de Ouro de Segurança"
+  ],
+  "fim": "10:00",
+  "fonte": "Lista de presença",
+  "inicio": "09:00",
+  "instrutor": "Karolinne Dias / Jonas Rodrigues",
+  "local": "Sala de Reunião",
+  "modalidade": "Interna",
+  "parts": [
+   {
+    "cargo": "Auxiliar de Manutenção",
+    "nome": "Gustavo Marcondes Da Silva",
+    "obs": ""
+   },
+   {
+    "cargo": "Analista de RH",
+    "nome": "Jady Paulino",
+    "obs": ""
+   }
+  ],
+  "status": "Realizada",
+  "treinamento": "Integração de RH e Segurança do Trabalho"
+ }
+}
