@@ -109,6 +109,7 @@ tr.clk{cursor:pointer}tr.clk:hover td{background:var(--soft)}
 .ev{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .ev a{display:block;border:1px solid var(--ln);border-radius:10px;overflow:hidden;background:var(--soft);text-decoration:none;color:var(--ink);font-size:12px}
 .ev img{width:100%;height:150px;object-fit:cover;object-position:top;display:block}.ev .pdf{height:150px;display:grid;place-items:center;font:700 22px 'Inter Tight',sans-serif;color:var(--r)}.ev span{display:block;padding:6px 8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.esp{margin-bottom:16px}.evw{background:var(--soft);border-radius:10px;padding:8px;min-height:80px}
 .up{position:relative;overflow:hidden}.up input{position:absolute;inset:0;opacity:0;cursor:pointer;min-height:0}
 .fl a{display:inline-block;margin:0 6px 4px 0;font-size:13px}
 @media(max-width:700px){.pr{grid-template-columns:2em minmax(0,1fr) auto}.pr .n{grid-row:span 3}.pr input:nth-of-type(2),.pr input:nth-of-type(3){grid-column:2}.pr button{grid-row:1;grid-column:3}}
@@ -204,6 +205,7 @@ function render(){
   else if(!S.canW)pre=`<div class="note">Você está no modo <b>visualização</b>. As turmas e listas de presença são registradas pelo SESMT.</div>`;
   const f={painel:vPainel,turmas:vTurmas,turma:vTurma,nova:vForm,colaboradores:vColabs,programacao:vProg,externos:vExt,pdi:vPdi,config:vConfig}[v]||vPainel;
   $('#main').innerHTML=pre+f();
+  if(v==='turma')espelhar();
 }
 const loading=`<div class="card muted">Carregando…</div>`;
 
@@ -354,10 +356,26 @@ function vProg(){
 
 const upBtn=(t,txt)=>S.canW&&S.assets?`<label class="btn sm up">${esc(txt)}<input type="file" data-up="${esc(t.id)}" accept="image/*,application/pdf" multiple aria-label="${esc(txt)} ${esc(t.codigo)}"></label>`:'';
 const fUrl=f=>'/_blob/'+encodeURIComponent(f.id);
+const isImg=f=>(f.tipo||'').startsWith('image/')||(!f.tipo&&!/\.pdf$/i.test(f.nome||''));
 function gal(t){const F=t.anexos||[];if(!F.length)return `<p class="muted sm" style="margin:0">Nenhuma lista anexada.${S.canW&&S.assets?' Anexe a foto ou o PDF da lista assinada.':''}</p>`;
-  return `<div class="ev">${F.map((f,i)=>`<div><button type="button" class="evb" data-act="ver" data-id="${esc(t.id)}" data-i="${i}" aria-label="Abrir ${esc(f.nome)}">${(f.tipo||'').startsWith('image/')?`<img src="${fUrl(f)}" alt="" loading="lazy">`:'<div class="pdf">PDF</div>'}<span>${esc(f.nome)}</span></button>${S.canW?`<button type="button" class="btn sec sm" style="margin-top:4px;width:100%" data-act="rmAnexo" data-id="${esc(t.id)}" data-i="${i}">Remover</button>`:''}</div>`).join('')}</div>`}
+  return F.map((f,i)=>`<div class="esp"><div class="row" style="justify-content:space-between;align-items:center;margin-bottom:6px"><b class="sm" style="overflow-wrap:anywhere">${esc(f.nome)}</b><span class="row"><button type="button" class="btn sec sm" data-act="ver" data-id="${esc(t.id)}" data-i="${i}">Ampliar</button>${S.canW?`<button type="button" class="btn sec sm" data-act="rmAnexo" data-id="${esc(t.id)}" data-i="${i}">Remover</button>`:''}</span></div>
+   <div class="evw" data-fid="${esc(f.id)}" data-pdf="${isImg(f)?'':'1'}">${isImg(f)?`<img src="${fUrl(f)}" alt="Lista de presença ${esc(f.nome)}" style="width:100%;height:auto;display:block;border-radius:6px" onerror="this.parentNode.innerHTML='<p class=&quot;muted sm&quot;>Não foi possível mostrar a imagem aqui. Use Ampliar.</p>'">`:'<p class="muted sm">Carregando a lista…</p>'}</div></div>`).join('')}
+/* espelho da lista: PDFs são desenhados na própria página e guardados, para não recarregar a cada atualização */
+const ESP={};
+async function montaPdf(id){
+  const res=await fetch(fUrl({id}),{credentials:'same-origin'});if(!res.ok)throw new Error('http');const blob=await res.blob();
+  await loadJs(PDFJS+'pdf.min.js');await loadJs(PDFJS+'pdf.worker.min.js');
+  const pdf=await window.pdfjsLib.getDocument({data:new Uint8Array(await blob.arrayBuffer())}).promise;
+  const box=document.createElement('div'),w=Math.max(300,Math.min(1000,($('#main').clientWidth||700)-40));
+  for(let n=1;n<=pdf.numPages;n++){const pg=await pdf.getPage(n),v0=pg.getViewport({scale:1}),vp=pg.getViewport({scale:w/v0.width*(window.devicePixelRatio||1)});const c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;c.style.cssText='width:100%;display:block;margin-bottom:10px;box-shadow:0 1px 4px rgba(0,0,0,.2);background:#fff';c.setAttribute('aria-label','Página '+n);box.appendChild(c);await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise}
+  return box;
+}
+function espelhar(){document.querySelectorAll('.evw[data-pdf="1"]').forEach(async el=>{
+  const id=el.dataset.fid;if(!ESP[id])ESP[id]=montaPdf(id).catch(e=>{delete ESP[id];throw e});
+  try{const box=await ESP[id];if(document.body.contains(el)){el.innerHTML='';el.appendChild(box)}}
+  catch(e){if(document.body.contains(el))el.innerHTML='<p class="muted sm">Não foi possível mostrar a lista aqui. Use “Ampliar” ou “Baixar”.</p>'}})}
 const ldS={};const loadJs=src=>ldS[src]||(ldS[src]=new Promise((ok,no)=>{const e=document.createElement('script');e.src=src;e.onload=ok;e.onerror=()=>{delete ldS[src];no(new Error('falha'))};document.head.appendChild(e)}));
-const PDFJS='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+const PDFJS='/vendor/pdfjs/';
 async function ver(f){
   modal(`<div class="row" style="justify-content:space-between;align-items:center;margin-bottom:10px"><h2 style="margin:0;font-size:18px;overflow-wrap:anywhere">${esc(f.nome)}</h2><div class="row"><button class="btn sm" data-act="baixar">Baixar</button><button class="btn sec sm" data-act="close">Fechar</button></div></div><div id="vw" class="vw"><p class="muted">Carregando o arquivo…</p></div>`,true);
   S.verF=f;const vw=$('#vw');
