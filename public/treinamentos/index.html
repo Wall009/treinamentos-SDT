@@ -360,10 +360,16 @@ const isImg=f=>(f.tipo||'').startsWith('image/')||(!f.tipo&&!/\.pdf$/i.test(f.no
 function gal(t){const F=t.anexos||[];if(!F.length)return `<p class="muted sm" style="margin:0">Nenhuma lista anexada.${S.canW&&S.assets?' Anexe a foto ou o PDF da lista assinada.':''}</p>`;
   return F.map((f,i)=>`<div class="esp"><div class="row" style="justify-content:space-between;align-items:center;margin-bottom:6px"><b class="sm" style="overflow-wrap:anywhere">${esc(f.nome)}</b><span class="row"><button type="button" class="btn sec sm" data-act="ver" data-id="${esc(t.id)}" data-i="${i}">Ampliar</button>${S.canW?`<button type="button" class="btn sec sm" data-act="rmAnexo" data-id="${esc(t.id)}" data-i="${i}">Remover</button>`:''}</span></div>
    <div class="evw" data-fid="${esc(f.id)}" data-pdf="${isImg(f)?'':'1'}">${isImg(f)?`<img src="${fUrl(f)}" alt="Lista de presença ${esc(f.nome)}" style="width:100%;height:auto;display:block;border-radius:6px" onerror="this.parentNode.innerHTML='<p class=&quot;muted sm&quot;>Não foi possível mostrar a imagem aqui. Use Ampliar.</p>'">`:'<p class="muted sm">Carregando a lista…</p>'}</div></div>`).join('')}
+function falhaPdf(id,e){
+  const m=String(e&&e.message||e);
+  if(m==='http404')return '<p class="muted sm"><b>Este arquivo não está no servidor.</b> Provavelmente a lista veio de um sistema antigo e o PDF não foi trazido. Use “Remover” e anexe a lista de novo.</p>';
+  if(m==='http401'||m==='http403')return '<p class="muted sm">Sem permissão para abrir este arquivo.</p>';
+  return `<iframe src="${fUrl({id})}" title="Lista de presença" style="width:100%;height:80vh;border:0;border-radius:6px;background:#fff"></iframe><p class="muted sm" style="margin:6px 0 0">Mostrando pelo leitor do navegador. <a href="${fUrl({id})}" target="_blank" rel="noopener">Abrir em outra aba</a> <span style="opacity:.6">(${esc(m.slice(0,80))})</span></p>`;
+}
 /* espelho da lista: PDFs são desenhados na própria página e guardados, para não recarregar a cada atualização */
 const ESP={};
 async function montaPdf(id){
-  const res=await fetch(fUrl({id}),{credentials:'same-origin'});if(!res.ok)throw new Error('http');const blob=await res.blob();
+  const res=await fetch(fUrl({id}),{credentials:'same-origin'});if(!res.ok)throw new Error('http'+res.status);const blob=await res.blob();
   await loadJs(PDFJS+'pdf.min.js');await loadJs(PDFJS+'pdf.worker.min.js');
   const pdf=await window.pdfjsLib.getDocument({data:new Uint8Array(await blob.arrayBuffer())}).promise;
   const box=document.createElement('div'),w=Math.max(300,Math.min(1000,($('#main').clientWidth||700)-40));
@@ -373,20 +379,20 @@ async function montaPdf(id){
 function espelhar(){document.querySelectorAll('.evw[data-pdf="1"]').forEach(async el=>{
   const id=el.dataset.fid;if(!ESP[id])ESP[id]=montaPdf(id).catch(e=>{delete ESP[id];throw e});
   try{const box=await ESP[id];if(document.body.contains(el)){el.innerHTML='';el.appendChild(box)}}
-  catch(e){if(document.body.contains(el))el.innerHTML='<p class="muted sm">Não foi possível mostrar a lista aqui. Use “Ampliar” ou “Baixar”.</p>'}})}
+  catch(e){if(document.body.contains(el))el.innerHTML=falhaPdf(id,e)}})}
 const ldS={};const loadJs=src=>ldS[src]||(ldS[src]=new Promise((ok,no)=>{const e=document.createElement('script');e.src=src;e.onload=ok;e.onerror=()=>{delete ldS[src];no(new Error('falha'))};document.head.appendChild(e)}));
 const PDFJS='/vendor/pdfjs/';
 async function ver(f){
   modal(`<div class="row" style="justify-content:space-between;align-items:center;margin-bottom:10px"><h2 style="margin:0;font-size:18px;overflow-wrap:anywhere">${esc(f.nome)}</h2><div class="row"><button class="btn sm" data-act="baixar">Baixar</button><button class="btn sec sm" data-act="close">Fechar</button></div></div><div id="vw" class="vw"><p class="muted">Carregando o arquivo…</p></div>`,true);
   S.verF=f;const vw=$('#vw');
   try{
-    const res=await fetch(fUrl(f));if(!res.ok)throw new Error('http');const blob=await res.blob();S.verB=blob;
+    const res=await fetch(fUrl(f));if(!res.ok)throw new Error('http'+res.status);const blob=await res.blob();S.verB=blob;
     if((f.tipo||blob.type||'').startsWith('image/')){const u=URL.createObjectURL(blob);vw.innerHTML=`<img src="${u}" alt="${esc(f.nome)}" style="width:100%;height:auto;display:block;border-radius:8px">`;return}
     await loadJs(PDFJS+'pdf.min.js');await loadJs(PDFJS+'pdf.worker.min.js');
     const pdf=await window.pdfjsLib.getDocument({data:new Uint8Array(await blob.arrayBuffer())}).promise;
     if(!$('#vw'))return;vw.innerHTML='';const w=Math.max(300,vw.clientWidth||700);
     for(let n=1;n<=pdf.numPages;n++){const pg=await pdf.getPage(n),v0=pg.getViewport({scale:1}),sc=w/v0.width*(window.devicePixelRatio||1),vp=pg.getViewport({scale:sc});const c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;c.style.width='100%';c.style.display='block';c.style.marginBottom='10px';c.style.boxShadow='0 1px 4px rgba(0,0,0,.2)';c.setAttribute('aria-label','Página '+n);if(!$('#vw'))return;vw.appendChild(c);await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise}
-  }catch(e){if($('#vw'))vw.innerHTML='<p class="muted">Não foi possível mostrar o arquivo aqui. Use “Baixar” para abrir no computador.</p>'}
+  }catch(e){if($('#vw'))vw.innerHTML=falhaPdf(f.id,e)}
 }
 function vListas(){
   if(!S.ld)return loading;
